@@ -220,7 +220,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .stars{display:flex;justify-content:center;gap:6px}.stars svg{width:72px;height:72px}
 #gain{font-size:22px;font-weight:800;margin-top:10px}
 #code{font-size:clamp(17px,5vw,27px);white-space:nowrap;font-weight:800;letter-spacing:2px;background:#fff;border-radius:12px;padding:8px;margin:10px 0 18px}
-.field{font:700 20px Rubik,sans-serif;width:100%;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);margin:4px 0 12px}#userD label{display:block;text-align:left;font-weight:700}#userOut>p:first-child{margin-bottom:14px}.pw{display:flex;gap:8px;align-items:flex-start}.pw .btn{margin-top:4px;min-height:50px;padding:8px 12px;font-size:15px}#userMsg{min-height:24px;font-weight:700}#userIn p{font-size:18px;font-weight:700;min-height:26px}.warn::after{content:"!";font-weight:800;color:#d93228}
+.field{font:700 20px Rubik,sans-serif;width:100%;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);margin:4px 0 12px}#userD label{display:block;text-align:left;font-weight:700}#userOut>p:first-child{margin-bottom:14px}.passrow{display:flex;gap:8px;align-items:flex-start}.passrow .btn{margin-top:4px;min-height:50px;padding:8px 12px;font-size:15px}#userMsg{min-height:24px;font-weight:700}#userIn p{font-size:18px;font-weight:700;min-height:26px}.warn::after{content:"!";font-weight:800;color:#d93228}
 #codeIn:disabled{opacity:.5}
 #codeIn{font:800 19px Rubik,sans-serif;width:100%;padding:10px;text-align:center;border:3px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);text-transform:uppercase;margin-top:6px}
 #codeMsg{min-height:26px;margin-top:8px;font-weight:700}
@@ -633,7 +633,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
   <div id="userOut">
     <p>Увійди один раз, і прогрес буде на всіх пристроях.</p>
     <label for="nick">Нік</label><input class="field" id="nick" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="14" placeholder="Капітан7">
-    <label for="pass">Секретне слово</label><div class="pw"><input class="field" id="pass" type="password" autocomplete="current-password" autocapitalize="none" maxlength="40"><button class="btn alt" id="peek" type="button">Показати</button></div>
+    <label for="pass">Секретне слово</label><div class="passrow"><input class="field" id="pass" type="password" autocomplete="current-password" autocapitalize="none" maxlength="40"><button class="btn alt" id="peek" type="button">Показати</button></div>
     <p id="userMsg" role="status"></p>
     <div class="row"><button class="btn alt" id="doNew">Новий гравець</button><button class="btn" id="doIn">Увійти</button></div>
     <button class="link" id="byCode">У мене є код прогресу</button>
