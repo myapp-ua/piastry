@@ -14,7 +14,9 @@
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--sea);color:var(--ink);font:500 17px/1.4 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:var(--sea);color:var(--ink);font:500 17px/1.4 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* довгий дотик не має виділяти текст: у грі це заважає. Писати й копіювати можна лише в полях і код */
+input,#code{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 h1,h2{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0}
 p{margin:0}
 svg{display:block}
@@ -596,7 +598,7 @@ const kinds={
   two:p=>{if(p){const u=rnd(1,7);return E(rnd(2,6)*10+u,'+',rnd(1,2)*10+rnd(1,9-u))}const u=rnd(2,9);return E(rnd(3,7)*10+u,'−',rnd(1,2)*10+rnd(1,u))}
 };
 // Сходинки складності для 2 класу: щоразу трошки важче. 37 − 12 ('two') лише на самому верху, у морі
-const ladder={cannon:['ten','teen','over','unit'],chest:['teen','over','unit','tens','hop'],kraken:['over','unit','tens','hop','cross'],run:['ten','teen','over','unit'],duel:['teen','over','unit','tens','hop','cross','two']};
+const ladder={cannon:['ten','teen','over','unit'],chest:['teen','over','unit','tens','hop'],kraken:['over','unit','tens','hop','cross'],run:['teen','over','unit','tens'],duel:['teen','over','unit','tens','hop','cross','two']};
 const TOP={cannon:3,bridge:3,chest:4,crab:2,kraken:4,ford:2,valve:3,forge:3,runes:3,golem:3,run:3,pop:3,pair:3,scale:3,pay:3,snake:3,duel:6}; // номер найвищої сходинки
 const UP=3; // скільки відповідей поспіль із першої спроби піднімають на сходинку
 const options=r=>{
@@ -1806,7 +1808,9 @@ addEventListener('keyup',e=>{if(Q&&SK[e.code])Q.keys[SK[e.code]]=false});
 const HK={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'j'};
 $('stage').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-h]');if(!b)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}hold(b.dataset.h,true)});
 for(const t of['pointerup','pointercancel','lostpointercapture'])$('stage').addEventListener(t,e=>{const b=e.target.closest?.('[data-h]');if(b)hold(b.dataset.h,false)});
-$('stage').addEventListener('contextmenu',e=>{if(R)e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,#code'))e.preventDefault()});
+// iPad: довге натискання на кнопки руху й море не відкриває меню. Самі кнопки працюють через pointer-події
+for(const id of['stage','bay'])$(id).addEventListener('touchstart',e=>{if(id==='bay'||e.target.closest('#keys'))e.preventDefault()},{passive:false});
 const letGo=()=>['l','r','j'].forEach(k=>hold(k,false));
 addEventListener('blur',()=>{letGo();if(Q){Q.keys={};Q.held=null}});document.addEventListener('visibilitychange',letGo);
 addEventListener('keyup',e=>{if(R&&HK[e.code])hold(HK[e.code],false)});
