@@ -349,6 +349,15 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .pick{width:26px;height:26px}
 #hero{width:50px;height:63px}#hero .cap{width:50px;height:63px}#hero.hurt{animation:blink .2s steps(2) infinite}@keyframes blink{50%{opacity:.25}}
 #level.run #note span{margin-top:52px}
+/* фінал втечі: голем */
+.gol{width:236px;height:200px}.gol svg{width:100%;height:100%;overflow:visible}.gol>div{height:100%;transform-origin:50% 100%}
+.gol.rage>div{animation:rage .16s linear infinite}@keyframes rage{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px) scaleY(1.02)}}
+.gol.tired>div{animation:tired 1.6s ease-in-out infinite}@keyframes tired{50%{transform:scaleY(.95)}}
+.gol{transition:opacity .6s}.gol.cold{opacity:.75}
+.bk{transition:margin-top .45s,opacity .45s}.bk.up{margin-top:-74px;opacity:.55}
+.stone{width:36px;height:36px;border-radius:44% 56% 50% 50%;background:radial-gradient(circle at 38% 32%,#ffd04a 0 12%,#c2431b 34%,#4a3035 70%);box-shadow:0 0 14px 3px rgba(255,122,42,.6)}
+.aimr{width:64px;height:12px;border-radius:50%;background:rgba(255,208,74,.85);box-shadow:0 0 0 4px rgba(240,82,26,.55)}
+.snow{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a8f0ff 55%,#3f9db0);box-shadow:0 0 18px 6px rgba(168,240,255,.7)}
 #hearts{position:absolute;top:10px;right:12px;display:flex;gap:4px;z-index:3}#hearts svg{width:30px;height:28px}
 #keys{flex:none;display:flex;gap:12px;align-items:center;padding:10px max(16px,calc(50% - 420px)) 16px;background:#1c1110;border-top:3px solid #6b4d47;touch-action:none}
 #keys button{height:78px;width:86px;border-radius:12px;background:linear-gradient(#5a3f39,#3a2724);box-shadow:inset 0 0 0 2px #a5735f,0 5px 0 #0c0606;display:grid;place-items:center;touch-action:none}
@@ -425,6 +434,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 @media(max-height:500px) and (min-width:641px){#level header{padding-block:6px 2px}#level>#tools:not(#sky):not(#cavern):not(#reef){position:absolute;z-index:4;top:62px;left:8px;width:148px;padding:0;gap:6px;flex-direction:column}#tools button{flex:none;padding:3px 8px 4px 5px}#tools svg{width:28px;height:28px}#tools b{font-size:14px}#tools small{font-size:12px}#board{width:min(60%,500px);padding:3px 12px 5px;border-width:4px}#q{font-size:32px}#stage{min-height:0}
 .shots button{width:64px;height:64px;font-size:26px}.low{height:84px}.duel{width:min(62%,480px);margin-bottom:-14px}.duel>div{flex-basis:165px;padding-top:62px}.duel .lv{font-size:18px}.hp{top:34px}.hp svg{width:20px;height:19px}
 .bubs{gap:8px 18px;padding:6px}.bubs button{max-width:28vh;max-height:28vh;font-size:22px}.stall>svg{display:none}.tray{min-height:62px;width:min(62%,480px);padding:4px}.tray .cn{width:40px;height:40px;font-size:17px}.cn{width:54px;height:54px;font-size:21px}.stall .go{min-height:46px;padding:4px 24px 6px}.stall{padding:2px 8px 8px}
+#view{min-height:0}#keys{padding-block:5px 7px}#keys button{height:50px}
 .reefs{height:80px}#snake{max-height:34vh}.aqua .picks{padding:6px 12px 12px}.aqua .picks button{height:58px}#scaleA{max-height:38vh}.aqua .ledge .cap:has(~.gun){width:54px;left:calc(50% - 180px)}
 #seaP svg{height:86px}#seaP .vs div{flex-basis:110px;padding-top:38px}#seaP .big{font-size:34px}#relL{grid-template-columns:repeat(5,1fr)}#relL svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -1375,7 +1385,7 @@ const move=(el,frames,ms,easing='ease-in')=>{if(!calm)el.animate(frames,{duratio
 const start=i=>{L={i,from:performance.now(),...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=null;$('note').innerHTML='';$('level').className={chest:'cave',crab:'beach'}[L.kind]||(i<COLD?'':L.kind);go('level');next()};
 // stale: приклад замінили вже після помилки, тож «з першої спроби» не рахується
 const swap=()=>next(L.stale||L.miss>0&&!L.shield);
-const GEN={bridge:row,crab:crabs,ford,valve,forge,runes,golem,pop,pair,scale,pay:market,snake,duel:d=>{if(L.asked)return sum('duel',d);L.asked=true;return gapQ(L.my,L.foe.lv)}};
+const GEN={run:d=>sum('run',L.n<RUNPADS?d:Math.max(0,d-1)),bridge:row,crab:crabs,ford,valve,forge,runes,golem,pop,pair,scale,pay:market,snake,duel:d=>{if(L.asked)return sum('duel',d);L.asked=true;return gapQ(L.my,L.foe.lv)}};
 const next=(stale=false)=>{
   const d=S.d[L.i];let q,k=0;
   do q=(GEN[L.kind]||(x=>sum(L.kind,x)))(d);while((L.seen.has(q.key)||k<40&&S.last[L.i].includes(q.key))&&k++<80);
@@ -1402,6 +1412,7 @@ const drawStars=msg=>{
   L.shown=lost;$('stage').style.setProperty('--rise',Math.min(lost,6));
 };
 /* втеча: рівень, де бігаєш і стрибаєш. Одиниці світу умовні, екран масштабується через fit() */
+const RUNPADS=3; // стільки прикладів у бігу, решта в бою з големом
 const RUN={G:300,LAVA:356,SPEED:190,JUMP:640,GRAV:1500};
 let R=null;
 const heart=on=>`<svg viewBox="0 0 30 28" aria-hidden="true"><path d="M15 26Q1 16 2 8q2-7 8-6 4 1 5 5 1-4 5-5 6-1 8 6 1 8-13 18Z" fill="${on?'#ff4a2e':'#3a2320'}" stroke="${on?'#ffd0b0':'#7d584c'}" stroke-width="2"/></svg>`;
@@ -1419,9 +1430,11 @@ const buildRun=()=>{
     ()=>{mover({dx:70,ay:rnd(28,44),T:rnd(34,42)/10});gem(100,G-150);gap(232);seg(rnd(80,110));if(rnd(0,1))fire(24,.6);gap(g())},
     ()=>{seg(rnd(185,220),G-rnd(36,52));fire(22,rnd(0,27)/10);gap(rnd(74,82))},
     ()=>{for(let i=0;i<3;i++){gap(rnd(60,74));if(i<2){gem(30,G-(i?110:60));seg(rnd(130,155),G-i*rnd(8,16))}}}
-  ]).slice(0,TASKS-1)].flat();
+  ]).slice(0,RUNPADS-1)].flat();
   seg(300);
   for(const p of parts){p();const px=x;seg(440);W.pads.push({x:px,blocks:(o=>[96,192,288].map(d=>px+d+o))(rnd(-24,24)),door:px+402})}
+  // Арена: три останні приклади вирішують, битися з големом чи ні. Голем стоїть замість брами
+  W.arena=x;seg(640);for(let i=RUNPADS;i<TASKS;i++)W.pads.push({x:W.arena,boss:true,blocks:[70,185,300].map(d=>W.arena+d),door:W.arena+432});
   W.goal=x+190;seg(420);W.end=x;return W;
 };
 const put=(cls,x,y,w,h,html='')=>`<div class="${cls}" style="transform:translate(${x}px,${y}px);${w?`width:${w}px;`:''}${h?`height:${h}px`:''}">${html}</div>`;
@@ -1429,7 +1442,8 @@ const runScene=()=>{
   const W=buildRun(),{G,LAVA}=RUN;
   const html=`<div id="view"><div id="world">${W.segs.map(s=>put('rock',s.x,s.y,s.w)).join('')}${put('goalart',W.end-250,G-190,250,0,`<svg width="250" height="200" viewBox="0 0 250 200"><path d="M10 192Q4 20 130 14q124 6 118 178Z" fill="#ffd98a"/><path d="M14 192q-4-40 4-60h226q8 30 4 60z" fill="#2a7f96"/><g transform="translate(74 44) scale(.8)">${myShip()}</g></svg>`)}
 ${W.movers.map(()=>`<div class="plat" style="width:92px"></div>`).join('')}${W.gems.map(g=>put('pick',g.x,g.y,0,0,coin)).join('')}${W.fires.map(()=>'<div class="fire"></div>').join('')}
-${W.pads.map(p=>p.blocks.map(b=>`<div style="transform:translate(${b}px,${G-164}px)"><div class="blk idle">?</div></div>`).join('')+put('door',p.door,G-170)).join('')}
+${put('gol',W.arena+418,G-198,0,0,`<div><svg viewBox="0 0 600 300" preserveAspectRatio="none">${golemArt(6)}</svg></div>`)}
+${W.pads.filter((p,i)=>i<=RUNPADS).map(p=>p.blocks.map(b=>`<div class="${p.boss?'bk':''}" style="transform:translate(${b}px,${G-164}px)"><div class="blk idle">?</div></div>`).join('')+(p.boss?'':put('door',p.door,G-170))).join('')}
 <div id="hero">${captain()}</div>${put('mag',-400,LAVA,W.end+900)}</div><div id="hearts"></div></div>
 <div id="keys"><button data-h="l" aria-label="Ліворуч"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M22 5 9 17l13 12Z" fill="#ffe9d6"/></svg></button><button data-h="r" aria-label="Праворуч"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M12 5l13 12-13 12Z" fill="#ffe9d6"/></svg></button><button data-h="j" id="kj">Стрибок</button></div>`;
   return{W,html};
@@ -1439,7 +1453,7 @@ const setBlocks=q=>{R.pads[L.n].els.forEach((e,i)=>{e.className='blk';e.disabled
 const startRun=(W,q)=>{
   const w=$('world'),all=c=>[...w.querySelectorAll(c)],bl=all('.blk'),dr=all('.door');
   R={me:L,...W,x:60,y:RUN.G,vx:0,vy:0,face:1,on:null,coy:0,buf:0,inv:0,cp:60,t:0,cam:0,k:1,vw:400,vh:400,keys:{},max:has('iron')?4:3,gems:W.gems.map((g,i)=>({...g,el:all('.pick')[i]})),
-    pads:W.pads.map((p,i)=>({...p,els:bl.slice(i*3,i*3+3),dr:dr[i]})),hero:$('hero'),world:w,plats:all('.plat'),flames:all('.fire')};
+    pads:W.pads.map((p,i)=>({...p,els:bl.slice(Math.min(i,RUNPADS)*3,Math.min(i,RUNPADS)*3+3),dr:p.boss?w.querySelector('.gol'):dr[i]})),boss:{mode:'far',t:0,plan:[],rocks:[],el:w.querySelector('.gol'),bk:all('.bk')},hero:$('hero'),world:w,plats:all('.plat'),flames:all('.fire')};
   R.hp=R.max;L.gems=0;drawHearts();setBlocks(q);fitRun();sizeRun.disconnect();sizeRun.observe($('view'));
   let last=0,acc=0;const me=R;
   const loop=now=>{
@@ -1450,8 +1464,9 @@ const startRun=(W,q)=>{
   };
   paintRun();requestAnimationFrame(loop);
 };
-const fitRun=()=>{if(!R||!$('view'))return;const v=$('view').getBoundingClientRect();R.vh=v.height;R.vw=v.width;R.k=Math.min(v.height/390,v.width/410);
-  const h=$('world').querySelector('.mag');if(h)h.style.height=Math.max(60,v.height/R.k)+'px'};
+const inFight=()=>!!R&&['pre','throw','calm','hit'].includes(R.boss.mode);
+const fitRun=()=>{if(!R||!$('view'))return;const v=$('view').getBoundingClientRect();R.vh=v.height;R.vw=v.width;R.kn=Math.min(v.height/390,v.width/410);R.kb=Math.min(v.height/390,v.width/650);R.k=inFight()?R.kb:R.kn;
+  const h=$('world').querySelector('.mag');if(h)h.style.height=Math.max(60,v.height/R.kb)+'px'};
 const sizeRun=new ResizeObserver(()=>fitRun());
 const paintRun=()=>{
   const {k,vh}=R;R.world.style.transform=`translate(${-R.cam*k}px,${vh-390*k}px) scale(${k})`;
@@ -1459,6 +1474,7 @@ const paintRun=()=>{
   R.hero.style.transform=`translate(${R.x-25}px,${R.y-62}px) scaleX(${R.face}) rotate(${run?Math.sin(R.t*20)*5:R.on?0:R.vy<0?-6:6}deg)`;
   R.hero.className=R.inv>0?'hurt':'';
   R.movers.forEach((m,i)=>R.plats[i].style.transform=`translate(${m.x}px,${m.y}px)`);
+  for(const o of R.boss.rocks){o.el.style.transform=`translate(${o.x-18}px,${o.y-34}px) rotate(${o.a||0}deg) scale(${o.s})`;if(o.mark)o.mark.style.transform=`translate(${o.tx-32}px,${RUN.G-5}px)`}
   R.fires.forEach((f,i)=>R.flames[i].style.transform=`translate(${f.x}px,${f.y}px)`);
 };
 const jump=()=>{if(R)R.buf=.13};
@@ -1482,15 +1498,62 @@ const tickRun=dt=>{
   if(r.vy>=0)for(const s of[...r.segs,...r.movers]){const sy=s.y;if(y0<=sy+6&&r.y>=sy-.5&&r.x+HALF-3>s.x&&r.x-HALF+3<s.x+s.w){r.y=sy;r.vy=0;r.on=s;r.coy=.1;if(s.T===undefined){r.cp=Math.max(s.x+22,Math.min(s.x+s.w-22,r.x));r.cpy=sy}break}}
   if(r.vy<0){
     const bot=G-164+54,head=y=>y-TALL;
-    r.pads.forEach((p,i)=>{if(head(y0)>=bot-1&&head(r.y)<bot){
+    r.pads.forEach((p,i)=>{if(p.boss&&(i!==L.n||r.boss.mode!=='calm'))return;if(head(y0)>=bot-1&&head(r.y)<bot){
       const hit=p.blocks.map((b,j)=>[Math.min(r.x+HALF,b+58)-Math.max(r.x-HALF,b),j]).filter(h=>h[0]>0).sort((a,b)=>b[0]-a[0])[0];
       if(hit){r.y=bot+TALL;r.vy=40;const el=p.els[hit[1]];if(i===L.n&&!el.disabled&&!L.busy)answer(+el.dataset.a,el)}}});
   }
   for(const g of r.gems)if(!g.got&&Math.abs(g.x+13-r.x)<28&&Math.abs(g.y+13-(r.y-28))<40){g.got=true;g.el.style.display='none';L.gems++;beep([988,0,.07],[1319,.06,.14])}
   for(const f of r.fires)if(Math.abs(f.x+17-r.x)<27&&f.y+30>r.y-50&&f.y+4<r.y)return hurt();
   if(r.y>LAVA+16)return hurt();
-  r.cam+=(Math.max(0,Math.min(r.end-r.vw/r.k,r.x-r.vw/r.k*.42))-r.cam)*Math.min(1,dt*7);
+  if(tickBoss(r,dt))return hurt();
+  const fight=inFight(),view=r.vw/r.k;r.k+=((fight?r.kb:r.kn)-r.k)*Math.min(1,dt*4);
+  r.cam+=(Math.max(0,Math.min(r.end-view,fight?r.arena+320-view/2:r.x-view*.42))-r.cam)*Math.min(1,dt*(fight?4:7));
   if(r.x>r.goal&&L.n>=TASKS){R=null;finish()}
+};
+/* бій із големом. Він кидає каміння, а блоки тим часом високо. Утомився — блоки опускаються, можна рахувати спокійно */
+const FIGHT=[['roll','drop'],['drop','roll','drop'],['roll','drop','roll','drop']];
+const bossMode=(b,m)=>{b.mode=m;b.t=0;b.el.className='gol '+({pre:'rage',throw:'rage',calm:'tired',done:'cold'}[m]||'');b.bk.forEach(e=>e.classList.toggle('up',m==='pre'||m==='throw'))};
+const addRock=(r,kind)=>{
+  const b=r.boss,el=document.createElement('div');el.className='stone';r.world.append(el);
+  const o={kind,el,x:r.arena+400,y:RUN.G,s:.2,t:0,a:0};
+  if(kind==='drop'){o.sx=r.arena+510;o.tx=Math.max(r.arena+24,Math.min(r.arena+400,r.x));o.mark=document.createElement('div');o.mark.className='aimr';r.world.append(o.mark)}
+  b.rocks.push(o);beep([150,0,.12,'sawtooth']);
+};
+const dropRock=o=>{o.el.remove();o.mark?.remove()};
+// true: камінь влучив у капітана
+const tickBoss=(r,dt)=>{
+  const b=r.boss,{G}=RUN;b.t+=dt;let hitHero=false;
+  if(b.mode==='far'){if(L.n===RUNPADS&&r.x>r.arena+40){b.plan=[...FIGHT[0]];bossMode(b,'pre');note('Голем закипів! Ухиляйся!');boom()}return false}
+  if(r.x<r.arena+HALF&&inFight()){r.x=r.arena+HALF;r.vx=0}
+  if(b.mode==='pre'&&b.t>1)bossMode(b,'throw');
+  if(b.mode==='throw'){
+    if(b.plan.length&&b.t>.1){const k=b.plan.shift();addRock(r,k);b.t=k==='roll'?-1.9:-1.2} // щоб два камені не прилетіли разом
+    else if(!b.plan.length&&!b.rocks.length&&b.t>0){bossMode(b,'calm');note('Він утомився. Бий блок!')}
+  }
+  b.rocks=b.rocks.filter(o=>{
+    o.t+=dt;
+    if(o.kind==='roll'){ // спершу росте біля голема й нікого не б'є, потім котиться
+      if(o.t<.6)o.s=.2+o.t/.6*.8;
+      else{o.s=1;o.x-=165*dt;o.a-=520*dt;if(r.inv<=0&&Math.abs(o.x-r.x)<25&&r.y>G-26)hitHero=true}
+      if(o.x<r.arena+4||hitHero){dropRock(o);return false}
+    }else{ // летить дугою туди, де капітан стояв, коли голем замахнувся
+      const p=Math.min(1,o.t/1.35);o.s=1;o.x=o.sx+(o.tx-o.sx)*p;o.y=G-150*(1-p)-Math.sin(p*Math.PI)*150;o.a-=300*dt;
+      if(p>.9&&r.inv<=0&&Math.abs(o.x-r.x)<24&&o.y>r.y-TALL&&o.y-34<r.y)hitHero=true;
+      if(p>=1||hitHero){dropRock(o);beep([110,0,.12,'sawtooth']);return false}
+    }
+    return true;
+  });
+  return hitHero;
+};
+// Правильний блок стає крижаною кулею
+const freeze=async(p,el)=>{
+  const me=R,b=me.boss,j=p.els.indexOf(el),x=p.blocks[j]+10,tx=me.arena+500,ty=RUN.G-130,y=RUN.G-156,ball=document.createElement('div');
+  b.mode='hit';b.t=0;ball.className='snow';me.world.append(ball);beep([880,0,.1],[1175,.08,.12]);
+  await move(ball,Array.from({length:9},(_,i)=>{const t=i/8;return{transform:`translate(${x+(tx-x)*t}px,${y+(ty-y)*t-Math.sin(t*Math.PI)*46}px)`}}),520,'linear');
+  ball.remove();if(R!==me)return false;boom();
+  if(me.hp<me.max){me.hp++;drawHearts()} // влучив у голема — серце повернулося
+  const left=TASKS-L.n;b.el.querySelector('svg').innerHTML=golemArt(left*2,!left);await shake(b.el.firstChild);
+  return R===me;
 };
 const hold=(id,on)=>{if(!R)return;if(id==='j'){if(on)jump()}else R.keys[id]=on;document.querySelector(`#keys [data-h=${id}]`)?.classList.toggle('on',on)};
 
@@ -1579,7 +1642,7 @@ const answer=async(val,el)=>{
     else if(L.kind==='cannon')await shoot(el,false);
     else if(isBoss(L.kind))await shoot($('kh'),false);
     else if(L.kind==='ford'){oops();await move(el,[{transform:'none',opacity:1},{transform:'translateY(16px) rotate(-4deg)',opacity:1},{transform:'translateY(90px) rotate(10deg)',opacity:0}],600)}
-    else{oops();await shake(el)}
+    else{oops();await shake(el);if(L===me&&R?.boss.mode==='calm'){R.boss.plan=['roll'];bossMode(R.boss,'pre')}}
     if(L!==me)return;
     if(L.kind==='cannon'||isBoss(L.kind))oops();
     if(isPad(L.kind)){L.typed='';$('typed').textContent='?'}else if(isPick(L.kind)){L.sel=[];st.querySelectorAll('.sel').forEach(b=>b.classList.remove('sel'))}else{el.disabled=true;el.classList.add('out')}
@@ -1605,6 +1668,10 @@ const answer=async(val,el)=>{
   else if(L.kind==='valve'){el.classList.add('spin');$('boiler').classList.add('open');beep([200,0,.5,'sawtooth']);await wait(500);if(L!==me)return;good();await wait(700)}
   else if(L.kind==='runes'){const g=st.querySelector('.gap');g.className='';g.textContent=L.q.r;good();await wait(550);if(L!==me)return;$('gate').classList.add('open');await wait(900)}
   else if(L.kind==='forge'){const c=$('chest');c.classList.add('open');boom();await wait(170);if(L!==me)return;c.querySelector('#kc rect').setAttribute('width',L.n/6*256);good();await wait(260);c.classList.remove('open');await wait(650)}
+  else if(L.kind==='run'&&R.pads[L.n-1].boss){
+    const p=R.pads[L.n-1];el.className='blk win';p.els.forEach(b=>b.removeAttribute('data-a'));if(!await freeze(p,el)||L!==me)return;good();
+    if(L.n===TASKS){bossMode(R.boss,'done');note('Охолов! Біжи до корабля!');return}
+    next();R.boss.plan=[...FIGHT[L.n-RUNPADS]];bossMode(R.boss,'pre');return}
   else if(L.kind==='run'){good();const p=R.pads[L.n-1];el.className='blk win';p.els.forEach(b=>b.removeAttribute('data-a'));p.dr.classList.add('open');move(el,[{transform:'none'},{transform:'translateY(-22px)'},{transform:'none'}],260);
     if(L.n===TASKS){note('Біжи до корабля!');return}
     await wait(350);if(L!==me)return;return next()}
@@ -1619,10 +1686,10 @@ const answer=async(val,el)=>{
 };
 const finish=()=>{
   L.done=true;const old=S.stars[L.i],s=starsFor(lostNow());
-  const bonus=(wear('hat')?3:0)+(wear('sails')&&L.i>=COLD?3:0)+(has('guns')&&['cannon','kraken','golem','snake'].includes(L.kind)?4:0)+(has('dragon')&&s===3?4:0)+L.gems;
+  const bonus=(wear('hat')?3:0)+(wear('sails')&&L.i>=COLD?3:0)+(has('guns')&&['cannon','kraken','golem','snake','run'].includes(L.kind)?4:0)+(has('dragon')&&s===3?4:0)+L.gems;
   const gain=pay(L.i,L.first,old>0)+bonus;
   S.stars[L.i]=Math.max(old,s);S.earn[DEV]=(S.earn[DEV]||0)+gain;recount();L.won=true;tally('lv'+L.i,[1,s,Math.round((performance.now()-L.from)/1000),1]);save();soon();purse();fanfare();
-  $('winT').textContent=({kraken:'Кракен здався!',golem:'Голем охолов!',run:'Ти втік!',snake:'Змій заспокоївся!'})[L.kind]||'Рівень пройдено!';
+  $('winT').textContent=({kraken:'Кракен здався!',golem:'Голем охолов!',run:'Голема охолоджено!',snake:'Змій заспокоївся!'})[L.kind]||'Рівень пройдено!';
   $('winS').innerHTML=[1,2,3].map(k=>star(k<=s)).join('');$('winS').setAttribute('aria-label',`Зірок: ${s}`);
   $('gain').textContent=`+${gain} ${word(gain)}`;
   $('winP').textContent=`З першої спроби: ${L.first-L.saved} з ${TASKS}`+(L.saved?'. Шабля захистила ще одну':'')+(L.used.feather?'. Перо повернуло зірку':'')+(bonus?`. Бонус: ${bonus}`:'');
