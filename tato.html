@@ -33,6 +33,16 @@ td:last-child,th:last-child{padding-right:0;text-align:right;white-space:nowrap;
 #cal button{min-height:58px;padding:4px 2px;border:2px solid var(--line);background:#fff;color:#7b919a;line-height:1.2;cursor:default}#cal button small{display:block;font-size:13px;font-weight:700}
 #cal .has{background:var(--sea);border-color:var(--sea);color:#fff;cursor:pointer}#cal .on{background:var(--gold);border-color:var(--ink);color:var(--ink)}#cal .now{border-color:var(--ink)}
 .mon{display:flex;align-items:center;gap:12px;margin-top:14px}.mon b{min-width:9.5em;text-align:center;font-size:18px}.mon button{min-width:46px;padding:0;font-size:24px;line-height:1}
+#met button{background:#fff;border-color:#8fb0ba}#met [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 32px;margin-top:28px}
+figure{margin:0}#gAll figure{margin-top:24px}figcaption b{display:block;font-weight:800;font-size:17px}figcaption span{color:var(--soft);font-size:14px}
+.now{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-height:42px;margin-top:4px}.now b{font:400 28px/1.2 "Dela Gothic One",Rubik,sans-serif}.now span{font-size:14px;font-weight:700;color:var(--soft)}.now .up{color:#08705c}.now .down{color:var(--red)}
+.plot{position:relative;height:120px;margin:10px 8px 0 40px;touch-action:pan-y}#gAll .plot{height:190px}.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot line{stroke:var(--line);vector-effect:non-scaling-stroke}.plot .goal{stroke:#5f7a85;stroke-dasharray:5 5}.plot path{fill:none;stroke:var(--sea);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.plot i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:var(--sea);border:2px solid #fff}.plot i.thin{background:#fff;border-color:var(--sea)}.plot i.at{outline:2px solid var(--ink)}
+.plot small{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);font-size:12px;color:var(--soft);white-space:nowrap}
+.plot em{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--ink);color:#fff;font:700 13px/1.35 Rubik,sans-serif;padding:6px 10px;border-radius:8px;width:max-content;max-width:210px;pointer-events:none;z-index:2}
+.x{display:flex;justify-content:space-between;margin:8px 0 0 40px;font-size:12px;color:var(--soft)}.x.one{justify-content:center}
 summary{cursor:pointer;font-weight:800;padding:6px 0}
 @media(max-width:640px){.sk li{grid-template-columns:minmax(0,1fr) auto}.sk u{grid-row:2;grid-column:1/3}.sk em{text-align:right}}
 </style></head><body>
@@ -44,6 +54,8 @@ summary{cursor:pointer;font-weight:800;padding:6px 0}
 <header><h1 id="t"></h1><p id="when"></p><ul id="nums"></ul>
 <div class="row"><button id="ever" type="button">За весь час</button><button id="again" type="button">Оновити</button><button id="bye" type="button" class="q">Вийти</button></div><p id="note" role="status"></p></header>
 <main>
+<section><h2>Куди рухаємося</h2><p id="how"></p><div class="row" id="met" role="group" aria-label="Що показати"><button type="button" data-m="ok" aria-pressed="true">Правильно</button><button type="button" data-m="sec" aria-pressed="false">Швидкість</button></div>
+<div id="gAll"></div><div class="gs" id="gTop"></div><details><summary>Інші завдання й бої</summary><div class="gs" id="gMore"></div></details></section>
 <section><h2>Календар</h2><p>Натисни день, щоб побачити лише його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
 <section><h2>Що важко, а що легко</h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
 <section><h2>Бої</h2><ul class="sk" id="fight"></ul></section>
@@ -82,6 +94,56 @@ const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${Str
 const clock=m=>new Date(m*6e4).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
 const num=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
 const bar=(n,x,[ok,no,sec,m],c='')=>{const p=Math.round(ok/(ok+no)*100);return`<li class="${c}"><div><b>${esc(n)}</b><span>${esc(x)}</span></div><u style="--w:${p}%"></u><em>${p}%<span>${ok} з ${ok+no}${m?`, ~${Math.round(sec/m)} с`:''}</span></em></li>`};
+
+// Графіки. Кожна точка — щонайменше 5 завдань: якщо за день їх менше, додаємо наступні дні
+const TOP=[['Додавання звичайне','13 + 4',/^(ten|teen)p$/],['Додавання через десяток','8 + 7',/^overp$/],['Віднімання звичайне','17 − 5',/^(ten|teen)m$/],['Віднімання через десяток','13 − 6',/^overm$/],['Двозначні числа','24 + 10, 67 − 3',/^(unit|tens|hop|cross|two|big)[pm]$/],['Терези','8 + 5 = 10 + ?',/^scale$/]];
+const MORE=[['Знайти невідоме','11 − ? = 4',/^valve$/],['Дві дії','27 − 7 + 10',/^forge$/],['На скільки більше','13 і 17',/^gap$/],['Логічні завдання','ряди, піраміди, пари',/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy)$/],['Приклади в боях','у морі й на островах',/^fight$/]];
+const LEAST=5,FAIR=10,GOAL=90;let metric='ok',plots=[];
+const add=(o,k,v,z=1)=>{const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]=Math.max(0,c[i]+z*x))};
+// Усе, що було до запису по днях, стає першою точкою: загальна сума мінус усі відомі дні
+const slotsOf=()=>{
+  const first={},days=Object.keys(D.days).sort();for(const[k,v]of Object.entries(total(D.s)))add(first,k.replace(/\d+$/,''),v);
+  for(const d of days)for(const[k,v]of Object.entries(D.days[d]))add(first,k,v,-1);
+  let out=days.map(d=>({a:d,b:d,v:D.days[d]}));
+  if(out.length>24){const w={};for(const x of out){const t=new Date(2000+ +x.a.slice(0,2),x.a.slice(2,4)-1,+x.a.slice(4));t.setDate(t.getDate()-(t.getDay()+6)%7);const g=w[key(t.getFullYear(),t.getMonth(),t.getDate())]??={a:x.a,b:x.a,v:{}};g.b=x.b;for(const[k,v]of Object.entries(x.v))add(g.v,k,v)}out=Object.values(w)}
+  const n=sums(first);if(n[0]+n[1])out.unshift({a:'',b:'',v:first});return out;
+};
+const dm=k=>k?`${k.slice(4)}.${k.slice(2,4)}`:'початок';
+const seriesOf=(re,slots)=>{
+  const out=[];let c=[0,0,0,0],a=null;
+  slots.forEach((s,i)=>{for(const[k,v]of Object.entries(s.v))if(re.test(k))v.forEach((x,j)=>c[j]+=x);if(c[0]+c[1]&&a===null)a=s.a;if(c[0]+c[1]>=LEAST){out.push({i,a,b:s.b,v:c});c=[0,0,0,0];a=null}});
+  if(c[0]+c[1])out.push({i:slots.length-1,a,b:slots.at(-1).b,v:c,thin:true});
+  return out.map(p=>({...p,y:metric==='ok'?Math.round(p.v[0]/(p.v[0]+p.v[1])*100):p.v[3]?Math.round(p.v[2]/p.v[3]):null})).filter(p=>p.y!==null);
+};
+const mean=v=>metric==='ok'?Math.round(v[0]/(v[0]+v[1])*100):Math.round(v[2]/v[3]);
+// «Було» й «стало» — щонайменше по 10 завдань, щоб одна помилка не виглядала як «гірше»
+const pool=a=>{const c=[0,0,0,0];let n=0;for(const p of a){p.v.forEach((x,j)=>c[j]+=x);n++;if(c[0]+c[1]>=FAIR)break}return{n,y:c[3]||metric==='ok'?mean(c):null,enough:c[0]+c[1]>=FAIR}};
+const drawGraphs=()=>{
+  plots=[];const slots=slotsOf(),m=slots.length,ok=metric==='ok',un=ok?'%':' с',every=/^(?!(lv|sea|fight)$)/;
+  const made=[['Усі завдання','',every],...TOP,...MORE].map(([t,x,re])=>[t,x,seriesOf(re,slots)]);
+  const max=ok?100:Math.max(20,Math.ceil(Math.max(0,...made.flatMap(g=>g[2].map(p=>p.y)))/20)*20),X=i=>m<2?50:3+94*i/(m-1),Y=v=>100-v/max*100;
+  const fig=([t,x,pts])=>{
+    const full=pts.filter(p=>!p.thin),old=pool(full),z=pool([...full].reverse()),fair=old.enough&&z.enough&&old.n+z.n<=full.length;
+    const d=fair?z.y-old.y:null,better=ok?d>0:d<0,small=Math.abs(d)<(ok?5:3);
+    const say=!full.length?'Поки замало даних':d===null?'поки рано порівнювати':small?`майже як на початку (${old.y}${un})`:`${better?'▲ краще':'▼ гірше'}, було ${old.y}${un}`;
+    plots.push(pts);
+    return`<figure><figcaption><b>${t}</b><span>${x}</span></figcaption><div class="now">${full.length?`<b>${z.y}${un}</b>`:''}<span class="${d===null||small?'':better?'up':'down'}">${say}</span></div>
+<div class="plot" data-p="${plots.length-1}" role="img" aria-label="${t}: ${pts.map(p=>`${dm(p.b)} ${p.y}${un}`).join(', ')||'немає даних'}"><svg viewBox="0 0 100 100" preserveAspectRatio="none">${[0,max/2,max].map(v=>`<line x1="0" x2="100" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}${ok?`<line class="goal" x1="0" x2="100" y1="${Y(GOAL)}" y2="${Y(GOAL)}"/>`:''}${full.length>1?`<path d="M${full.map(p=>X(p.i)+' '+Y(p.y)).join('L')}"/>`:''}</svg>
+${[0,max/2,max].map(v=>`<small style="top:${Y(v)}%">${v}${un}</small>`).join('')}${pts.map(p=>`<i class="${p.thin?'thin':''}" style="left:${X(p.i)}%;top:${Y(p.y)}%"></i>`).join('')}</div>
+<div class="x ${m<2?'one':''}">${m?`<span>${dm(slots[0].a)}</span>`:''}${m>1?`<span>${dm(slots.at(-1).b)}</span>`:''}</div></figure>`};
+  const h=made.map(fig);$('gAll').innerHTML=h[0];$('gTop').innerHTML=h.slice(1,1+TOP.length).join('');$('gMore').innerHTML=h.slice(1+TOP.length).join('');
+  $('how').textContent=(ok?'Скільки завдань правильно з першої спроби. Пунктир — мета 90%.':'Скільки секунд думає над завданням. Чим нижче лінія, тим швидше.')+(m<2?' Лінія з’явиться, щойно буде другий день гри.':' Натисни на точку, щоб побачити подробиці.');
+  for(const b of $('met').children)b.setAttribute('aria-pressed',b.dataset.m===metric);
+};
+const point=e=>{
+  const pl=e.target.closest?.('.plot');document.querySelectorAll('.plot em').forEach(x=>x.remove());document.querySelectorAll('.plot .at').forEach(x=>x.classList.remove('at'));
+  if(!pl)return;const dots=[...pl.querySelectorAll('i')];if(!dots.length)return;
+  const r=pl.getBoundingClientRect(),gap=i=>Math.abs(parseFloat(dots[i].style.left)/100*r.width-(e.clientX-r.left));let k=0;dots.forEach((_,i)=>{if(gap(i)<gap(k))k=i});
+  const p=plots[pl.dataset.p][k],n=p.v[0]+p.v[1],t=document.createElement('em');dots[k].classList.add('at');
+  t.textContent=`${p.a===p.b?dm(p.a):dm(p.a)+' – '+dm(p.b)}: ${p.v[0]} з ${n} правильно${p.v[3]?`, ~${Math.round(p.v[2]/p.v[3])} с`:''}${p.thin?'. Замало завдань для висновку':''}`;
+  pl.append(t);const half=t.offsetWidth/2,x=parseFloat(dots[k].style.left)/100*r.width;t.style.left=Math.max(half-40,Math.min(r.width-half+8,x))+'px';
+};
+addEventListener('pointermove',point);addEventListener('pointerdown',point);
 
 let pick='',month=null; // pick: вибраний день ррммдд, порожньо — за весь час
 const key=(y,m,d)=>[y%100,m+1,d].map(x=>String(x).padStart(2,'0')).join('');
@@ -124,7 +186,7 @@ const show=async()=>{
     const join=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort().slice(-300);
     Object.assign(D,{days,hard:join(old.hard,D.s.hard),slow:join(old.slow,D.s.slow)});keep(SK,{days,hard:D.hard,slow:D.slow});
     if(!month){const t=new Date();month=[t.getFullYear(),t.getMonth()]}
-    $('in').hidden=true;$('out').hidden=false;$('note').textContent='';draw();return true;
+    $('in').hidden=true;$('out').hidden=false;$('note').textContent='';drawGraphs();draw();return true;
   }catch(e){
     tok='';if(/TOKEN|USER_|REFRESH/.test(e.message)){U=null;keep(UK,null);$('out').hidden=true;$('in').hidden=false;$('msg').textContent='Увійди ще раз.'}
     else if(D)$('note').textContent=why(e);else{$('in').hidden=false;$('msg').textContent=why(e)}
@@ -138,6 +200,7 @@ $('in').onsubmit=async e=>{
   catch(e){$('msg').textContent=why(e)}finally{$('go').disabled=false}
 };
 $('cal').onclick=e=>{const b=e.target.closest('.has');if(b){pick=b.dataset.k===pick?'':b.dataset.k;draw();scrollTo({top:0,behavior:'smooth'})}};
+$('met').onclick=e=>{const b=e.target.closest('[data-m]');if(b){metric=b.dataset.m;drawGraphs()}};
 $('ever').onclick=()=>{pick='';draw()};
 const turn=n=>{const d=new Date(month[0],month[1]+n,1);month=[d.getFullYear(),d.getMonth()];drawCal()};$('prev').onclick=()=>turn(-1);$('nextM').onclick=()=>turn(1);
 $('again').onclick=()=>{tok='';show()};
