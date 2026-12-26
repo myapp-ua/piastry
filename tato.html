@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<title>Статистика гри</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-title" content="Статистика"><meta name="theme-color" content="#075f75">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12303f;--soft:#4d6470;--deep:#075f75;--sea:#0f8fa3;--line:#d5e2e5;--red:#c9302a;--gold:#ffc531}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.45 Rubik,"Trebuchet MS",sans-serif}
+h1,h2{font-family:"Dela Gothic One",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,44px)}h2{font-size:24px;margin-bottom:6px}p{margin:0}
+header{background:var(--deep);color:#fff;padding:28px max(16px,calc(50vw - 500px))}
+main{padding:0 max(16px,calc(50vw - 500px)) 56px}
+section{padding:32px 0;border-bottom:1px solid var(--line)}section>p{color:var(--soft)}
+button,select,input{font:700 16px Rubik,sans-serif;min-height:46px;border-radius:12px;border:2px solid #8fb0ba;background:#fff;color:var(--ink);padding:8px 14px;max-width:100%}
+button{background:var(--gold);border-color:var(--gold);cursor:pointer}button.q{background:none;border-color:#ffffff88;color:#fff}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+form{max-width:380px;margin:48px auto;display:grid;gap:14px}label{display:grid;gap:5px;font-weight:700}form p{color:var(--soft)}#msg{color:var(--red);font-weight:700;min-height:24px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}.row label{display:flex;align-items:center;gap:8px}
+#when{margin-top:8px}
+#nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:18px;list-style:none;padding:0;margin:24px 0 0}
+#nums b{display:block;font:400 38px/1 "Dela Gothic One",Rubik,sans-serif;color:var(--gold);margin-bottom:5px}
+.sk{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.sk li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 9.5em;gap:4px 16px;align-items:center}
+.sk b{font-weight:800}.sk span{display:block;color:var(--soft);font-size:14px}
+.sk u{height:18px;border-radius:9px;background:#e3edef;overflow:hidden;text-decoration:none}.sk u::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--sea));border-radius:9px 4px 4px 9px}
+.sk em{font-style:normal;font-weight:800}.hard{--c:var(--red)}
+h3{font-size:17px;margin:24px 0 -4px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft);font-weight:700}td b{font-weight:800}
+td:last-child,th:last-child{padding-right:0;text-align:right;white-space:nowrap;color:var(--soft)}
+#cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:620px;margin-top:10px}#cal i{font-style:normal;font-size:14px;font-weight:700;color:var(--soft);text-align:center}
+#cal button{min-height:58px;padding:4px 2px;border:2px solid var(--line);background:#fff;color:#7b919a;line-height:1.2;cursor:default}#cal button small{display:block;font-size:13px;font-weight:700}
+#cal .has{background:var(--sea);border-color:var(--sea);color:#fff;cursor:pointer}#cal .on{background:var(--gold);border-color:var(--ink);color:var(--ink)}#cal .now{border-color:var(--ink)}
+.mon{display:flex;align-items:center;gap:12px;margin-top:14px}.mon b{min-width:9.5em;text-align:center;font-size:18px}.mon button{min-width:46px;padding:0;font-size:24px;line-height:1}
+summary{cursor:pointer;font-weight:800;padding:6px 0}
+@media(max-width:640px){.sk li{grid-template-columns:minmax(0,1fr) auto}.sk u{grid-row:2;grid-column:1/3}.sk em{text-align:right}}
+</style></head><body>
+<form id="in" hidden><h1>Статистика гри</h1><p>Увійди ніком і секретним словом сина. Лише один раз.</p>
+<label>Нік<input id="nick" autocomplete="username" autocapitalize="none" required></label>
+<label>Секретне слово<input id="pass" type="password" autocomplete="current-password" required></label>
+<button id="go">Увійти</button><p id="msg" role="alert"></p></form>
+<div id="out" hidden>
+<header><h1 id="t"></h1><p id="when"></p><ul id="nums"></ul>
+<div class="row"><button id="ever" type="button">За весь час</button><button id="again" type="button">Оновити</button><button id="bye" type="button" class="q">Вийти</button></div><p id="note" role="status"></p></header>
+<main>
+<section><h2>Календар</h2><p>Натисни день, щоб побачити лише його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
+<section><h2>Що важко, а що легко</h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
+<section><h2>Бої</h2><ul class="sk" id="fight"></ul></section>
+<section><h2>Довго думав</h2><p>Найдовші зверху.</p><table id="slow"></table></section>
+<section><h2>Останні помилки</h2><table id="bad"></table></section>
+<section><h2>Острови</h2><table id="isl"></table></section>
+</main></div>
+<script>
+{
+// Сторінка для тата. Лише читає запис гравця з бази й нічого туди не пише.
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const KEY='AIzaSyDl3Rdw8iFZ7DqnAFtwHoQyMEwse_AQ4d4',UK='piastry-tato',SK='piastry-tato-days'; // SK: дні, які ця сторінка вже бачила. У базі давні дні з часом зникають
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const ask=async(url,opt={})=>{
+  const stop=new AbortController(),t=setTimeout(()=>stop.abort(),12000);
+  try{let r;try{r=await fetch(url,{...opt,signal:stop.signal,cache:'no-store'})}catch{throw Error('NET')}
+    const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(String(j.error?.message||j.error||r.status).split(' ')[0]);return j}finally{clearTimeout(t)}
+};
+// Так само, як у грі: з ніка виходить службова адреса
+const mailOf=n=>(/^[a-z0-9]+$/.test(n)?n:'x-'+[...new TextEncoder().encode(n)].map(b=>b.toString(16).padStart(2,'0')).join(''))+'@piastry.example.com';
+let U=load(UK),tok='',D=null;
+const read=async()=>{
+  if(!tok){const j=await ask(`https://securetoken.googleapis.com/v1/token?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:`grant_type=refresh_token&refresh_token=${encodeURIComponent(U.refresh)}`});tok=j.id_token;U.refresh=j.refresh_token;keep(UK,U)}
+  const j=await ask(`https://firestore.googleapis.com/v1/projects/piastry/databases/(default)/documents/players/${U.uid}`,{headers:{Authorization:'Bearer '+tok}});
+  return{s:JSON.parse(j.fields.data.stringValue),when:new Date(j.updateTime)};
+};
+const SAY={NET:'Немає інтернету.',TOO_MANY_ATTEMPTS_TRY_LATER:'Забагато спроб. Зачекай кілька хвилин.',404:'Гравець ще нічого не зберіг.'};
+const why=e=>SAY[e.message]||(/LOGIN|PASSWORD|EMAIL/.test(e.message)?'Нік або слово не підходить.':'Не вийшло. Спробуй ще раз.');
+
+const EX={ten:['у межах 10','4 + 3','9 − 5'],teen:['до 20, без переходу','13 + 4','17 − 5'],over:['через десяток','8 + 7','13 − 6'],unit:['двоцифрове й одноцифрове','42 + 5','67 − 3'],tens:['повні десятки','30 + 20','50 − 20'],hop:['двоцифрове й десятки','24 + 10','37 − 10'],cross:['двоцифрове, через десяток','38 + 6','52 − 7'],two:['двоцифрові, без переходу','34 + 25','68 − 24'],big:['двоцифрові, через десяток','38 + 27','52 − 27']};
+const LO={bridge:['Числовий ряд','2, 4, ?, 8'],crab:['Зайвий приклад','один із чотирьох'],ford:['Порівняти приклади','де найменше'],valve:['Знайти невідоме','11 − ? = 4'],forge:['Дві дії','27 − 7 + 10'],runes:['Числова піраміда','сума двох сусідів'],pop:['Усі приклади з відповіддю','де 14'],pair:['Два числа на суму','пара на 12'],scale:['Терези','8 + 5 = 10 + ?'],pay:['Сума з монет','заплати 12'],order:['За порядком','від меншого'],match:['Знайти пару','приклад і відповідь'],square:['Квадрат 3×3','однакова сума'],spy:['Число за підказками','більше за 10']};
+const nameOf=k=>{const e=k.match(/^([a-z]+)([pm])$/);if(e&&EX[e[1]]){const m=e[2]==='m';return[(m?'Віднімання ':'Додавання ')+EX[e[1]][0],EX[e[1]][m?2:1]]}return k==='gap'?['На скільки більше','13 і 17']:LO[k]||[k,'']};
+const IS=[['Острів піастрів',0,5],['Вулкан',5,11],['Місто під водою',11,16],['Крижаний острів',17,22],['Острів джунглів',22,27],['Острів привидів',27,32],['Острів майстрів',32,37],['Острів дракона',37,42]];
+const total=s=>{const o={};for(const d of Object.values(s.stat||{}))for(const[k,v]of Object.entries(d)){const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}return o};
+const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nice=k=>k.split('-').reverse().slice(0,2).join('.');
+const clock=m=>new Date(m*6e4).toLocaleString('uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const num=(n,a,b,c)=>{const x=n%100,y=n%10;return x>10&&x<20?c:y===1?a:y>1&&y<5?b:c};
+const bar=(n,x,[ok,no,sec,m],c='')=>{const p=Math.round(ok/(ok+no)*100);return`<li class="${c}"><div><b>${esc(n)}</b><span>${esc(x)}</span></div><u style="--w:${p}%"></u><em>${p}%<span>${ok} з ${ok+no}${m?`, ~${Math.round(sec/m)} с`:''}</span></em></li>`};
+
+let pick='',month=null; // pick: вибраний день ррммдд, порожньо — за весь час
+const key=(y,m,d)=>[y%100,m+1,d].map(x=>String(x).padStart(2,'0')).join('');
+const sums=v=>Object.entries(v).reduce((a,[k,x])=>/^(lv\d*|sea|fight)$/.test(k)?a:[a[0]+x[0],a[1]+x[1],a[2]+x[2],a[3]+x[3]],[0,0,0,0]);
+const drawCal=()=>{
+  const [y,m]=month,first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=new Date(),today=key(t.getFullYear(),t.getMonth(),t.getDate());
+  $('mon').textContent=new Date(y,m,1).toLocaleString('uk-UA',{month:'long',year:'numeric'}).replace(' р.','');
+  $('cal').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<i>${d}</i>`).join('')+'<span></span>'.repeat(first)+Array.from({length:len},(_,i)=>{const k=key(y,m,i+1),v=D.days[k],n=v?sums(v):[0,0],q=n[0]+n[1];
+    return`<button type="button" data-k="${k}" class="${v?'has':''} ${k===pick?'on':''} ${k===today?'now':''}" ${v?`aria-label="${i+1}: ${q} ${num(q,'завдання','завдання','завдань')}"`:'disabled'}>${i+1}${v?`<small>${q}</small>`:''}</button>`}).join('');
+};
+const draw=()=>{
+  const {s,when}=D,now=total(s),all={};drawCal();$('ever').hidden=!pick;
+  for(const[k,v]of Object.entries(pick?D.days[pick]||{}:now))if(v[0]+v[1])all[k]=v;
+  // Складності одного виду завдань разом: valve0, valve1… це все «Знайти невідоме»
+  const kinds={};for(const[k,v]of Object.entries(all)){if(/^(lv\d*|sea|fight)$/.test(k))continue;const c=kinds[k.replace(/\d$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}
+  const list=Object.entries(kinds).map(([k,v])=>({v,n:v[0]+v[1],p:v[0]/(v[0]+v[1]),t:nameOf(k)})).sort((a,b)=>a.p-b.p||b.n-a.n);
+  const n=list.reduce((a,x)=>a+x.n,0),ok=list.reduce((a,x)=>a+x.v[0],0),stars=s.stars||[],done=IS.filter(([,,e])=>stars[e-1]>0).length;
+  const who=pick?new Date(2000+ +pick.slice(0,2),pick.slice(2,4)-1,+pick.slice(4)).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}):s.nick||U.nick;
+  $('t').textContent=`${who}: ${n?Math.round(ok/n*100)+'% з першої спроби':'ще немає завдань'}`;
+  $('when').textContent='Останнє збереження: '+when.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
+  const [,no,sec,m]=list.reduce((a,x)=>a.map((q,i)=>q+x.v[i]),[0,0,0,0]),lv=all.lv?.[0]||0;
+  $('nums').innerHTML=[[n,num(n,'завдання','завдання','завдань')],[no,num(no,'помилка','помилки','помилок')],[m?Math.round(sec/m)+' с':'–','думає над прикладом'],pick?[lv,num(lv,'рівень пройдено','рівні пройдено','рівнів пройдено')]:[done+' з 8','островів пройдено']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
+  const part=(t,a,c)=>a.length?`<h3>${t}</h3><ul class="sk ${c||''}">${a.map(x=>bar(...x.t,x.v)).join('')}</ul>`:'',big=list.filter(x=>x.n>=8),few=list.filter(x=>x.n<8);
+  $('skills').innerHTML=(part('Важко, менше 70%',big.filter(x=>x.p<.7),'hard')+part('Виходить, 70–89%',big.filter(x=>x.p>=.7&&x.p<.9))+part('Легко, від 90%',big.filter(x=>x.p>=.9))||'<h3>Поки замало даних</h3>')
+    +(few.length?`<details><summary>Замало даних, менше 8 завдань: ${few.length}</summary><ul class="sk">${few.map(x=>bar(...x.t,x.v)).join('')}</ul></details>`:'');
+  $('fight').innerHTML=(all.sea?bar('Перемоги в морі','бої з піратами',[all.sea[0],all.sea[1],0,0]):'')+(all.fight?bar('Приклади в боях','у морі й на островах',all.fight):'')||'<li>Поки без боїв</li>';
+  const rows=a=>(a||[]).map(h=>h.split('|')).filter(h=>{const d=new Date(h[0]*6e4);return!pick||key(d.getFullYear(),d.getMonth(),d.getDate())===pick});
+  const slow=rows(D.slow).sort((a,b)=>parseInt(b[2])-parseInt(a[2])).slice(0,12),bad=rows(D.hard).reverse().slice(0,15),none='<tr><td>Поки нічого</td></tr>';
+  $('slow').innerHTML=slow.map(([m,q,a])=>`<tr><td><b>${esc(q)}</b></td><td>${parseInt(a)} с, ${a.endsWith('+')?'правильно':'помилка'}</td><td>${clock(+m)}</td></tr>`).join('')||none;
+  $('bad').innerHTML=bad.map(([m,q,a])=>`<tr><td><b>${esc(q)}</b></td><td>відповів ${esc(a)}</td><td>${clock(+m)}</td></tr>`).join('')||none;
+  $('isl').innerHTML='<tr><th>Острів</th><th>Зірки</th><th>Час</th></tr>'+IS.map(([t,a,b])=>{let sec=0;for(let i=a;i<b;i++)sec+=now['lv'+i]?.[2]||0;const x=stars.slice(a,b),g=x.reduce((p,q)=>p+q,0);return`<tr><td><b>${t}</b></td><td>${g?`${g} з ${(b-a)*3}`:'ще попереду'}</td><td>${sec?Math.round(sec/60)+' хв':''}</td></tr>`}).join('');
+};
+// Дні з бази складаємо за датою (пристроїв може бути кілька) і додаємо ті, що ця сторінка запам'ятала раніше
+const show=async()=>{
+  $('note').textContent='Оновлюю…';
+  try{
+    D=await read();const old=load(SK)||{},days={...old.days};
+    const seen={};for(const[k,v]of Object.entries(D.s.days||{})){const o=seen[k.slice(-6)]??={};for(const[n,x]of Object.entries(v)){const c=o[n]??=[0,0,0,0];x.forEach((q,i)=>c[i]+=q)}}
+    for(const[k,v]of Object.entries(seen)){const a=sums(v),b=sums(days[k]||{});if(a[0]+a[1]>=b[0]+b[1])days[k]=v}
+    const join=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort().slice(-300);
+    Object.assign(D,{days,hard:join(old.hard,D.s.hard),slow:join(old.slow,D.s.slow)});keep(SK,{days,hard:D.hard,slow:D.slow});
+    if(!month){const t=new Date();month=[t.getFullYear(),t.getMonth()]}
+    $('in').hidden=true;$('out').hidden=false;$('note').textContent='';draw();return true;
+  }catch(e){
+    tok='';if(/TOKEN|USER_|REFRESH/.test(e.message)){U=null;keep(UK,null);$('out').hidden=true;$('in').hidden=false;$('msg').textContent='Увійди ще раз.'}
+    else if(D)$('note').textContent=why(e);else{$('in').hidden=false;$('msg').textContent=why(e)}
+    return false;
+  }
+};
+$('in').onsubmit=async e=>{
+  e.preventDefault();$('go').disabled=true;$('msg').textContent='Хвилинку…';const nick=$('nick').value.trim();
+  try{const j=await ask(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${KEY}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:mailOf(nick.toLowerCase().replace(/\s+/g,' ')),password:$('pass').value,returnSecureToken:true})});
+    tok=j.idToken;U={nick,uid:j.localId,refresh:j.refreshToken};keep(UK,U);$('msg').textContent='';if(await show())$('pass').value=''}
+  catch(e){$('msg').textContent=why(e)}finally{$('go').disabled=false}
+};
+$('cal').onclick=e=>{const b=e.target.closest('.has');if(b){pick=b.dataset.k===pick?'':b.dataset.k;draw();scrollTo({top:0,behavior:'smooth'})}};
+$('ever').onclick=()=>{pick='';draw()};
+const turn=n=>{const d=new Date(month[0],month[1]+n,1);month=[d.getFullYear(),d.getMonth()];drawCal()};$('prev').onclick=()=>turn(-1);$('nextM').onclick=()=>turn(1);
+$('again').onclick=()=>{tok='';show()};
+$('bye').onclick=()=>{U=D=null;tok=pick='';keep(UK,null);keep(SK,null);$('out').hidden=true;$('in').hidden=false};
+U?show():$('in').hidden=false;
+}
+</script></body></html>

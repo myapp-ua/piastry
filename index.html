@@ -908,21 +908,25 @@ const total=s=>Math.max(0,Object.values(s.earn).reduce((a,b)=>a+b,0)-Object.valu
 const most=(a,b)=>{const o={};for(const k of[...new Set([...Object.keys(a),...Object.keys(b)])].sort())o[k]=Math.max(a[k]||0,b[k]||0);return o};
 // Статистика: для кожного пристрою й теми [одразу правильно, одразу хибно, секунди, скільки разів міряли час]
 const mixStat=(a={},b={})=>{const o={};for(const d of[...new Set([...Object.keys(a),...Object.keys(b)])].sort()){o[d]={};for(const k of[...new Set([...Object.keys(a[d]||{}),...Object.keys(b[d]||{})])].sort())o[d][k]=[0,1,2,3].map(i=>Math.max(a[d]?.[k]?.[i]||0,b[d]?.[k]?.[i]||0))}return o};
+// Те саме по днях: ключ — пристрій-ррммдд, види без складності. Запис у базі має межу, тому найдавніші дні відкидаємо
+const DAYS_MAX=7000,fitDays=o=>{const ks=Object.keys(o).sort((a,b)=>a.slice(-6)<b.slice(-6)?-1:a.slice(-6)>b.slice(-6)?1:a<b?-1:1),size=k=>JSON.stringify(o[k]).length+k.length+4;let n=ks.reduce((a,k)=>a+size(k),0);while(n>DAYS_MAX&&ks.length>1){const k=ks.shift();n-=size(k);delete o[k]}return o};
+const mixDays=(a,b)=>fitDays(mixStat(a,b));
 const mixHard=(a=[],b=[])=>[...new Set([...a,...b])].sort().slice(-30);
-const cloudPart=s=>({lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
+const cloudPart=s=>({lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),days:mixDays(s.days),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
 const mergeSaves=(a,b)=>{
-  if(!b)return a;const stat=mixStat(a.stat,b.stat),hard=mixHard(a.hard,b.hard),slow=mixHard(a.slow,b.slow);if(a.era!==b.era)return cloudPart({...(a.era>b.era?a:b),stat,hard,slow}); // «почати спочатку» перемагає старий прогрес
+  if(!b)return a;const stat=mixStat(a.stat,b.stat),days=mixDays(a.days,b.days),hard=mixHard(a.hard,b.hard),slow=mixHard(a.slow,b.slow);if(a.era!==b.era)return cloudPart({...(a.era>b.era?a:b),stat,days,hard,slow}); // «почати спочатку» перемагає старий прогрес
   const [x,y]=a.at>b.at||a.at===b.at&&JSON.stringify(a)>=JSON.stringify(b)?[a,b]:[b,a]; // x новіший
   const own=x.own.map((o,i)=>o||y.own[i]);
-  return cloudPart({lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
+  return cloudPart({lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,days,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
 };
 // Дані з інтернету чи старої версії: беремо лише те, що має правильний вигляд
 const num=(v,max)=>Number.isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0;
 const purseOf=(o,re)=>Object.fromEntries(Object.entries(o&&typeof o==='object'?o:{}).filter(([k])=>re.test(k)).slice(0,60).map(([k,v])=>[k,num(v,1e6)]));
 const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
-const cleanStat=o=>Object.fromEntries(obj(o).filter(([d])=>/^d[a-z0-9]{1,8}$/.test(d)).slice(0,12).map(([d,t])=>[d,Object.fromEntries(obj(t).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)).slice(0,140).map(([k,v])=>[k,pad(v,4,0).map(x=>num(x,1e6))]))]));
+const cleanStat=(o,re=/^d[a-z0-9]{1,8}$/,most=12)=>Object.fromEntries(obj(o).filter(([d])=>re.test(d)).slice(-most).map(([d,t])=>[d,Object.fromEntries(obj(t).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)).slice(0,140).map(([k,v])=>[k,pad(v,4,0).map(x=>num(x,1e6))]))]));
+const cleanDays=o=>cleanStat(o,/^d[a-z0-9]{1,8}-\d{6}$/,90);
 const cleanHard=a=>(Array.isArray(a)?a:[]).filter(x=>/^\d{8}\|[^<>|]{1,80}\|[^<>|]{0,12}$/.test(x)).slice(-30);
-const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,60).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
+const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,60).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
 /*END MATH*/
 
 {
@@ -1007,7 +1011,7 @@ const ITEMS=[
 
 /* збереження */
 const KEY='ostriv-piastriv-1';
-const fresh=()=>({coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},hard:[],slow:[]});
+const fresh=()=>({coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},days:{},hard:[],slow:[]});
 let S=fresh();
 // quiet: зміна прийшла з інтернету, надсилати її назад не треба
 const save=quiet=>{if(!quiet)S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -1724,13 +1728,14 @@ const voyage=async to=>{
 
 /* статистика: що легко, що важко. Видно лише татові в базі, у грі її не показуємо */
 const said=q=>q.say||q.text||(q.e?show(q.e)+' = ?':q.nums?q.nums.map((n,i)=>i===q.gap?'?':n).join(', '):q.cards?q.cards.map(show).join(', '):q.rows.map((r,i)=>r.map((n,j)=>i===q.gap[0]&&j===q.gap[1]?'?':n).join(' ')).join(' / '));
-const tally=(k,v)=>{const t=S.stat[DEV]??={},c=t[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)};
+const dayKey=(d=new Date())=>[d.getFullYear()%100,d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('');
+const tally=(k,v)=>{for(const[o,d,n]of[[S.stat,DEV,k],[S.days,DEV+'-'+dayKey(),k.replace(/\d+$/,'')]]){const c=(o[d]??={})[n]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}};
 const learn=(ok,val,c=L)=>{
   const sec=Math.round((performance.now()-c.t0)/1000),timed=c.kind!=='run'&&sec<90;
   // Довго думав: від 15 секунд і в півтора раза довше, ніж зазвичай на таких прикладах. Кінець запису: + правильно, - ні
   const [t,n]=Object.values(S.stat).reduce(([a,b],o)=>{const v=o[c.q.tp];return v?[a+v[2],b+v[3]]:[a,b]},[0,0]),now=Math.floor(Date.now()/6e4);
   if(timed&&sec>=15&&(n<4||sec>=t/n*1.5))S.slow=[...S.slow,`${now}|${said(c.q)}|${sec}${ok?'+':'-'}`].slice(-30);
-  tally(c.q.tp,[ok?1:0,ok?0:1,timed?sec:0,timed?1:0]);
+  const mark=[ok?1:0,ok?0:1,timed?sec:0,timed?1:0];tally(c.q.tp,mark);if(FIGHT_KINDS.includes(c.kind))tally('fight',mark); // fight: ті самі приклади, але окремо для боїв
   if(!ok)S.hard=[...S.hard,`${now}|${said(c.q)}|${c.q.cards&&c.q.cards[val]?show(c.q.cards[val]):c.q.nums7?c.q.nums7[val]:val}`].slice(-30);
 };
 
@@ -1908,14 +1913,14 @@ const backToSea=()=>{L=null;$('stage').innerHTML='';Q.safe=5;go('deep')};
 const winDuel=()=>{
   const {foe:f,my}=L,hard=f.lv>my,left=RELICS.map((_,k)=>k).filter(k=>!S.relic[k]),k=hard&&left.length?pick(left):-1;
   const n=L.first+(k>=0?8:hard?2:0)+(wear('hat')?3:0)+(has('guns')?4:0);
-  S.wins[DEV]=(S.wins[DEV]||0)+1;if(k>=0)S.relic[k]=true;tally('sea',[1,0,Math.round((performance.now()-L.from)/1000),1]);
+  S.wins[DEV]=(S.wins[DEV]||0)+1;if(k>=0)S.relic[k]=true;tally('sea',[1,0,Math.min(900,Math.round((performance.now()-L.from)/1000)),1]);
   Q.foes=Q.foes.filter(x=>x!==f);Q.back.push({t:rnd(16,26),k:f.k});earn(n);const all=k>=0&&legend();
   backToSea();fanfare();
   popup(all?'Ти легендарний капітан!':'Перемога!',all?captain():k>=0?relicSvg(k):`<svg viewBox="0 0 40 40">${coin.replace(/<\/?svg[^>]*>/g,'')}</svg>`,
     `${k>=0?`Скарб: ${RELICS[k][0]}. `:''}+${n} ${word(n)}`+(all?'. Усі скарби твої!':''),[{t:'Пливемо!',f:()=>{}}]);
 };
 const loseDuel=()=>{
-  tally('sea',[0,1,Math.round((performance.now()-L.from)/1000),1]);save();
+  tally('sea',[0,1,Math.min(900,Math.round((performance.now()-L.from)/1000)),1]);save();
   const [x,y]=SEA.isles[S.isle];Object.assign(Q,{x:x+(x>SEA.w*.7?-1:1)*(SEA.rx+70),y:y+90,vx:0,vy:0});backToSea();
   popup('Відступаємо!',`<svg viewBox="-34 -34 262 212">${myShip()}</svg>`,'Корабель уже полагодили. Спробуй ще!',[{t:'Гаразд',f:()=>{}}]);
 };
@@ -2561,10 +2566,10 @@ addEventListener('online',()=>sync());document.addEventListener('visibilitychang
 const openCode=()=>{$('codeIn').disabled=$('codeOk').hidden=!!U;$('code').textContent=encode(S);$('codeMsg').textContent='';$('codeIn').value='';$('wipe').textContent='Почати гру спочатку';$('codeD').showModal()};
 $('codeX').onclick=()=>$('codeD').close();
 const load=()=>{const r=decode($('codeIn').value);if(!r){$('codeMsg').textContent='Код не підходить. Перевір кожен знак.';oops();return}
-  S=ledger({...fresh(),...r,era:S.era,stat:S.stat,hard:S.hard,slow:S.slow,seen:pad([r.stars[0]>0,...r.stars.slice(0,5).map(x=>x>0),...[5,5,6,7,8,9,10].map(i=>r.stars[i]>0),false,r.stars[11]>0,r.stars[15]>0,r.stars[15]>0,...[3,4,5,6,7].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)])],NS,false),mute:S.mute});save();$('codeD').close();go('map');fanfare()};
+  S=ledger({...fresh(),...r,era:S.era,stat:S.stat,days:S.days,hard:S.hard,slow:S.slow,seen:pad([r.stars[0]>0,...r.stars.slice(0,5).map(x=>x>0),...[5,5,6,7,8,9,10].map(i=>r.stars[i]>0),false,r.stars[11]>0,r.stars[15]>0,r.stars[15]>0,...[3,4,5,6,7].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)])],NS,false),mute:S.mute});save();$('codeD').close();go('map');fanfare()};
 $('codeOk').onclick=load;
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')load()};
-$('wipe').onclick=()=>{if($('wipe').textContent.startsWith('Почати')){$('wipe').textContent=U?'Стерти все на ВСІХ пристроях? Натисни ще раз':'Точно стерти піастри й речі? Натисни ще раз';return}S={...fresh(),mute:S.mute,era:S.era+1,stat:S.stat,hard:S.hard,slow:S.slow};save();soon();$('codeD').close();go('map')};
+$('wipe').onclick=()=>{if($('wipe').textContent.startsWith('Почати')){$('wipe').textContent=U?'Стерти все на ВСІХ пристроях? Натисни ще раз':'Точно стерти піастри й речі? Натисни ще раз';return}S={...fresh(),mute:S.mute,era:S.era+1,stat:S.stat,days:S.days,hard:S.hard,slow:S.slow};save();soon();$('codeD').close();go('map')};
 addEventListener('keydown',e=>{
   if(T){if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);else if(e.key==='Escape')endTale();return}
   if(screen==='deep'&&Q&&SK[e.code]&&!document.querySelector('dialog[open]')){e.preventDefault();Q.keys[SK[e.code]]=true;return}
@@ -2580,7 +2585,7 @@ matchMedia('(orientation:portrait)').addEventListener('change',()=>{if(screen===
 const boot=d=>{
   // Старі збереження (5 рівнів, 5 речей) доповнюємо нулями: зароблене лишається
   try{const s=d?.S||JSON.parse(localStorage.getItem(KEY));if(s?.stars?.length>=5){
-    S={...fresh(),...s,stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),hard:cleanHard(s.hard),slow:cleanHard(s.slow)};
+    S={...fresh(),...s,stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow)};
     S.lv0=num(s.lv0,20)||oldStart(S);if(!s.earn)ledger(S);recount();
     if(!isleOpen(S.isle))S.isle=0;
   }}catch{}

@@ -22,7 +22,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
 self.addEventListener('fetch',e=>{
   const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;
   // Сама гра: спершу свіжа з інтернету, а якщо за 3 секунди не прийшла, то збережена
-  if(r.mode==='navigate'&&u.href.startsWith(self.registration.scope)){
+  // Лише сама гра: інші сторінки (tato.html) не мають потрапити на її місце в копії
+  if(r.mode==='navigate'&&/\/(index\.html)?$/.test(u.pathname)&&u.href.startsWith(self.registration.scope)){
     const net=(async()=>{const f=await fetch(r);if(!f.ok)throw 0;await (await caches.open(V)).put('./',f.clone());return f})();
     e.waitUntil(net.catch(()=>{}));
     e.respondWith((async()=>{
