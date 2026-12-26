@@ -162,10 +162,10 @@ header .sp{flex:1}#level .sp{display:none}#level .coins{margin-left:auto}
 .pad button:active{transform:translateY(3px);box-shadow:none}
 .pad .ok{background:var(--coral);color:#fff;box-shadow:0 4px 0 var(--coral2);font-size:19px}
 
-.crabs{display:grid;grid-template-columns:repeat(4,minmax(0,220px));justify-content:center;gap:14px;padding:16px;margin:auto 0}
+.crabs{display:grid;grid-template-columns:repeat(3,minmax(0,250px));justify-content:center;gap:14px;padding:16px;margin:auto 0}
 .crabs button svg{width:100%;height:auto}
 .crabs button:disabled{opacity:.4}
-@media(max-width:640px){.crabs{grid-template-columns:repeat(2,minmax(0,170px))}.pad{grid-template-columns:repeat(3,84px)}.vault>svg{width:170px}.vault{gap:8px}}
+@media(max-width:640px){.crabs{grid-template-columns:repeat(2,minmax(0,170px))}.crabs button:last-child{grid-column:1/-1;width:50%;justify-self:center}.pad{grid-template-columns:repeat(3,84px)}.vault>svg{width:170px}.vault{gap:8px}}
 
 /* крамниця */
 #shop{background:linear-gradient(90deg,#0d7f92 0,#0fa3b1)}
@@ -422,6 +422,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .aqua .picks{padding:18px 12px 26px}.aqua .picks button{background:linear-gradient(#e8c27a,#a9772f);color:#2a1704;border:0;box-shadow:inset 0 0 0 3px #ffe7b0,0 5px 0 #3d2708;border-radius:12px 12px 26px 26px;height:84px}
 .bub{position:absolute;border-radius:50%;background:rgba(190,240,255,.55);animation:bub 7s linear infinite}@keyframes bub{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-70vh);opacity:0}}
 .bubs{display:grid;grid-template-columns:repeat(3,minmax(0,180px));justify-content:center;gap:clamp(8px,2.4vh,24px) clamp(10px,3vw,34px);margin:auto 0;padding:14px}
+.four{grid-template-columns:repeat(2,minmax(0,200px))}
 .bubs button{aspect-ratio:1;white-space:nowrap;padding:0;max-height:23vh;width:100%;justify-self:center;border-radius:50%;font-size:clamp(23px,4vw,36px);font-weight:800;color:#fff;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.12) 13%,rgba(120,220,240,.28) 60%,rgba(190,245,255,.7));box-shadow:inset 0 0 0 3px rgba(220,250,255,.85);text-shadow:0 2px 5px #04304a;animation:sail 3.4s ease-in-out infinite;transition:transform .25s,opacity .25s;max-width:23vh}
 .bubs button:nth-child(2n){animation-delay:-1.2s}.bubs button:nth-child(3n){animation-delay:-2.3s}.bubs .hit{transform:scale(1.5);opacity:0;animation:none}.bubs .out{opacity:.3}
 .pearls button{color:#2b2440;text-shadow:none;background:radial-gradient(circle at 34% 28%,#fff 0 12%,#f6ecff 34%,#cdbbe6 72%,#8f7db4);box-shadow:0 8px 16px rgba(2,14,24,.5);animation:none}
@@ -509,7 +510,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 /* телефон боком: кнопки збоку, дошка нижча */
 @media(max-height:500px) and (min-width:641px){#level header{padding-block:6px 2px}#level>#tools:not(#sky):not(#cavern):not(#reef){position:absolute;z-index:4;top:62px;left:8px;width:148px;padding:0;gap:6px;flex-direction:column}#tools button{flex:none;padding:3px 8px 4px 5px}#tools svg{width:28px;height:28px}#tools b{font-size:14px}#tools small{font-size:12px}#board{width:min(60%,500px);padding:3px 12px 5px;border-width:4px}#q{font-size:32px}#stage{min-height:0}
 .shots button{width:64px;height:64px;font-size:26px}.low{height:84px}.duel{width:min(62%,480px);margin-bottom:-14px}.duel>div{flex-basis:165px;padding-top:62px}.duel .lv{font-size:18px}.hp{top:34px}.hp svg{width:20px;height:19px}
-.bubs{gap:8px 18px;padding:6px}.bubs button{max-width:28vh;max-height:28vh;font-size:22px}.stall>svg{display:none}.tray{min-height:62px;width:min(62%,480px);padding:4px}.tray .cn{width:40px;height:40px;font-size:17px}.cn{width:54px;height:54px;font-size:21px}.stall .go{min-height:46px;padding:4px 24px 6px}.stall{padding:2px 8px 8px}
+.bubs{gap:8px 18px;padding:6px}.four{grid-template-columns:repeat(4,minmax(0,150px))}.bubs button{max-width:28vh;max-height:28vh;font-size:22px}.stall>svg{display:none}.tray{min-height:62px;width:min(62%,480px);padding:4px}.tray .cn{width:40px;height:40px;font-size:17px}.cn{width:54px;height:54px;font-size:21px}.stall .go{min-height:46px;padding:4px 24px 6px}.stall{padding:2px 8px 8px}
 #view{min-height:0}#keys{padding-block:5px 7px}#keys button{height:50px}
 .reefs{height:80px}.aqua .picks{padding:6px 12px 12px}.aqua .picks button{height:58px}#scaleA{max-height:38vh}.aqua .ledge .cap:has(~.gun){width:54px;left:calc(50% - 180px)}
 #seaP svg{height:86px}#seaP .vs div{flex-basis:110px;padding-top:38px}#seaP .big{font-size:34px}#relL{grid-template-columns:repeat(5,1fr)}#relL svg{width:44px;height:44px}}
@@ -707,7 +708,7 @@ const crabs=d=>{
   const T=d===0?rnd(7,10):d===1?rnd(8,16):rnd(d,5)*10+rnd(4,6),odd=T+pick([-2,-1,1,2]);
   const id=idE;
   const seen=new Set(),same=[];
-  while(same.length<3){const e=make(T);if(!seen.has(id(e))){seen.add(id(e));same.push(e)}}
+  while(same.length<2){const e=make(T);if(!seen.has(id(e))){seen.add(id(e));same.push(e)}}
   const o=make(odd),cards=shuffle([...same,o]);
   return {key:cards.map(show).sort().join(),cards,r:cards.indexOf(o),T};
 };
@@ -752,19 +753,19 @@ const golem=d=>{
 // ---- місто під водою ----
 // Бульбашки: лопнути всі, де потрібна відповідь. hits: номери правильних
 const pop=d=>{
-  const T=d===0?rnd(8,14):d===1?rnd(11,18):d===2?rnd(13,20):rnd(2,5)*10+rnd(4,6),ids=new Set(),cards=[],n=rnd(2,3);
+  const T=d===0?rnd(8,14):d===1?rnd(11,18):d===2?rnd(13,20):rnd(2,5)*10+rnd(4,6),ids=new Set(),cards=[],n=2;
   const make=v=>{if(d===3)return calmE(v);if(v<20&&Math.random()<.5){const b=rnd(1,Math.min(9,20-v));return E(v+b,'−',b)}const b=rnd(1,Math.min(9,v-1));return E(v-b,'+',b)};
-  while(cards.length<6){const e=make(cards.length<n?T:T+pick([-2,-1,1,2]));if(calc(e)>20&&d<3||ids.has(idE(e)))continue;ids.add(idE(e));cards.push(e)}
+  while(cards.length<4){const e=make(cards.length<n?T:T+pick([-2,-1,1,2]));if(calc(e)>20&&d<3||ids.has(idE(e)))continue;ids.add(idE(e));cards.push(e)}
   const mix=shuffle(cards),hits=mix.map((e,i)=>calc(e)===T?i:-1).filter(i=>i>=0);
-  return {key:T+':'+mix.map(show).sort().join(),T,cards:mix,hits,r:-1,ask:`Лопни всі бульбашки, де ${T}`,say:`де ${T}: ${mix.map(show).join(', ')}`};
+  return {key:T+':'+mix.map(show).sort().join(),T,cards:mix,hits,r:-1,ask:`Лопни дві бульбашки, де ${T}`,say:`де ${T}: ${mix.map(show).join(', ')}`};
 };
 // Перлини: рівно одна пара дає потрібну суму
 const pair=d=>{
   for(;;){
     const T=d===0?rnd(9,13):d===1?rnd(12,17):d===2?rnd(17,20):rnd(3,6)*10,b=d<2?rnd(Math.max(1,T-9),9):d===2?rnd(2,7):rnd(1,9),a=T-b;if(a===b||a<1)continue;
     const nums=[a,b];let k=0;
-    while(nums.length<6&&k++<300){const x=d<2?rnd(1,9):d===2?pick([rnd(2,9),rnd(10,18)]):pick([rnd(1,9),T-10+rnd(1,9)]);if(x!==T&&!nums.includes(x)&&!nums.some(y=>x+y===T))nums.push(x)}
-    if(nums.length<6)continue;const mix=shuffle(nums);
+    while(nums.length<4&&k++<300){const x=d<2?rnd(1,9):d===2?pick([rnd(2,9),rnd(10,18)]):pick([rnd(1,9),T-10+rnd(1,9)]);if(x!==T&&!nums.includes(x)&&!nums.some(y=>x+y===T))nums.push(x)}
+    if(nums.length<4)continue;const mix=shuffle(nums);
     return {key:T+':'+[...mix].sort((x,y)=>x-y),T,nums6:mix,hits:[mix.indexOf(a),mix.indexOf(b)],r:-1,ask:`Дві перлини разом дають ${T}`,say:`пара на ${T}: ${mix.join(', ')}`};
   }
 };
@@ -786,7 +787,7 @@ const mode3=[['teen','over'],['over','unit'],['unit','tens','hop'],['unit','hop'
 const some=d=>kinds[pick(mode3[d])](Math.random()<.5);
 // Сходи: торкатися прикладів за порядком відповідей. hits: порядок номерів
 const order=d=>{
-  const n=d?5:4,down=d>0&&Math.random()<.5,cards=[],v=[];
+  const n=d<2?3:4,down=d>0&&Math.random()<.5,cards=[],v=[];
   while(cards.length<n){const e=some(d),x=calc(e);if(v.some(y=>Math.abs(y-x)<(d<2?1:2)))continue;cards.push(e);v.push(x)}
   const hits=cards.map((_,i)=>i).sort((a,b)=>down?v[b]-v[a]:v[a]-v[b]);if(hits.every((x,i)=>x===i))return order(d);
   return {key:cards.map(show).sort().join()+down,cards,hits,down,r:-1,ask:down?'Від найбільшого до найменшого':'Від найменшого до найбільшого',say:'за порядком: '+cards.map(show).join(', ')};
@@ -898,11 +899,13 @@ const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,
 {
 const $=id=>document.getElementById(id);
 const TASKS=6;
+// Де в одному завданні кілька прикладів, самих завдань менше: рівень має лишатися коротким (до 16 прикладів)
+const SHORT={ford:4,crab:4,pop:4,pair:5,pay:4,order:4,match:3,square:4,spy:4};
 const LEVELS=[
   {t:'Гарматний бій',kind:'cannon',ask:'Влуч у корабель із правильною відповіддю'},
   {t:'Хиткий міст',kind:'bridge',ask:'Якого числа бракує?'},
   {t:'Стара скриня',kind:'chest',ask:'Набери відповідь, щоб відкрити замок'},
-  {t:'Зайвий краб',kind:'crab',ask:'У трьох крабів відповідь однакова. Хто зайвий?'},
+  {t:'Зайвий краб',kind:'crab',ask:'У двох крабів відповідь однакова. Хто зайвий?'},
   {t:'Кракен',kind:'kraken',ask:'Заряди ядро з правильною відповіддю'},
   {t:'Лавовий брід',kind:'ford'},
   {t:'Гаряча пара',kind:'valve',ask:'Поверни кран із потрібним числом'},
@@ -917,8 +920,8 @@ const LEVELS=[
   {t:'Морський змій',kind:'snake',ask:'Пливи до правильної перлини'},
   null, // SEA_I: тут складність моря
   {t:'Крижини',kind:'ford',skin:'floe',lo:1},
-  {t:'Ключі в кризі',kind:'match',max:4},
-  {t:'Дивний пінгвін',kind:'crab',skin:'penguin',lo:1,ask:'У трьох пінгвінів відповідь однакова. Хто зайвий?'},
+  {t:'Ключі в кризі',kind:'match'},
+  {t:'Дивний пінгвін',kind:'crab',skin:'penguin',lo:1,ask:'У двох пінгвінів відповідь однакова. Хто зайвий?'},
   {t:'Крижане вікно',kind:'square'},
   {t:'Сніговий велетень',kind:'run',skin:'yeti',gen:'chase',ask:'Удар головою блок із відповіддю'},
   {t:'Міст із ліан',kind:'bridge',lo:1,ask:'Якого числа бракує?'},
@@ -929,7 +932,7 @@ const LEVELS=[
   {t:'Хто тут привид?',kind:'spy',ask:'Хто підходить до всіх підказок?'},
   {t:'Чарівні вогники',kind:'pair',skin:'wisp',lo:1},
   {t:'Терези чаклуна',kind:'scale',lo:1,ask:'Зрівняй терези'},
-  {t:'Замки маєтку',kind:'match',lo:1,max:4},
+  {t:'Замки маєтку',kind:'match',lo:1},
   {t:'Король привидів',kind:'snake',skin:'ghost',lo:1,ask:'Лети до правильного вогника'},
   {t:'Парові труби',kind:'valve',lo:1,ask:'Поверни кран із потрібним числом'},
   {t:'Сходи майстра',kind:'order',lo:1},
@@ -1775,7 +1778,7 @@ let L=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const move=(el,frames,ms,easing='ease-in')=>{if(!calm)el.animate(frames,{duration:ms,easing,fill:'forwards'});return wait(calm?150:ms)};
-const start=i=>{L={i,from:performance.now(),...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);go('level');next()};
+const start=i=>{L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);go('level');next()};
 // stale: приклад замінили вже після помилки, тож «з першої спроби» не рахується
 const swap=()=>next(L.stale||L.miss>0&&!L.shield);
 const GEN={run:d=>sum('run',L.n<RUNPADS?d:Math.max(0,d-1)),bridge:row,crab:crabs,ford,valve,forge,runes,golem,pop,pair,scale,pay:market,snake,order,match,square,spy,finale,chase:d=>sum('chase',L.n<RUNPADS?d:Math.max(0,d-1)),duel:d=>{if(L.asked)return seaQ(d);L.asked=true;return gapQ(L.my,L.foe.lv)}};
@@ -1808,7 +1811,7 @@ const drawStars=msg=>{
 /* втеча: рівень, де бігаєш і стрибаєш. Одиниці світу умовні, екран масштабується через fit() */
 // Образи босів. Поведінка (біг, політ, постріли) спільна, різні малюнки й слова
 // На інших островах ті самі задачі звуться іншими словами
-const WORDS={floe:['на камінь','на крижину'],firefly:['Лопни всі бульбашки','Торкни світлячків'],wisp:['Дві перлини','Два вогники']};
+const WORDS={floe:['на камінь','на крижину'],firefly:['Лопни дві бульбашки','Торкни двох світлячків'],wisp:['Дві перлини','Два вогники']};
 const reword=t=>{const w=WORDS[L.skin];return w?t.replace(...w):t};
 const SKIN={
   golem:{art:golemArt,start:'Голем закипів! Ухиляйся!',done:'Охолов! Біжи до корабля!'},
@@ -2116,8 +2119,8 @@ ${PAD}</div>`,
   forge:()=>`<div class="vault"><svg id="chest" viewBox="0 0 300 250" aria-hidden="true">${anvilArt(L.n)}</svg>${PAD}</div>`,
   runes:q=>`<div class="gate" id="gate"><svg viewBox="0 -14 600 314" aria-hidden="true">${gateArt}</svg><div class="pyr">${q.rows.map((r,y)=>`<div>${r.map((x,j)=>y===q.gap[0]&&j===q.gap[1]?'<b class="gap">?</b>':`<b>${x}</b>`).join('')}</div>`).join('')}</div></div><div class="picks">${q.opts.map(o=>`<button class="slab" data-a="${o}">${o}</button>`).join('')}</div>`,
   golem:q=>`${L.skin==='ape'?'<div id="hearts"></div>':''}<svg id="golem" class="boss" viewBox="0 0 600 300" role="img" aria-label="${L.t}">${skin().art(TASKS-L.n)}</svg><div class="magma low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>${LEDGE(gun)}`,
-  pop:q=>`<div class="bubs">${q.cards.map((c,j)=>`<button data-m="${j}">${show(c)}</button>`).join('')}</div>`,
-  pair:q=>`<div class="bubs pearls" id="pearls">${q.nums6.map((x,j)=>`<button data-m="${j}">${x}</button>`).join('')}</div>`,
+  pop:q=>`<div class="bubs four">${q.cards.map((c,j)=>`<button data-m="${j}">${show(c)}</button>`).join('')}</div>`,
+  pair:q=>`<div class="bubs four pearls" id="pearls">${q.nums6.map((x,j)=>`<button data-m="${j}">${x}</button>`).join('')}</div>`,
   scale:q=>`<svg id="scaleA" viewBox="-10 30 620 270" aria-hidden="true">${scaleArt(q)}</svg><div class="picks">${q.opts.map(o=>`<button data-a="${o}">${o}</button>`).join('')}</div>`,
   pay:()=>`<div class="stall" id="stall"><svg viewBox="40 60 520 240" aria-hidden="true">${S.isle===7?dragonArt('glad'):krakenArt('glad')}</svg><div class="tray" id="tray"></div><div class="till">${COINS.slice(0,dif(L)>1?5:4).map(c=>`<button class="cn c${c}" data-c="${c}" aria-label="Монета ${c}">${c}</button>`).join('')}</div><button class="btn go" data-p="1">Заплатити</button></div>`,
   duel:q=>`<div class="duel"><div id="mineS"><b class="lv">${L.my}</b><div class="hp" id="hpA" role="img"></div><svg class="bob" viewBox="-34 -34 262 212">${myShip()}${captain().replace('<svg class="cap"','<svg x="1" y="54" width="48" height="60"')}</svg></div><div id="kh">${badge(L.foe.lv)}<div class="hp" id="hpB"></div><svg class="bob" viewBox="-20 -14 220 184">${foeShip(L.foe.k,L.foe.lv)}</svg></div></div><div class="water low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>`,
