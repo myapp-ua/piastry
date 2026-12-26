@@ -1748,10 +1748,11 @@ let Q=null;
 const inIsle=(x,y,k)=>SEA.isles.findIndex(([a,b])=>((x-a)/(SEA.rx*k))**2+((y-b)/(SEA.ry*k))**2<1);
 const spot=away=>{let x,y;for(let i=0;i<300;i++){x=rnd(140,SEA.w-140);y=rnd(230,SEA.h-110);if(inIsle(x,y,1.45)<0&&Math.hypot(x-Q.x,y-Q.y)>away&&[...Q.loot,...Q.foes].every(o=>Math.hypot(o.x-x,o.y-y)>230))break}return{x,y}};
 const LOOT=[['Скриня',chestSmall],['Бочка',barrel],['Пляшка','<g transform="translate(14 4) rotate(18 30 40) scale(.46)">'+bottle+'</g>']];
-const addLoot=()=>Q.loot.push({...spot(300),k:rnd(0,2),t:rnd(0,9)});
+// Знахідок мало, щоб не заважали плавати: переважно скрині, нові з'являються не перед носом
+const LOOT_MAX=4,addLoot=(k=pick([0,0,1,2]),away=300)=>Q.loot.push({...spot(away),k,t:rnd(0,9)});
 // Три вороги: слабший, трохи сильніший, набагато сильніший
 const addFoe=(k,away=620)=>{const my=rank(),lv=Math.max(1,my+[-rnd(1,3),rnd(1,2),rnd(3,5)][k]);Q.foes.push({...spot(away),k,lv,hp:4+k,face:1,to:null,t:rnd(0,9)})};
-const setSail=()=>{const [x,y]=SEA.isles[S.isle];const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14};for(let i=0;i<10;i++)addLoot();[0,1,2,1,0].forEach(k=>addFoe(k))};
+const setSail=()=>{const [x,y]=SEA.isles[S.isle];const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14};[0,0,1,2].forEach(k=>addLoot(k));[0,1,2,1,0].forEach(k=>addFoe(k))};
 const toSea=()=>{setSail();S.seen[13]?go('deep'):tell(13,()=>go('deep'),'Пливемо!')};
 const mk=(o,cls,html,w)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=`<div style="width:${w}px">${html}</div>`;$('bayW').append(e);o.el=e;return o};
 const badge=lv=>{const my=rank();return`<b class="lv ${lv>my?'hard':lv<my?'soft':''}">${lv}</b>`};
@@ -1798,7 +1799,7 @@ const tickSea=dt=>{
   }
   if(tripTime(dt))return;
   for(const o of q.loot)if(Math.hypot(q.x-o.x,q.y-o.y)<84){q.vx=q.vy=0;return openLoot(o)}
-  q.back=q.back.filter(b=>{if((b.t-=dt)>0)return true;if(b.k===undefined){addLoot();showLoot(q.loot.at(-1))}else{addFoe(b.k);showFoe(q.foes.at(-1))}return false});
+  q.back=q.back.filter(b=>{if((b.t-=dt)>0)return true;if(b.k===undefined){if(q.loot.length<LOOT_MAX){addLoot(undefined,650);showLoot(q.loot.at(-1))}}else{addFoe(b.k);showFoe(q.foes.at(-1))}return false});
   const d=inIsle(q.x,q.y,1.32);
   if(d!==q.dock){q.dock=d;const b=$('land'),ok=d<0||canLand(d);b.hidden=d<0;b.disabled=!ok;b.classList.toggle('off',!ok);b.textContent=d<0?'':ok?`На берег: ${HARBOR[d]}`:landed(d)?'Острів пройдено':firstDo(d)}
 };
@@ -1831,7 +1832,7 @@ const openLoot=o=>{
   popup(LOOT[o.k][0]+'!',`<svg viewBox="0 0 80 84">${LOOT[o.k][1]}</svg><p class="big">${q.text||show(q.e)+' = ?'}</p>`,'Порахуй і відкрий',q.opts.map(v=>({t:v,c:'num',f:el=>{
     const ok=v===q.r;if(!miss){learn(ok,v,c);Q.run=bumpD(ok,Q.run)}
     if(!ok&&!miss){miss++;el.disabled=true;oops();save();$('seaS').textContent='Ще одна спроба!';return true}
-    Q.loot=Q.loot.filter(x=>x!==o);o.el.remove();Q.back.push({t:rnd(18,30)});
+    Q.loot=Q.loot.filter(x=>x!==o);o.el.remove();Q.back.push({t:rnd(40,60)});
     if(!ok){oops();save();seaNote('Знахідка потонула!');return} // друга помилка: нову знахідку море принесе згодом
     const n=((miss?1:3)+(has('net')?2:0))*(Q.twice?2:1);Q.twice=false;earn(n);good();seaNote(`+${n} ${word(n)}`);
   }})));
