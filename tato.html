@@ -31,7 +31,7 @@ table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}td,th{t
 td:last-child,th:last-child{padding-right:0;text-align:right;white-space:nowrap;color:var(--soft)}
 #cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:620px;margin-top:10px}#cal i{font-style:normal;font-size:14px;font-weight:700;color:var(--soft);text-align:center}
 #cal button{min-height:58px;padding:4px 2px;border:2px solid var(--line);background:#fff;color:#7b919a;line-height:1.2;cursor:default}#cal button small{display:block;font-size:13px;font-weight:700}
-#cal .has{background:var(--sea);border-color:var(--sea);color:#fff;cursor:pointer}#cal .on{background:var(--gold);border-color:var(--ink);color:var(--ink)}#cal .now{border-color:var(--ink)}
+#cal .has{background:var(--sea);border-color:var(--sea);color:#fff;cursor:pointer}#cal .on{background:var(--gold);border-color:var(--ink);color:var(--ink)}#cal .today{border-color:var(--ink)}
 .mon{display:flex;align-items:center;gap:12px;margin-top:14px}.mon b{min-width:9.5em;text-align:center;font-size:18px}.mon button{min-width:46px;padding:0;font-size:24px;line-height:1}
 #met button{background:#fff;border-color:#8fb0ba}#met [aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
 .gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:30px 32px;margin-top:28px}
@@ -152,7 +152,7 @@ const drawCal=()=>{
   const [y,m]=month,first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=new Date(),today=key(t.getFullYear(),t.getMonth(),t.getDate());
   $('mon').textContent=new Date(y,m,1).toLocaleString('uk-UA',{month:'long',year:'numeric'}).replace(' р.','');
   $('cal').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<i>${d}</i>`).join('')+'<span></span>'.repeat(first)+Array.from({length:len},(_,i)=>{const k=key(y,m,i+1),v=D.days[k],n=v?sums(v):[0,0],q=n[0]+n[1];
-    return`<button type="button" data-k="${k}" class="${v?'has':''} ${k===pick?'on':''} ${k===today?'now':''}" ${v?`aria-label="${i+1}: ${q} ${num(q,'завдання','завдання','завдань')}"`:'disabled'}>${i+1}${v?`<small>${q}</small>`:''}</button>`}).join('');
+    return`<button type="button" data-k="${k}" class="${v?'has':''} ${k===pick?'on':''} ${k===today?'today':''}" ${v?`aria-label="${i+1}: ${q} ${num(q,'завдання','завдання','завдань')}"`:'disabled'}>${i+1}${v?`<small>${q}</small>`:''}</button>`}).join('');
 };
 const draw=()=>{
   const {s,when}=D,now=total(s),all={};drawCal();$('ever').hidden=!pick;
