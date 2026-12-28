@@ -43,6 +43,7 @@ figure{margin:0}#gAll figure{margin-top:24px}figcaption b{display:block;font-wei
 .plot small{position:absolute;right:calc(100% + 6px);transform:translateY(-50%);font-size:12px;color:var(--soft);white-space:nowrap}
 .plot em{position:absolute;bottom:calc(100% + 4px);transform:translateX(-50%);background:var(--ink);color:#fff;font:700 13px/1.35 Rubik,sans-serif;padding:6px 10px;border-radius:8px;width:max-content;max-width:210px;pointer-events:none;z-index:2}
 .x{display:flex;justify-content:space-between;margin:8px 0 0 40px;font-size:12px;color:var(--soft)}.x.one{justify-content:center}
+h2 span{display:block;font:700 16px/1.4 Rubik,sans-serif;color:var(--soft);margin-top:4px}
 summary{cursor:pointer;font-weight:800;padding:6px 0}
 @media(max-width:640px){.sk li{grid-template-columns:minmax(0,1fr) auto}.sk u{grid-row:2;grid-column:1/3}.sk em{text-align:right}}
 </style></head><body>
@@ -56,12 +57,12 @@ summary{cursor:pointer;font-weight:800;padding:6px 0}
 <main>
 <section><h2>Куди рухаємося</h2><p id="how"></p><div class="row" id="met" role="group" aria-label="Що показати"><button type="button" data-m="ok" aria-pressed="true">Правильно</button><button type="button" data-m="sec" aria-pressed="false">Швидкість</button></div>
 <div id="gAll"></div><div class="gs" id="gTop"></div><details><summary>Інші завдання й бої</summary><div class="gs" id="gMore"></div></details></section>
-<section><h2>Календар</h2><p>Натисни день, щоб побачити лише його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
-<section><h2>Що важко, а що легко</h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
-<section><h2>Бої</h2><ul class="sk" id="fight"></ul></section>
-<section><h2>Довго думав</h2><p>Найдовші зверху.</p><table id="slow"></table></section>
-<section><h2>Останні помилки</h2><table id="bad"></table></section>
-<section><h2>Острови</h2><table id="isl"></table></section>
+<section><h2>Календар</h2><p>Сторінка сама показує останній день гри. Натисни інший, щоб побачити його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
+<section><h2>Що важко, а що легко<span class="dd"></span></h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
+<section><h2>Бої<span class="dd"></span></h2><ul class="sk" id="fight"></ul></section>
+<section><h2>Довго думав<span class="dd"></span></h2><p>Найдовші зверху.</p><table id="slow"></table></section>
+<section><h2>Останні помилки<span class="dd"></span></h2><table id="bad"></table></section>
+<section><h2>Острови<span>За весь час</span></h2><table id="isl"></table></section>
 </main></div>
 <script>
 {
@@ -146,6 +147,7 @@ const point=e=>{
 addEventListener('pointermove',point);addEventListener('pointerdown',point);
 
 let pick='',month=null; // pick: вибраний день ррммдд, порожньо — за весь час
+const lastDay=()=>Object.keys(D.days).filter(k=>{const n=sums(D.days[k]);return n[0]+n[1]}).sort().at(-1)||'';
 const key=(y,m,d)=>[y%100,m+1,d].map(x=>String(x).padStart(2,'0')).join('');
 const sums=v=>Object.entries(v).reduce((a,[k,x])=>/^(lv\d*|sea|fight)$/.test(k)?a:[a[0]+x[0],a[1]+x[1],a[2]+x[2],a[3]+x[3]],[0,0,0,0]);
 const drawCal=()=>{
@@ -155,23 +157,24 @@ const drawCal=()=>{
     return`<button type="button" data-k="${k}" class="${v?'has':''} ${k===pick?'on':''} ${k===today?'today':''}" ${v?`aria-label="${i+1}: ${q} ${num(q,'завдання','завдання','завдань')}"`:'disabled'}>${i+1}${v?`<small>${q}</small>`:''}</button>`}).join('');
 };
 const draw=()=>{
-  const {s,when}=D,now=total(s),all={};drawCal();$('ever').hidden=!pick;
+  const {s,when}=D,now=total(s),all={};drawCal();$('ever').hidden=!pick&&!lastDay();$('ever').textContent=pick?'За весь час':'Останній день';
   for(const[k,v]of Object.entries(pick?D.days[pick]||{}:now))if(v[0]+v[1])all[k]=v;
   // Складності одного виду завдань разом: valve0, valve1… це все «Знайти невідоме»
   const kinds={};for(const[k,v]of Object.entries(all)){if(/^(lv\d*|sea|fight)$/.test(k))continue;const c=kinds[k.replace(/\d$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}
   const list=Object.entries(kinds).map(([k,v])=>({v,n:v[0]+v[1],p:v[0]/(v[0]+v[1]),t:nameOf(k)})).sort((a,b)=>a.p-b.p||b.n-a.n);
   const n=list.reduce((a,x)=>a+x.n,0),ok=list.reduce((a,x)=>a+x.v[0],0),stars=s.stars||[],done=IS.filter(([,,e])=>stars[e-1]>0).length;
   const who=pick?new Date(2000+ +pick.slice(0,2),pick.slice(2,4)-1,+pick.slice(4)).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}):s.nick||U.nick;
+  for(const x of document.querySelectorAll('.dd'))x.textContent=pick?who:'За весь час';
   $('t').textContent=`${who}: ${n?Math.round(ok/n*100)+'% з першої спроби':'ще немає завдань'}`;
   $('when').textContent='Останнє збереження: '+when.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const [,no,sec,m]=list.reduce((a,x)=>a.map((q,i)=>q+x.v[i]),[0,0,0,0]),lv=all.lv?.[0]||0;
   $('nums').innerHTML=[[n,num(n,'завдання','завдання','завдань')],[no,num(no,'помилка','помилки','помилок')],[m?Math.round(sec/m)+' с':'–','думає над прикладом'],pick?[lv,num(lv,'рівень пройдено','рівні пройдено','рівнів пройдено')]:[done+' з 8','островів пройдено']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
   const part=(t,a,c)=>a.length?`<h3>${t}</h3><ul class="sk ${c||''}">${a.map(x=>bar(...x.t,x.v)).join('')}</ul>`:'',big=list.filter(x=>x.n>=8),few=list.filter(x=>x.n<8);
-  $('skills').innerHTML=(part('Важко, менше 70%',big.filter(x=>x.p<.7),'hard')+part('Виходить, 70–89%',big.filter(x=>x.p>=.7&&x.p<.9))+part('Легко, від 90%',big.filter(x=>x.p>=.9))||'<h3>Поки замало даних</h3>')
-    +(few.length?`<details><summary>Замало даних, менше 8 завдань: ${few.length}</summary><ul class="sk">${few.map(x=>bar(...x.t,x.v)).join('')}</ul></details>`:'');
+  $('skills').innerHTML=(part('Важко, менше 70%',big.filter(x=>x.p<.7),'hard')+part('Виходить, 70–89%',big.filter(x=>x.p>=.7&&x.p<.9))+part('Легко, від 90%',big.filter(x=>x.p>=.9))||(few.length?'':'<h3>Поки замало даних</h3>'))
+    +(few.length?`<details ${pick?'open':''}><summary>Замало даних, менше 8 завдань: ${few.length}</summary><ul class="sk">${few.map(x=>bar(...x.t,x.v)).join('')}</ul></details>`:'');
   $('fight').innerHTML=(all.sea?bar('Перемоги в морі','бої з піратами',[all.sea[0],all.sea[1],0,0]):'')+(all.fight?bar('Приклади в боях','у морі й на островах',all.fight):'')||'<li>Поки без боїв</li>';
   const rows=a=>(a||[]).map(h=>h.split('|')).filter(h=>{const d=new Date(h[0]*6e4);return!pick||key(d.getFullYear(),d.getMonth(),d.getDate())===pick});
-  const slow=rows(D.slow).sort((a,b)=>parseInt(b[2])-parseInt(a[2])).slice(0,12),bad=rows(D.hard).reverse().slice(0,15),none='<tr><td>Поки нічого</td></tr>';
+  const slow=rows(D.slow).sort((a,b)=>parseInt(b[2])-parseInt(a[2])).slice(0,12),bad=rows(D.hard).reverse().slice(0,15),none=`<tr><td>${pick?'Немає записів за цей день':'Поки нічого'}</td></tr>`;
   $('slow').innerHTML=slow.map(([m,q,a])=>`<tr><td><b>${esc(q)}</b></td><td>${parseInt(a)} с, ${a.endsWith('+')?'правильно':'помилка'}</td><td>${clock(+m)}</td></tr>`).join('')||none;
   $('bad').innerHTML=bad.map(([m,q,a])=>`<tr><td><b>${esc(q)}</b></td><td>відповів ${esc(a)}</td><td>${clock(+m)}</td></tr>`).join('')||none;
   $('isl').innerHTML='<tr><th>Острів</th><th>Зірки</th><th>Час</th></tr>'+IS.map(([t,a,b])=>{let sec=0;for(let i=a;i<b;i++)sec+=now['lv'+i]?.[2]||0;const x=stars.slice(a,b),g=x.reduce((p,q)=>p+q,0);return`<tr><td><b>${t}</b></td><td>${g?`${g} з ${(b-a)*3}`:'ще попереду'}</td><td>${sec?Math.round(sec/60)+' хв':''}</td></tr>`}).join('');
@@ -185,7 +188,7 @@ const show=async()=>{
     for(const[k,v]of Object.entries(seen)){const a=sums(v),b=sums(days[k]||{});if(a[0]+a[1]>=b[0]+b[1])days[k]=v}
     const join=(a,b)=>[...new Set([...(a||[]),...(b||[])])].sort().slice(-300);
     Object.assign(D,{days,hard:join(old.hard,D.s.hard),slow:join(old.slow,D.s.slow)});keep(SK,{days,hard:D.hard,slow:D.slow});
-    if(!month){const t=new Date();month=[t.getFullYear(),t.getMonth()]}
+    pick=lastDay();{const t=pick?new Date(2000+ +pick.slice(0,2),pick.slice(2,4)-1,1):new Date();month=[t.getFullYear(),t.getMonth()]} // одразу показуємо останній день гри
     $('in').hidden=true;$('out').hidden=false;$('note').textContent='';drawGraphs();draw();return true;
   }catch(e){
     tok='';if(/TOKEN|USER_|REFRESH/.test(e.message)){U=null;keep(UK,null);$('out').hidden=true;$('in').hidden=false;$('msg').textContent='Увійди ще раз.'}
@@ -201,7 +204,7 @@ $('in').onsubmit=async e=>{
 };
 $('cal').onclick=e=>{const b=e.target.closest('.has');if(b){pick=b.dataset.k===pick?'':b.dataset.k;draw();scrollTo({top:0,behavior:'smooth'})}};
 $('met').onclick=e=>{const b=e.target.closest('[data-m]');if(b){metric=b.dataset.m;drawGraphs()}};
-$('ever').onclick=()=>{pick='';draw()};
+$('ever').onclick=()=>{pick=pick?'':lastDay();draw()};
 const turn=n=>{const d=new Date(month[0],month[1]+n,1);month=[d.getFullYear(),d.getMonth()];drawCal()};$('prev').onclick=()=>turn(-1);$('nextM').onclick=()=>turn(1);
 $('again').onclick=()=>{tok='';show()};
 $('bye').onclick=()=>{U=D=null;tok=pick='';keep(UK,null);keep(SK,null);$('out').hidden=true;$('in').hidden=false};
