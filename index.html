@@ -789,7 +789,60 @@ const options=r=>{
   return shuffle([r,near[0],near[1]]);
 };
 const tag=(q,tp)=>({...q,tp}); // tp: тема для статистики
-const sum=(kind,d)=>{const k=ladder[kind][d],e=kinds[k](Math.random()<.5);return {tp:k+(e.op==='+'?'p':'m'),key:show(e),e,r:calc(e),opts:options(calc(e))}};
+// ---- приклади під гравця ----
+// MIX: набір для п'ятірки островів, {role: {вид: роль}, step}. Гра ставить його лише на час, коли складає завдання. Немає набору — усе, як задумав автор
+// Ролі прикладів: w важке, s виходить, t спробувати нове, e легке. Для ігор зі своїми завданнями: w на сходинку легше, u на сходинку важче
+let MIX=null;const setMix=m=>{MIX=m};
+const SHARE=[{w:.2,s:.5,e:.3},{w:.3,s:.5,t:.1,e:.1},{w:.3,s:.4,t:.25,e:.05}]; // частки за сходинкою рівня: після помилок легшає
+// Легший крок: 13 − 4 замість 13 − 8, після десятка лишається зовсім трохи
+const gentle=(k,p)=>{let e,i=0;do e=kinds[k](p);while(/^(over|cross)$/.test(k)&&(p?e.a%10+e.b-10:e.b-e.a%10)>3&&i++<60);return e};
+// Приклад для гри: за набором гравця, а якщо для ролі нічого немає, то звичайний def
+const anyE=def=>{
+  if(MIX){let x=Math.random();const g=SHARE[Math.min(2,MIX.step)],z=Object.keys(g).find(k=>(x-=g[k])<0)||'s',own=Object.keys(MIX.role).filter(k=>MIX.role[k]===z&&LADDER.includes(k.slice(0,-1)));
+    if(own.length){const c=pick(own),k=c.slice(0,-1),p=c.endsWith('p');return{k,e:z==='w'&&MIX.step<2?gentle(k,p):kinds[k](p)}}}
+  return{k:def,e:kinds[def](Math.random()<.5)};
+};
+const LADDER=['ten','teen','over','unit','tens','hop','cross','two'];
+const PLAN={min:8,half:20,same:4,ease:3,turn:.15}; // min: від скількох завдань робимо висновок; half: через стільки нових завдань стара відповідь важить удвічі менше; turn: яка зміна вже є динамікою
+const LOGIC=/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy|latin|signs)$/,NOTASK=/^(lv\d*|sea|fight|q[sl][pm][ab])$/;
+// Уся історія гравця: дні від найновішого до найдавнішого, а все, що було до запису по днях, одним куском у кінці
+const history=(stat,days)=>{
+  const add=(o,k,v,z=1)=>{const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]=Math.max(0,c[i]+z*x))},all={},by={};
+  for(const t of Object.values(stat))for(const[k,v]of Object.entries(t))if(!NOTASK.test(k))add(all,k.replace(/\d+$/,''),v);
+  for(const[d,t]of Object.entries(days))for(const[k,v]of Object.entries(t))if(!NOTASK.test(k)){const n=k.replace(/\d+$/,'');add(by[d.slice(-6)]??={},n,v);add(all,n,v,-1)}
+  return[...Object.keys(by).sort().reverse().map(d=>by[d]),all];
+};
+// Висновок про кожен вид: weak важко, same виходить, easy легко, slow правильно, але довго, few замало даних
+const judge=parts=>{
+  const names=[...new Set(parts.flatMap(o=>Object.keys(o)))],o={};let sec=0,m=0;for(const x of parts)for(const v of Object.values(x)){sec+=v[2];m+=v[3]}
+  for(const k of names){
+    const c=parts.map(x=>x[k]).filter(v=>v&&v[0]+v[1]>0);let n=0,ok=0,W=0,t=0,T=0,a=[0,0],b=[0,0];
+    for(const v of c){const q=v[0]+v[1],w=.5**(n/PLAN.half);ok+=w*v[0];W+=w*q;if(v[3]){const u=w*v[3];t+=u*v[2]/v[3];T+=u}const z=a[1]<PLAN.min?a:b;z[0]+=v[0];z[1]+=q;n+=q}
+    if(!n)continue;const p=ok/W,now=a[0]/a[1],turn=b[1]>=PLAN.min?now-b[0]/b[1]:0,quick=T&&m&&t/T<=sec/m;
+    let is=n<PLAN.min?'few':p<.7?'weak':p<.9?'same':quick?'easy':'slow';
+    // Динаміка: старі помилки не тримають у важких, а свіжий спад не ховається за старими успіхами
+    if(is==='weak'&&turn>=PLAN.turn&&now>=.8)is='same';
+    if(is!=='few'&&turn<=-PLAN.turn)is=now<.7?'weak':is==='easy'||is==='slow'?'same':is;
+    o[k]={n,p,now,turn,is};
+  }
+  return o;
+};
+// Набір для наступної п'ятірки: {вид: роль}. Порожній, якщо гравець ще мало розв'язав
+const mixPlan=(stat,days)=>{
+  const o=judge(history(stat,days)),role={},of=k=>o[k]?.is||'few',step=k=>LADDER.indexOf(k.slice(0,-1)),sums=Object.keys(o).filter(k=>/[pm]$/.test(k)&&step(k)>=0),by=(a,b)=>o[a].p-o[b].p||o[b].n-o[a].n||(a<b?-1:1);
+  // Одне важке за раз, найнижче на драбинці. Вище чекає своєї черги
+  const w=sums.filter(k=>of(k)==='weak').sort((a,b)=>step(a)-step(b)||by(a,b))[0];if(w)role[w]='w';
+  for(const k of sums.filter(k=>/^(same|slow)$/.test(of(k))).sort(by).slice(0,PLAN.same))role[k]='s';
+  for(const k of sums.filter(k=>of(k)==='easy').sort((a,b)=>step(b)-step(a)||by(a,b))){
+    if(Object.values(role).filter(x=>x==='e').length<PLAN.ease)role[k]='e';
+    // Нове пробуємо, коли легко йде все нижче з тим самим знаком
+    const next=LADDER.slice(step(k)+1).map(x=>x+k.slice(-1)).find(x=>!/^(easy|slow)$/.test(of(x)));if(next&&of(next)==='few')role[next]='t';
+  }
+  for(const k of Object.keys(o))if(!sums.includes(k)&&/^(weak|easy)$/.test(of(k)))role[k]=of(k)==='weak'?'w':'u';
+  return role;
+};
+const cleanMix=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'&&!Array.isArray(o)?o:{}).filter(([k,v])=>/^[1-9]$/.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([a,b])=>/^[a-z]{2,8}$/.test(a)&&/^[wsteu]$/.test(b)).slice(0,40).sort(([a],[b])=>a<b?-1:1))]));
+const sum=(kind,d)=>{const {k,e}=anyE(ladder[kind][d]);return {tp:k+(e.op==='+'?'p':'m'),key:show(e),e,r:calc(e),opts:options(calc(e))}};
 const row=d=>{
   let steps,start,n=5;
   if(d===0){const k=pick([1,2,10]);steps=[k];start=k===1?rnd(1,14):k===2?rnd(1,5)*2:rnd(0,4)*10}
@@ -855,7 +908,7 @@ const runes=d=>{
 const golem=d=>{
   const k=rnd(0,2);
   if(k===1)return tag(valve(d),'valve'+d);if(k===2)return tag(forge(d),'forge'+d);
-  const n=['teen','over','unit','hop'][d],e=kinds[n](Math.random()<.5);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
+  const {k:n,e}=anyE(['teen','over','unit','hop'][d]);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
 };
 // ---- місто під водою ----
 // Бульбашки: лопнути всі, де потрібна відповідь. hits: номери правильних
@@ -890,11 +943,11 @@ const COINS=[1,2,5,10,20];
 const market=d=>{const P=[[6,13],[14,24],[25,39],[40,69]][d],n=rnd(...P);return {key:'ціна '+n,price:n,r:n,ask:`Заплати рівно ${n}`,say:`заплатити ${n}`}};
 const snake=d=>{
   const k=rnd(0,2);if(k===1)return tag(scale(d),'scale'+d);if(k===2)return tag(valve(d),'valve'+d);
-  const n=['over','unit','hop','cross'][d],e=kinds[n](Math.random()<.5);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
+  const {k:n,e}=anyE(['over','unit','hop','cross'][d]);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
 };
 // ---- далекі острови ----
 const mode3=[['teen','over'],['over','unit'],['unit','tens','hop'],['unit','hop','cross']];
-const some=d=>kinds[pick(mode3[d])](Math.random()<.5);
+const some=d=>MIX&&Math.random()<.75?anyE(pick(mode3[d])).e:kinds[pick(mode3[d])](Math.random()<.5); // кожна четверта картка звичайна, щоб завжди набрати різні відповіді
 // Сходи: торкатися прикладів за порядком відповідей. hits: порядок номерів
 const order=d=>{
   const n=d<2?3:4,down=d>0&&Math.random()<.5,cards=[],v=[];
@@ -934,7 +987,7 @@ const spy=d=>{
 // Дракон питає про все, що було в дорозі
 const finale=d=>{
   const k=rnd(0,4);if(k===1)return tag(scale(d),'scale'+d);if(k===2)return tag(valve(d),'valve'+d);if(k===3)return tag(forge(d),'forge'+d);
-  const n=['unit','hop','cross','two'][d],e=kinds[n](Math.random()<.5);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
+  const {k:n,e}=anyE(['unit','hop','cross','two'][d]);return tag(T3(show(e),calc(e)),n+(e.op==='+'?'p':'m'));
 };
 // ---- нові острови ----
 // Стрибок через десяток: 38 + 6 це спершу 2 до 40, потім ще 4. Відняти так само, лише назад: 42 − 5 це 2 до 40 і ще 3
@@ -956,7 +1009,7 @@ const hintQ=d=>{
 // Боси: дві третини звичайних прикладів, третина — те, що щойно вчили на острові
 const bossQ=(sets,extra=[])=>d=>{
   if(extra.length&&Math.random()<.34)return pick(extra)(d);
-  const n=pick(sets[d]),e=kinds[n](Math.random()<.5);return {...T3(show(e),calc(e)),tp:n+(e.op==='+'?'p':'m')};
+  const {k:n,e}=anyE(pick(sets[d]));return {...T3(show(e),calc(e)),tp:n+(e.op==='+'?'p':'m')};
 };
 const tomb=bossQ([['unit','tens'],['unit','hop'],['hop','two'],['two','cross']],[d=>soft(d>1?1:0)]);
 const rexQ=bossQ([['unit','tens'],['hop','unit'],['hop','two'],['two','cross']]);
@@ -1010,8 +1063,9 @@ const softStep=stat=>{
 };
 const seaQ=(d,stat={})=>{
   if(Math.random()<.5)return sum('duel',d);
-  const e=Math.min(3,Math.max(0,d-1)),v=d>2?2:e,k=pick(['valve','scale','forge',...(d>2?['valve','cross']:[])]);
-  if(k==='cross'){const x=kinds.cross(Math.random()<.6);return{...T3(show(x),calc(x)),tp:'cross'+(x.op==='+'?'p':'m')}}
+  const own=(k,x)=>{const z=MIX?.role[k];return z==='w'?Math.max(0,x-1):z==='u'?Math.min(3,x+1):x}; // важке гравцеві — на сходинку легше, легке — на сходинку важче
+  const e=own('forge',Math.min(3,Math.max(0,d-1))),v=own('valve',d>2?2:Math.min(3,Math.max(0,d-1))),k=pick(['valve','scale','forge',...(d>2?['valve','cross']:[])]);
+  if(k==='cross'){const {k:n,e:x}=MIX?anyE('cross'):{k,e:kinds.cross(Math.random()<.6)};return{...T3(show(x),calc(x)),tp:n+(x.op==='+'?'p':'m')}}
   return k==='scale'?soft(softStep(stat)):k==='valve'?tag(valve(v),k+v):tag(forge(e),k+e);
 };
 // Зірки: перша невдача лише надколює зірку, друга гасить. Остання зірка не гасне ніколи
@@ -1066,12 +1120,12 @@ const mixStat=(a={},b={})=>{const o={};for(const d of[...new Set([...Object.keys
 const DAYS_MAX=7000,fitDays=o=>{const ks=Object.keys(o).sort((a,b)=>a.slice(-6)<b.slice(-6)?-1:a.slice(-6)>b.slice(-6)?1:a<b?-1:1),size=k=>JSON.stringify(o[k]).length+k.length+4;let n=ks.reduce((a,k)=>a+size(k),0);while(n>DAYS_MAX&&ks.length>1){const k=ks.shift();n-=size(k);delete o[k]}return o};
 const mixDays=(a,b)=>fitDays(mixStat(a,b));
 const mixHard=(a=[],b=[])=>[...new Set([...a,...b])].sort().slice(-30);
-const cloudPart=s=>({lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),days:mixDays(s.days),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
+const cloudPart=s=>({lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),days:mixDays(s.days),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],mix:cleanMix(s.mix),d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
 const mergeSaves=(a,b)=>{
   if(!b)return a;const stat=mixStat(a.stat,b.stat),days=mixDays(a.days,b.days),hard=mixHard(a.hard,b.hard),slow=mixHard(a.slow,b.slow);if(a.era!==b.era)return cloudPart({...(a.era>b.era?a:b),stat,days,hard,slow}); // «почати спочатку» перемагає старий прогрес
   const [x,y]=a.at>b.at||a.at===b.at&&JSON.stringify(a)>=JSON.stringify(b)?[a,b]:[b,a]; // x новіший
   const own=x.own.map((o,i)=>o||y.own[i]);
-  return cloudPart({lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,days,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
+  return cloudPart({lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,days,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),mix:{...y.mix,...x.mix},d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
 };
 // Дані з інтернету чи старої версії: беремо лише те, що має правильний вигляд
 const num=(v,max)=>Number.isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0;
@@ -1080,7 +1134,7 @@ const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
 const cleanStat=(o,re=/^d[a-z0-9]{1,8}$/,most=12)=>Object.fromEntries(obj(o).filter(([d])=>re.test(d)).slice(-most).map(([d,t])=>[d,Object.fromEntries(obj(t).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)).slice(0,240).map(([k,v])=>[k,pad(v,4,0).map(x=>num(x,1e6))]))]));
 const cleanDays=o=>cleanStat(o,/^d[a-z0-9]{1,8}-\d{6}$/,90);
 const cleanHard=a=>(Array.isArray(a)?a:[]).filter(x=>/^\d{8}\|[^<>|]{1,80}\|[^<>|]{0,12}$/.test(x)).slice(-30);
-const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,180).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
+const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),mix:s.mix,d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,180).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
 /*END MATH*/
 
 {
@@ -1168,7 +1222,16 @@ const LEVELS=[
   {t:'Акула-сторож',kind:'lift',lo:1,top:2,ask:'Правильна відповідь піднімає скриню'}
 ];
 // lo: з якої сходинки рівень починається, top: його стеля. S.d рахує сходинки від lo
-const topOf=l=>(l.top??TOP[l.gen||l.kind])-(l.lo||0),dif=l=>(l.lo||0)+Math.min(topOf(l),S.d[l.i]);
+const topOf=l=>(l.top??TOP[l.gen||l.kind])-(l.lo||0),roleOf=l=>S.mix[Math.floor(isleOf(l.i)/5)]?.[({soft:'scale',hint:'spy'})[l.gen]||l.gen||l.kind],dif=l=>{
+  const d=(l.lo||0)+Math.min(topOf(l),S.d[l.i]),z=roleOf(l);return z==='w'?Math.max(0,d-1):z==='u'?Math.min(Math.max(d,TOP[l.gen||l.kind]),d+1):d; // своє завдання гри: важко — на сходинку легше, легко — на сходинку важче
+};
+// Острови йдуть п'ятірками. Перша однакова для всіх. Набір для наступної складаємо, коли гравець уперше на неї ступає: тоді видно всю його історію.
+// Хто вже почав п'ятірку без набору, дограває її як є
+const planMix=i=>{const g=Math.floor(isleOf(i)/5);if(g<1||S.mix[g]||S.stars.some((v,j)=>v&&LEVELS[j]&&Math.floor(isleOf(j)/5)===g))return;const m=mixPlan(S.stat,S.days);if(Object.keys(m).length)S.mix={...S.mix,[g]:m}};
+// Море, купець і монтаж беруть найновіший набір. Тож щойно починається нова п'ятірка островів, математика змінюється в усій грі
+const nowMix=()=>S.mix[Object.keys(S.mix).sort().pop()],seaStep=()=>Math.min(2,Math.floor(S.d[SEA_I]/2));
+const withMix=(role,step,f)=>{setMix(role?{role,step}:null);try{return f()}finally{setMix(null)}};
+const seaTask=()=>withMix(nowMix(),seaStep(),()=>seaQ(S.d[SEA_I],S.stat));
 const COLD=5,CITY=11; // з цих рівнів починаються вулкан і місто під водою
 const isleOf=i=>ISLES.findIndex(([a,b])=>i>=a&&i<b);
 const isPad=k=>k==='chest'||k==='forge',isBoss=k=>k==='kraken'||k==='golem',isPick=k=>['pair','pay','order','match'].includes(k); // isPick: відповідь складають із частин
@@ -1205,7 +1268,7 @@ const ITEMS=[
 
 /* збереження */
 const KEY='ostriv-piastriv-1';
-const fresh=()=>({coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},days:{},hard:[],slow:[]});
+const fresh=()=>({coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},days:{},hard:[],slow:[],mix:{}});
 let S=fresh();
 // quiet: зміна прийшла з інтернету, надсилати її назад не треба
 const save=quiet=>{if(!quiet)S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -2241,7 +2304,7 @@ const meet=f=>{
 const bumpD=(ok,run)=>{if(!ok){S.d[SEA_I]=Math.max(0,S.d[SEA_I]-1);return 0}if(run+1<UP)return run+1;S.d[SEA_I]=Math.min(TOP.duel,S.d[SEA_I]+1);return 0};
 const earn=n=>{S.earn[DEV]=(S.earn[DEV]||0)+n;recount();save();soon();purse()};
 const openLoot=o=>{
-  const q=seaQ(S.d[SEA_I],S.stat),c={q,t0:performance.now(),kind:'loot'};let miss=0;beep([660,0,.1],[880,.09,.16]);
+  const q=seaTask(),c={q,t0:performance.now(),kind:'loot'};let miss=0;beep([660,0,.1],[880,.09,.16]);
   popup(LOOT[o.k][0]+'!',`<svg viewBox="0 0 80 84">${LOOT[o.k][1]}</svg><p class="big">${q.text||show(q.e)+' = ?'}</p>`,'Порахуй і відкрий',q.opts.map(v=>({t:v,c:'num',f:el=>{
     const ok=v===q.r;if(!miss){learn(ok,v,c);Q.run=bumpD(ok,Q.run)}
     if(!ok&&!miss){miss++;el.disabled=true;oops();save();if(isScale(q))meld(q,$('seaP').querySelector('.big'));$('seaS').textContent='Ще одна спроба!';return true}
@@ -2278,7 +2341,7 @@ const TRIPS={
   wind:{t:'Попутний вітер!',ask:'Порахуй і лови його',no:'Вітер стих',go:()=>({pic:icon.wind,yes:()=>{Q.gust=14;return['Повні вітрила!','Мчимо щодуху!']}})}
 };
 const trip=(id,pic)=>{
-  const e=TRIPS[id],g=e.go(),q=seaQ(S.d[SEA_I],S.stat),c={q,t0:performance.now(),kind:'loot'};Q.goal=Q.held=null;Q.keys={};Q.vx=Q.vy=0;beep([523,0,.1],[784,.1,.1],[659,.2,.16]);
+  const e=TRIPS[id],g=e.go(),q=seaTask(),c={q,t0:performance.now(),kind:'loot'};Q.goal=Q.held=null;Q.keys={};Q.vx=Q.vy=0;beep([523,0,.1],[784,.1,.1],[659,.2,.16]);
   popup(e.t,`<div class="${g.dark?'dimP':''}">${g.pic}</div><p class="big">${q.text||show(q.e)+' = ?'}</p>`,e.ask,q.opts.map(v=>({t:v,c:'num',f:()=>{
     const ok=v===q.r;learn(ok,v,c);Q.run=bumpD(ok,Q.run);Q.safe=Math.max(Q.safe,4);
     if(!ok){oops();save();seaNote(e.no);return}
@@ -2308,7 +2371,10 @@ const dealerTime=dt=>{
   return false;
 };
 // Чотири цінники: перші два разом переходять через десяток, далі кругле число, далі знову через десяток, і решта з 50
-const dealPrices=()=>{for(;;){const a=rnd(5,9),b=rnd(5,9),d=rnd(3,9),s=a+b+20+d;if(a!==b&&a+b>10&&(a+b)%10+d>10&&s<50)return[a,b,20,d]}};
+// З набором гравця: важко через десяток — остання ціна без переходу й менші числа, легко — остання ціна двоцифрова
+const dealPrices=()=>{const m=nowMix()||{},low=m.crossp==='w'||m.overp==='w',top=!low&&m.crossp==='e';
+  if(low||top)for(;;){const a=rnd(5,9),b=rnd(low?2:5,9),c=low?20:10,d=low?rnd(3,8):rnd(12,18),s=a+b+c+d,u=(a+b)%10+d%10;if(a!==b&&a+b>10&&s<50&&(low?a+b<14&&u<10:u>10))return[a,b,c,d]}
+  for(;;){const a=rnd(5,9),b=rnd(5,9),d=rnd(3,9),s=a+b+20+d;if(a!==b&&a+b>10&&(a+b)%10+d>10&&s<50)return[a,b,20,d]}};
 const dealPic=(k,lots,p,done,bag)=>{
   const W=520/4,cell=(ids,j)=>{const n=ids.length,z=n>1?46:60;return`<g class="lot ${j<done?'gone':''} ${j===done||done===0&&j===1?'hot':''}" data-lot="${j}"><rect x="${j*W+6}" y="70" width="${W-12}" height="112" rx="14" fill="#fff4d8" stroke="#c98a4a" stroke-width="4"/>${ids.map((i,q)=>troSvg(i).replace('<svg',`<svg x="${j*W+W/2-(n*z+(n-1)*4)/2+q*(z+4)}" y="${n>1?88:80}" width="${z}" height="${z}"`)).join('')}<g transform="translate(${j*W+W/2} 166)"><path d="M-30-16h52l12 16-12 16h-52Z" fill="#d93228"/><circle cx="24" r="3.500" fill="#fff"/><text x="-4" y="9" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">${p[j]}</text></g></g>`};
   return`<svg class="deal" viewBox="0 -6 520 196" aria-hidden="true"><g transform="translate(226 -8) scale(1.05)">${dealerArt}</g><path d="M0 60h520v14H0z" fill="#8a4b25"/>${lots.map(cell).join('')}${bag===''?'':`<g transform="translate(60 30)"><path d="M-24-14Q-44 4-38 20q6 12 38 12t38-12Q44 4 24-14Z" fill="#a5703c"/><path d="M-22-26q22 8 44 0l-4 14h-36Z" fill="#c98a4a"/><text y="20" text-anchor="middle" font-size="26" font-weight="800" fill="#fff">${bag}</text></g>`}</svg>`};
@@ -2320,7 +2386,7 @@ const meetDealer=()=>{
 };
 const deal=(k,ids)=>{
   const n=ids.length,lots=n>5?[ids.slice(0,1),ids.slice(1,2),ids.slice(2,4),ids.slice(4)]:[ids.slice(0,1),ids.slice(1,2),ids.slice(2,4),ids.slice(4)],p=dealPrices(),s1=p[0]+p[1],s2=s1+p[2],s=s2+p[3];
-  const T=[[show(E(p[0],'+',p[1])),s1,'overp','Скільки за ці два?'],[show(E(s1,'+',p[2])),s2,'hopp','Додай наступні'],[show(E(s2,'+',p[3])),s,'crossp',ids.length>5?'І останні':'І останній скарб'],[`${s} + ? = 50`,50-s,'valve2','Купець дає 50. Скільки решти?']];
+  const T=[[show(E(p[0],'+',p[1])),s1,'overp','Скільки за ці два?'],[show(E(s1,'+',p[2])),s2,'hopp','Додай наступні'],[show(E(s2,'+',p[3])),s,s2%10+p[3]%10<10?'unitp':p[3]>9?'bigp':'crossp',ids.length>5?'І останні':'І останній скарб'],[`${s} + ? = 50`,50-s,'valve2','Купець дає 50. Скільки решти?']];
   const step=j=>{
     const [t,r,tp,say]=T[j],q={...T3(t,r),tp},c={q,t0:performance.now(),kind:'loot'},done=j?j+1:0;let miss=0;
     popup('Купець',dealPic(k,lots,p,done,j?[0,s1,s2,s][j]:'')+`<p class="big">${q.text}</p>`,say,q.opts.map(v=>({t:v,c:'num',f:el=>{
@@ -2536,7 +2602,7 @@ const mount=i=>{
   setG($('fcap'),...M.at);$('fitX').hidden=false;$('fit').showModal();beep([392,0,.1],[523,.1,.1],[659,.2,.18]);fitAsk();
 };
 // Приклади для монтажу: один спокійний і два через десяток, порядок щоразу інший
-const fitQ=()=>{M.kinds??=shuffle([pick(['unit','hop']),'over',S.d[SEA_I]>3?'cross':'over']);let e;do e=kinds[M.kinds[M.k]](Math.random()<.45);while(M.seen.has(show(e)));M.seen.add(show(e));return{tp:M.kinds[M.k]+(e.op==='+'?'p':'m'),e,r:calc(e),opts:options(calc(e))}};
+const fitQ=()=>{const m=nowMix();if(m){let x;do x=withMix(m,M.k,()=>anyE(['unit','over','cross'][M.k]));while(M.seen.has(show(x.e)));M.seen.add(show(x.e));return{tp:x.k+(x.e.op==='+'?'p':'m'),e:x.e,r:calc(x.e),opts:options(calc(x.e))}}M.kinds??=shuffle([pick(['unit','hop']),'over',S.d[SEA_I]>3?'cross':'over']);let e;do e=kinds[M.kinds[M.k]](Math.random()<.45);while(M.seen.has(show(e)));M.seen.add(show(e));return{tp:M.kinds[M.k]+(e.op==='+'?'p':'m'),e,r:calc(e),opts:options(calc(e))}};
 const fitAsk=()=>{
   const me=M,q=fitQ(),c={q,t0:performance.now(),kind:'fit'};let miss=0;$('fitT').textContent=M.f.w[M.k];$('fitQ').hidden=false;$('fitD').hidden=true;$('fitQ').textContent=show(q.e)+' = ?';
   $('fitA').innerHTML=q.opts.map(o=>`<button class="btn num" data-v="${o}">${o}</button>`).join('');
@@ -2557,13 +2623,14 @@ let L=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const move=(el,frames,ms,easing='ease-in')=>{if(!calm)el.animate(frames,{duration:ms,easing,fill:'forwards'});return wait(calm?150:ms)};
-const start=i=>{L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);}go('level');next()};
+const start=i=>{planMix(i);L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);}go('level');next()};
 // stale: приклад замінили вже після помилки, тож «з першої спроби» не рахується
 const swap=()=>next(L.stale||L.miss>0&&!L.shield);
 const GEN={soft,jump:jumpQ,hint:hintQ,tomb,rex:rexQ,web:webQ,sky:skyQ,fence:fenceQ,latin:latinQ,signs:signsQ,drop:d=>jumpQ(d,true),tug:tugQ,lift:liftQ,run:d=>sum('run',L.n<RUNPADS?d:Math.max(0,d-1)),bridge:row,crab:crabs,ford,valve,forge,runes,golem,pop,pair,scale,pay:market,snake,order,match,square,spy,finale,chase:d=>sum('chase',L.n<RUNPADS?d:Math.max(0,d-1)),duel:d=>{if(L.asked)return seaQ(d,S.stat);L.asked=true;return gapQ(L.my,L.foe.lv)}};
 const next=(stale=false)=>{
   const d=L.kind==='duel'?S.d[SEA_I]:dif(L),g=L.gen||L.kind;let q,k=0;
-  do q=(GEN[g]||(x=>sum(g,x)))(d);while((L.seen.has(q.key)||k<40&&S.last[L.i].includes(q.key))&&k++<80);
+  const make=()=>{do q=(GEN[g]||(x=>sum(g,x)))(d);while((L.seen.has(q.key)||k<40&&S.last[L.i].includes(q.key))&&k++<80)};
+  if(L.kind==='duel')withMix(nowMix(),seaStep(),make);else withMix(S.mix[Math.floor(isleOf(L.i)/5)],S.d[L.i],make);
   // Останні 18 прикладів рівня пам'ятаємо, щоб повторне проходження було іншим
   L.seen.add(q.key);S.last[L.i]=[...S.last[L.i],q.key].slice(-18);save();q.tp??=g+d;Object.assign(L,{q,t0:performance.now(),stale,miss:0,shield:false,busy:false,done:false,typed:'',got:new Set(),sel:[],tray:[]});
   const eq=q.text||(q.e?show(q.e)+' = ?':'');
@@ -3421,7 +3488,7 @@ matchMedia('(orientation:portrait)').addEventListener('change',()=>{if(screen===
 const boot=d=>{
   // Старі збереження (5 рівнів, 5 речей) доповнюємо нулями: зароблене лишається
   try{const s=d?.S||JSON.parse(localStorage.getItem(KEY));if(s?.stars?.length>=5){
-    S={...fresh(),...s,stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow)};
+    S={...fresh(),...s,stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),mix:cleanMix(s.mix)};
     S.lv0=num(s.lv0,20)||oldStart(S);if(!s.earn)ledger(S);recount();
     if(!isleOpen(S.isle))S.isle=0;
   }}catch{}
