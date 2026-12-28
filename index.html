@@ -398,6 +398,13 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .hp{position:absolute;top:44px;left:0;right:0;display:flex;justify-content:center;gap:3px}.hp svg{width:27px;height:25px}
 @media(max-width:640px){.duel>div{padding-top:70px}.hp svg{width:21px;height:20px}.duel{margin-bottom:-18px}}
 
+/* човник із майстром: стукає молотком, поки серце повертається */
+.fixer{position:absolute;left:-4%;bottom:6px;width:52%;z-index:4;pointer-events:none;animation:row .35s ease-out both}.fixer svg{display:block;width:100%;height:auto;overflow:visible}
+.fixer .arm{transform-box:view-box;transform-origin:46px 44px;animation:knock .34s ease-in infinite alternate}.fixer .chip{animation:chip .68s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes row{from{transform:translateX(-46%);opacity:0}}@keyframes knock{from{transform:rotate(-58deg)}to{transform:rotate(14deg)}}@keyframes chip{0%,45%{opacity:0;transform:scale(.3)}55%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
+.mel{display:inline-block}svg .mel{transform-box:fill-box;transform-origin:center}
+.hp .back{animation:pop .45s ease-out}#seaP .fixing{position:relative;width:min(100%,240px);margin:0 auto 8px}#seaP .fixing .fixer{width:36%;left:0}#seaP .fixing .fixer svg{height:auto;margin:0}
+
 /* місто під водою */
 .aqua{--ink:#e2f7ff;--paper:#123c55;--sea:#06263b;--deep:#0d5a78;--coral:#c9641a;--coral2:#6e3208;--wood2:#3f9db0;--gold:#ffd166;background:#041c2e}
 .aqua .btn.alt,.aqua dialog .btn.alt,.aqua .item .btn.alt{background:#1d5674;color:#e2f7ff;box-shadow:0 5px 0 #0a2b3f}.aqua .btn.off{background:#0b2a3e;color:#a9c8d6;box-shadow:inset 0 0 0 2px #24516a}
@@ -1183,7 +1190,7 @@ const pearl='<circle cx="50" cy="50" r="49" fill="#ffd166" opacity=".22"/><circl
 const cityArt=lit=>`<ellipse cy="52" rx="168" ry="46" fill="#5fd0de" opacity=".35"/><ellipse cy="50" rx="142" ry="34" fill="#0d5a78"/>${tower(-74,54,.6,lit)}${tower(72,56,.66,lit)}${tower(0,62,.84,lit)}<path d="M-142 50q0 34 142 34t142-34q-20 14-46 8t-48 8-48-6-48 6-50-8-44-8Z" fill="#2ba6b8"/>`;
 const HUMPS=['M20 300q4-96 52-96t52 96','M476 300q4-96 52-96t52 96','M96 300q2-60 34-60t34 60','M436 300q2-60 34-60t34 60','M-46 300q2-54 30-54t30 54','M586 300q2-54 30-54t30 54'];
 const snakeArt=(mood='mad',left=6)=>`<g fill="none">${HUMPS.map((d,j)=>`<g class="tent ${j>=left?'gone':''}"><path d="${d}" stroke="#12604f" stroke-width="42"/><path d="${d}" stroke="#35a583" stroke-width="28"/><path d="${d}" stroke="#ffd166" stroke-width="6" stroke-dasharray="2 20" stroke-linecap="round"/></g>`).join('')}</g><g id="kh"><path d="M236 300Q222 210 214 150h172q-8 60-22 150Z" fill="#35a583"/><path d="M340 150h46q-8 60-22 150h-52q34-60 28-150Z" fill="#1f7a62"/><path d="M262 226h76M260 254h80M262 282h76" stroke="#bdf0cf" stroke-width="9" stroke-linecap="round"/><path d="M204 96 138 44l14 60-26 26 78 20ZM396 96l66-52-14 60 26 26-78 20Z" fill="#e58a35"/><path d="M300 20q96 6 104 90 0 74-104 82-104-8-104-82 8-84 104-90Z" fill="#35a583"/><path d="M300 20q96 6 104 90 0 74-104 82 76-70 0-172Z" fill="#1f7a62"/><path d="m262 24 14-24 16 20 16-22 14 26" fill="#ffd166"/><circle cx="256" cy="96" r="25" fill="#fff"/><circle cx="344" cy="96" r="25" fill="#fff"/><ellipse cx="260" cy="99" rx="7" ry="15"/><ellipse cx="340" cy="99" rx="7" ry="15"/><g fill="#12604f"><circle cx="284" cy="136" r="5"/><circle cx="316" cy="136" r="5"/></g>${mood==='mad'?'<path d="m222 66 58 18M378 66l-58 18" stroke="#0b3f33" stroke-width="10" stroke-linecap="round"/><path d="M252 156q48 22 96 0l-10 18-10-9-10 11-18-9-18 9-10-11-10 9Z" fill="#fff" stroke="#0b3f33" stroke-width="4" stroke-linejoin="round"/>':'<path d="m224 76 50-16M376 76l-50-16" stroke="#0b3f33" stroke-width="9" stroke-linecap="round"/><path d="M264 158q36 26 72 0" fill="none" stroke="#0b3f33" stroke-width="8" stroke-linecap="round"/>'}</g>`;
-const scaleArt=q=>{const [l,rr]=q.text.split(' = ');const pan=(x,t,c)=>`<g class="pan ${c}"><path d="M${x} 70 ${x-76} 178M${x} 70l76 108" stroke="#ffe7b0" stroke-width="4"/><path d="M${x-92} 176h184q-10 44-92 44t-92-44Z" fill="#c98a2e"/><path d="M${x+30} 219q56-8 62-43h-40q0 26-22 43Z" fill="#8f5c14"/><rect x="${x-80}" y="118" width="160" height="56" rx="12" fill="#fff4d8"/><text x="${x}" y="158" text-anchor="middle" font-size="36" font-weight="800" fill="#12303f">${t}</text></g>`;
+const scaleArt=q=>{const [l,rr]=q.text.split(' = ');const pan=(x,t,c)=>`<g class="pan ${c}"><path d="M${x} 70 ${x-76} 178M${x} 70l76 108" stroke="#ffe7b0" stroke-width="4"/><path d="M${x-92} 176h184q-10 44-92 44t-92-44Z" fill="#c98a2e"/><path d="M${x+30} 219q56-8 62-43h-40q0 26-22 43Z" fill="#8f5c14"/><rect x="${x-80}" y="118" width="160" height="56" rx="12" fill="#fff4d8"/><text ${c==='l'?'id="scL" class="mel"':''} x="${x}" y="158" text-anchor="middle" font-size="36" font-weight="800" fill="#12303f">${t}</text></g>`;
   return`<path d="M290 60h20v206h-20zM220 262h160l16 26H204z" fill="#c98a2e"/><path d="M302 60h8v206h-8z" fill="#8f5c14"/><g class="beam"><path d="M80 62h440v16H80z" fill="#ffd166"/>${pan(90,l,'l')}${pan(510,`<tspan id="scQ">${rr}</tspan>`,'r')}</g><circle cx="300" cy="70" r="21" fill="#ffe7b0"/><circle cx="300" cy="70" r="10" fill="#8f5c14"/>`};
 
 /* мапа міста: спуск від поверхні до перлини */
@@ -1835,7 +1842,7 @@ const openLoot=o=>{
   const q=seaQ(S.d[SEA_I]),c={q,t0:performance.now(),kind:'loot'};let miss=0;beep([660,0,.1],[880,.09,.16]);
   popup(LOOT[o.k][0]+'!',`<svg viewBox="0 0 80 84">${LOOT[o.k][1]}</svg><p class="big">${q.text||show(q.e)+' = ?'}</p>`,'Порахуй і відкрий',q.opts.map(v=>({t:v,c:'num',f:el=>{
     const ok=v===q.r;if(!miss){learn(ok,v,c);Q.run=bumpD(ok,Q.run)}
-    if(!ok&&!miss){miss++;el.disabled=true;oops();save();$('seaS').textContent='Ще одна спроба!';return true}
+    if(!ok&&!miss){miss++;el.disabled=true;oops();save();if(isScale(q))meld(q,$('seaP').querySelector('.big'));$('seaS').textContent='Ще одна спроба!';return true}
     Q.loot=Q.loot.filter(x=>x!==o);o.el.remove();Q.back.push({t:rnd(40,60)});
     if(!ok){oops();save();seaNote('Знахідка потонула!');return} // друга помилка: нову знахідку море принесе згодом
     const n=((miss?1:3)+(has('net')?2:0))*(Q.twice?2:1);Q.twice=false;earn(n);good();seaNote(`+${n} ${word(n)}`);
@@ -1886,7 +1893,7 @@ const tripTime=dt=>{
 const startDuel=f=>{
   // У сильнішого завжди більше сердець. Серця ворога — це й кількість прикладів у бою
   const my=rank(),hp=(f.lv<my?5:4)+(has('iron')?1:0)+(has('oak')?1:0)+(Q.heart?1:0),foeHp=f.lv<my?4:f.lv-my<3?6:7;
-  L={i:SEA_I,kind:'duel',ask:'Вогонь!',max:foeHp,foe:f,my,hp,hpMax:hp,from:performance.now(),n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};
+  L={i:SEA_I,kind:'duel',ask:'Вогонь!',max:foeHp,foe:f,my,hp,hpMax:hp,from:performance.now(),n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0,bad:0};
   Q.heart=false;R=D=null;$('note').innerHTML='';$('level').className='duel0';$('mob').hidden=true;go('level');next();
 };
 const hps=(n,m)=>Array.from({length:m},(_,i)=>heart(i<n)).join('');
@@ -1901,7 +1908,7 @@ const foeFire=async me=>{
     const [x,y]=mid(foeEl()),[tx,ty]=mid(mine()),b=document.createElement('button'),ms=(hard?1700:2100)-(i?200:0),lift=rnd(30,110);
     b.className='foeB'+(ape?' nut':'');b.setAttribute('aria-label','Збити');$('stage').append(b);boom();
     const fly=b.animate(Array.from({length:13},(_,j)=>{const t=j/12;return{transform:`translate(${x+(tx-x)*t}px,${Math.max(56,y+(ty-y)*t-Math.sin(t*Math.PI)*lift)}px)`}}),{duration:ms,fill:'forwards'});
-    const down=await new Promise(ok=>{me.parry=()=>{fly.pause();ok(true)};b.addEventListener('pointerdown',e=>{e.preventDefault();me.parry()});setTimeout(()=>ok(false),ms)});me.parry=null;
+    const down=await new Promise(ok=>{me.parry=()=>{fly.pause();ok(true)};b.addEventListener('pointerdown',e=>{e.preventDefault();me.parry?.()});setTimeout(()=>ok(false),ms)});me.parry=null;
     if(L!==me)return false;
     if(down){b.classList.add('off');beep([660,0,.07],[990,.05,.12]);await wait(320);b.remove();if(L!==me)return false;if(i===n-1)note('Збито!');continue}
     b.remove();if(ape){bleed(me.H);note('Влучив!')}else if(oops(),me.hp>1){me.hp--;drawHp();note('Влучив! Мінус серце')}else note('Корабель ледь тримається!');
@@ -1909,20 +1916,41 @@ const foeFire=async me=>{
   }
   await wait(350);return L===me;
 };
+// Помилка в бою: ворог устигає залатати одне серце. Так клікати навмання невигідно, а чесно рахувати — вигідно
+const FIXER=`<div class="fixer" aria-hidden="true"><svg viewBox="0 0 120 92"><path d="M34 62q-2-22 12-24 14 2 12 24Z" fill="#e8e2d0"/><path d="M36 50h20M35 57h22" stroke="#c0392f" stroke-width="4"/><circle cx="46" cy="29" r="11" fill="#f1bd8c"/><path d="M34 27q2-14 14-13 11 1 10 11-12-4-24 2Z" fill="#c0392f"/><circle cx="51" cy="30" r="1.800" fill="#1a1a1a"/><path d="M8 60h84q-6 24-24 24H28Q12 84 8 60Z" fill="#a5652f"/><path d="M8 60h84l-2 8H11Z" fill="#7a451c"/><path d="M-8 84q14-9 28 0t28 0 28 0 28 0" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" opacity=".85"/><g class="arm"><path d="M46 44 74 40" stroke="#f1bd8c" stroke-width="7" stroke-linecap="round"/><path d="M72 46V20" stroke="#8a5426" stroke-width="5" stroke-linecap="round"/><rect x="62" y="11" width="24" height="12" rx="3" fill="#5d6b75"/></g><g class="chip" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"><path d="M98 42l10-6M100 50h12M97 34l5-9"/></g></svg></div>`;
+const foeFix=async(me,same)=>{
+  const heal=me.n>0;if(!same&&(L.q.done||L.q.e))$('q').textContent=L.q.done||`${show(L.q.e)} = ${L.q.r}`; // приклад зміниться, тож показуємо, як було правильно
+  if(!heal)return wait(same?300:1100);
+  note('Ворог латає корабель!');foeEl().insertAdjacentHTML('beforeend',FIXER);
+  for(let i=0;i<3;i++){await wait(i?340:480);if(L!==me)return;beep([310,0,.05,'square'],[190,.03,.07])}
+  me.n--;drawHp();$('hpB').children[me.max-me.n-1]?.classList.add('back');beep([523,0,.08],[659,.08,.12]);await wait(420);foeEl()?.querySelector('.fixer')?.remove();
+};
+// Терези після першої помилки: 6 + 7 = 5 + ? стає 13 = 5 + ?. Без слів: перший крок уже зроблено, лишається другий
+const isScale=q=>/^scale/.test(q.tp);
+const meld=async(q,el)=>{
+  const [l,rest]=q.text.split(' = '),[,a,op,b]=l.match(/(\d+) (.) (\d+)/),sum=op==='+'?+a+ +b:a-b;let s=el;
+  if(!(el instanceof SVGElement)){el.innerHTML=`<span class="mel">${l}</span> = ${rest}`;s=el.firstChild}
+  await wait(250);await move(s,[{transform:'none',opacity:1},{transform:'scale(.35)',opacity:0}],380);if(!s.isConnected)return;
+  s.getAnimations().forEach(x=>x.cancel());s.textContent=sum;beep([587,0,.08],[784,.08,.12]);await move(s,[{transform:'scale(.35)',opacity:0},{transform:'scale(1.35)',opacity:1},{transform:'none',opacity:1}],420,'ease-out');
+};
+const meldNow=()=>{meld(L.q,$('q'));const p=$('scL');if(p)meld(L.q,p)};
 const backToSea=()=>{L=null;$('stage').innerHTML='';Q.safe=5;go('deep')};
 const winDuel=()=>{
   const {foe:f,my}=L,hard=f.lv>my,left=RELICS.map((_,k)=>k).filter(k=>!S.relic[k]),k=hard&&left.length?pick(left):-1;
-  const n=L.first+(k>=0?8:hard?2:0)+(wear('hat')?3:0)+(has('guns')?4:0);
+  const n=Math.max(0,L.max-L.bad)+(k>=0?8:hard?2:0)+(wear('hat')?3:0)+(has('guns')?4:0);
   S.wins[DEV]=(S.wins[DEV]||0)+1;if(k>=0)S.relic[k]=true;tally('sea',[1,0,Math.min(900,Math.round((performance.now()-L.from)/1000)),1]);
   Q.foes=Q.foes.filter(x=>x!==f);Q.back.push({t:rnd(16,26),k:f.k});earn(n);const all=k>=0&&legend();
   backToSea();fanfare();
   popup(all?'Ти легендарний капітан!':'Перемога!',all?captain():k>=0?relicSvg(k):`<svg viewBox="0 0 40 40">${coin.replace(/<\/?svg[^>]*>/g,'')}</svg>`,
     `${k>=0?`Скарб: ${RELICS[k][0]}. `:''}+${n} ${word(n)}`+(all?'. Усі скарби твої!':''),[{t:'Пливемо!',f:()=>{}}]);
 };
+// Ремонт коштує небагато й ніколи не заводить у мінус. Ключ у paid лише з літер, щоб його приймали й старі версії гри
+const REPAIR=10,fixKey=()=>'fix'+DEV.replace(/\d/g,d=>'abcdefghij'[d]).slice(0,9);
 const loseDuel=()=>{
-  tally('sea',[0,1,Math.min(900,Math.round((performance.now()-L.from)/1000)),1]);save();
-  const [x,y]=SEA.isles[S.isle];Object.assign(Q,{x:x+(x>SEA.w*.7?-1:1)*(SEA.rx+70),y:y+90,vx:0,vy:0});backToSea();
-  popup('Відступаємо!',`<svg viewBox="-34 -34 262 212">${myShip()}</svg>`,'Корабель уже полагодили. Спробуй ще!',[{t:'Гаразд',f:()=>{}}]);
+  const cost=Math.min(REPAIR,S.coins);if(cost){const k=fixKey();S.paid[k]=(S.paid[k]||0)+cost;recount()}
+  tally('sea',[0,1,Math.min(900,Math.round((performance.now()-L.from)/1000)),1]);save();soon();
+  const [x,y]=SEA.isles[S.isle];Object.assign(Q,{x:x+(x>SEA.w*.7?-1:1)*(SEA.rx+70),y:y+90,vx:0,vy:0});backToSea();purse();
+  popup('Відступаємо!',`<div class="fixing"><svg viewBox="-34 -34 262 212">${myShip()}</svg>${FIXER}</div>`,cost?`Ремонт: −${cost} ${word(cost)}`:'Корабель полагодили. Спробуй ще!',[{t:'Гаразд',f:()=>{}}]);
 };
 
 /* рівень */
@@ -2349,7 +2377,7 @@ const answer=async(val,el)=>{
     L.shield=L.miss===1&&wear('sabre')&&!L.used.sabre;if(L.shield)L.used.sabre=true;
     if(L.miss===1){S.d[L.i]=Math.max(0,S.d[L.i]-1);L.streak=0;save()}
     mobJab();
-    if(L.kind==='duel'){await shoot($('mineS'),true,foeEl());if(L!==me)return;oops();await shake($('mineS'));if(L!==me)return;if(!L.shield&&--L.hp<=0)return loseDuel()}
+    if(L.kind==='duel'){await shoot($('mineS'),true,foeEl());if(L!==me)return;oops();await shake($('mineS'));if(L!==me)return;if(!L.shield){if(--L.hp<=0)return loseDuel();L.bad++;drawStars();el.disabled=true;el.classList.add('out');const same=L.miss===1&&isScale(L.q);await foeFix(me,same);if(L!==me)return;if(!same)return next();meldNow();L.busy=false;drawTools();return}}
     else if(L.kind==='cannon')await shoot(el,false);
     else if(isBoss(L.kind))await shoot(foeEl(),false);
     else if(L.kind==='ford'){oops();await move(el,[{transform:'none',opacity:1},{transform:'translateY(16px) rotate(-4deg)',opacity:1},{transform:'translateY(90px) rotate(10deg)',opacity:0}],600)}
@@ -2359,6 +2387,7 @@ const answer=async(val,el)=>{
     if(isPad(L.kind)){L.typed='';$('typed').textContent='?'}else if(isPick(L.kind)){L.sel=[];st.querySelectorAll('.sel').forEach(b=>b.classList.remove('sel'))}else{el.disabled=true;el.classList.add('out')}
     drawStars(L.shield?L.kind==='duel'?'Шабля захистила':'Шабля захистила зірку':undefined);
     if((isPad(L.kind)||isPick(L.kind))&&L.miss>=3){swap();return} // щоб не застрягти: інший приклад
+    if(L.miss===1&&isScale(L.q))meldNow();
     L.busy=false;drawTools();return;
   }
   if(!L.miss&&!L.stale){L.first++;if(++L.streak>=UP){S.d[L.i]=Math.min(topOf(L),S.d[L.i]+1);L.streak=0;save()}}
