@@ -59,6 +59,7 @@ summary{cursor:pointer;font-weight:800;padding:6px 0}
 <div id="gAll"></div><div class="gs" id="gTop"></div><details><summary>Інші завдання</summary><div class="gs" id="gMore"></div></details></section>
 <section><h2>Календар</h2><p>Сторінка сама показує останній день гри. Натисни інший, щоб побачити його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
 <section><h2>Що важко, а що легко<span class="dd"></span></h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
+<section><h2>Пальці чи голова<span class="dd"></span></h2><p>Приклади через десяток. Хто рахує на пальцях, той на 8 + 7 думає значно довше, ніж на 8 + 3. Показано медіану: час, у який вкладається половина відповідей. Одна довга пауза її не псує.</p><ul class="sk" id="pace"></ul><p id="paceT"></p></section>
 <section><h2>Довго думав<span class="dd"></span></h2><p>Найдовші зверху.</p><table id="slow"></table></section>
 <section><h2>Останні помилки<span class="dd"></span></h2><table id="bad"></table></section>
 </main></div>
@@ -85,7 +86,7 @@ const SAY={NET:'Немає інтернету.',TOO_MANY_ATTEMPTS_TRY_LATER:'З�
 const why=e=>SAY[e.message]||(/LOGIN|PASSWORD|EMAIL/.test(e.message)?'Нік або слово не підходить.':'Не вийшло. Спробуй ще раз.');
 
 const EX={ten:['у межах 10','4 + 3','9 − 5'],teen:['до 20, без переходу','13 + 4','17 − 5'],over:['через десяток','8 + 7','13 − 6'],unit:['двоцифрове й одноцифрове','42 + 5','67 − 3'],tens:['повні десятки','30 + 20','50 − 20'],hop:['двоцифрове й десятки','24 + 10','37 − 10'],cross:['двоцифрове, через десяток','38 + 6','52 − 7'],two:['двоцифрові, без переходу','34 + 25','68 − 24'],big:['двоцифрові, через десяток','38 + 27','52 − 27']};
-const LO={bridge:['Числовий ряд','2, 4, ?, 8'],crab:['Зайвий приклад','один із чотирьох'],ford:['Порівняти приклади','де найменше'],valve:['Знайти невідоме','11 − ? = 4'],forge:['Дві дії','27 − 7 + 10'],runes:['Числова піраміда','сума двох сусідів'],pop:['Усі приклади з відповіддю','де 14'],pair:['Два числа на суму','пара на 12'],scale:['Терези','8 + 5 = 10 + ?'],pay:['Сума з монет','заплати 12'],order:['За порядком','від меншого'],match:['Знайти пару','приклад і відповідь'],square:['Квадрат 3×3','однакова сума'],spy:['Число за підказками','більше за 10'],jump:['Стрибок через десяток','38 + 6 = 40 + 4']};
+const LO={bridge:['Числовий ряд','2, 4, ?, 8'],crab:['Зайвий приклад','один із чотирьох'],ford:['Порівняти приклади','де найменше'],valve:['Знайти невідоме','11 − ? = 4'],forge:['Дві дії','27 − 7 + 10'],runes:['Числова піраміда','сума двох сусідів'],pop:['Усі приклади з відповіддю','де 14'],pair:['Два числа на суму','пара на 12'],scale:['Терези','8 + 5 = 10 + ?'],pay:['Сума з монет','заплати 12'],order:['За порядком','від меншого'],match:['Знайти пару','приклад і відповідь'],square:['Квадрат 3×3','однакова сума'],spy:['Число за підказками','більше за 10'],jump:['Стрибок через десяток','38 + 6 = 40 + 4'],latin:['Квадрат без повторів','яблуко, сир, риба'],drop:['Віднімання стрибком','42 − 5 = 40 − 3'],signs:['Квадрат зі знаками','2 < ?']};
 const nameOf=k=>{const e=k.match(/^([a-z]+)([pm])$/);if(e&&EX[e[1]]){const m=e[2]==='m';return[(m?'Віднімання ':'Додавання ')+EX[e[1]][0],EX[e[1]][m?2:1]]}return k==='gap'?['На скільки більше','13 і 17']:LO[k]||[k,'']};
 const total=s=>{const o={};for(const d of Object.values(s.stat||{}))for(const[k,v]of Object.entries(d)){const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}return o};
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nice=k=>k.split('-').reverse().slice(0,2).join('.');
@@ -95,7 +96,8 @@ const bar=(n,x,[ok,no,sec,m],c='')=>{const p=Math.round(ok/(ok+no)*100);return`<
 
 // Графіки. Кожна точка — щонайменше 5 завдань: якщо за день їх менше, додаємо наступні дні
 const TOP=[['Додавання звичайне','13 + 4',/^(ten|teen)p$/],['Додавання через десяток','8 + 7',/^overp$/],['Віднімання звичайне','17 − 5',/^(ten|teen)m$/],['Віднімання через десяток','13 − 6',/^overm$/],['Двозначні числа','24 + 10, 67 − 3',/^(unit|tens|hop|cross|two|big)[pm]$/],['Терези','8 + 5 = 10 + ?',/^scale$/]];
-const MORE=[['Стрибок через десяток','38 + 6 = 40 + 4',/^jump$/],['Знайти невідоме','11 − ? = 4',/^valve$/],['Дві дії','27 − 7 + 10',/^forge$/],['На скільки більше','13 і 17',/^gap$/],['Логічні завдання','ряди, піраміди, пари',/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy)$/]];
+const MORE=[['Стрибок через десяток','38 + 6 = 40 + 4',/^(jump|drop)$/],['Знайти невідоме','11 − ? = 4',/^valve$/],['Дві дії','27 − 7 + 10',/^forge$/],['На скільки більше','13 і 17',/^gap$/],['Логічні завдання','ряди, піраміди, пари',/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy|latin|signs)$/]];
+const SKIP=/^(lv\d*|sea|fight|q[sl][pm][ab])$/; // це не завдання, а службові записи
 const LEAST=5,FAIR=10,GOAL=90;let metric='ok',plots=[];
 const add=(o,k,v,z=1)=>{const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]=Math.max(0,c[i]+z*x))};
 // Усе, що було до запису по днях, стає першою точкою: загальна сума мінус усі відомі дні
@@ -117,7 +119,7 @@ const mean=v=>metric==='ok'?Math.round(v[0]/(v[0]+v[1])*100):Math.round(v[2]/v[3
 // «Було» й «стало» — щонайменше по 10 завдань, щоб одна помилка не виглядала як «гірше»
 const pool=a=>{const c=[0,0,0,0];let n=0;for(const p of a){p.v.forEach((x,j)=>c[j]+=x);n++;if(c[0]+c[1]>=FAIR)break}return{n,y:c[3]||metric==='ok'?mean(c):null,enough:c[0]+c[1]>=FAIR}};
 const drawGraphs=()=>{
-  plots=[];const slots=slotsOf(),m=slots.length,ok=metric==='ok',un=ok?'%':' с',every=/^(?!(lv|sea|fight)$)/;
+  plots=[];const slots=slotsOf(),m=slots.length,ok=metric==='ok',un=ok?'%':' с',every={test:k=>!SKIP.test(k)};
   const made=[['Усі завдання','',every],...TOP,...MORE].map(([t,x,re])=>[t,x,seriesOf(re,slots)]);
   const max=ok?100:Math.max(20,Math.ceil(Math.max(0,...made.flatMap(g=>g[2].map(p=>p.y)))/20)*20),X=i=>m<2?50:3+94*i/(m-1),Y=v=>100-v/max*100;
   const fig=([t,x,pts])=>{
@@ -146,18 +148,31 @@ addEventListener('pointermove',point);addEventListener('pointerdown',point);
 let pick='',month=null; // pick: вибраний день ррммдд, порожньо — за весь час
 const lastDay=()=>Object.keys(D.days).filter(k=>{const n=sums(D.days[k]);return n[0]+n[1]}).sort().at(-1)||'';
 const key=(y,m,d)=>[y%100,m+1,d].map(x=>String(x).padStart(2,'0')).join('');
-const sums=v=>Object.entries(v).reduce((a,[k,x])=>/^(lv\d*|sea|fight)$/.test(k)?a:[a[0]+x[0],a[1]+x[1],a[2]+x[2],a[3]+x[3]],[0,0,0,0]);
+const sums=v=>Object.entries(v).reduce((a,[k,x])=>SKIP.test(k)?a:[a[0]+x[0],a[1]+x[1],a[2]+x[2],a[3]+x[3]],[0,0,0,0]);
 const drawCal=()=>{
   const [y,m]=month,first=(new Date(y,m,1).getDay()+6)%7,len=new Date(y,m+1,0).getDate(),t=new Date(),today=key(t.getFullYear(),t.getMonth(),t.getDate());
   $('mon').textContent=new Date(y,m,1).toLocaleString('uk-UA',{month:'long',year:'numeric'}).replace(' р.','');
   $('cal').innerHTML=['Пн','Вт','Ср','Чт','Пт','Сб','Нд'].map(d=>`<i>${d}</i>`).join('')+'<span></span>'.repeat(first)+Array.from({length:len},(_,i)=>{const k=key(y,m,i+1),v=D.days[k],n=v?sums(v):[0,0],q=n[0]+n[1];
     return`<button type="button" data-k="${k}" class="${v?'has':''} ${k===pick?'on':''} ${k===today?'today':''}" ${v?`aria-label="${i+1}: ${q} ${num(q,'завдання','завдання','завдань')}"`:'disabled'}>${i+1}${v?`<small>${q}</small>`:''}</button>`}).join('');
 };
+// Медіана: час, у який вкладається половина відповідей. Гра складає їх у вісім відрізків, усередині відрізка беремо рівномірно
+const PACE=[0,3,6,9,12,16,22,35,89],MIN_P=6;
+const median=v=>{const n=v.reduce((a,b)=>a+b,0);let c=0;for(let i=0;i<8;i++){if(v[i]&&c+v[i]>=n/2)return PACE[i]+(PACE[i+1]-PACE[i])*(n/2-c)/v[i];c+=v[i]}return 0};
+const drawPace=src=>{
+  const get=k=>[...(src['q'+k+'a']||[0,0,0,0]),...(src['q'+k+'b']||[0,0,0,0])],cnt=v=>v.reduce((a,b)=>a+b,0),say=[];
+  const rows=[['p','Додавання','8 + 3','8 + 7'],['m','Віднімання','12 − 3','13 − 6']].flatMap(([z,t,a,b])=>{
+    const s=get('s'+z),l=get('l'+z),ms=median(s),ml=median(l),both=cnt(s)>=MIN_P&&cnt(l)>=MIN_P;
+    if(both)say.push(`${t}: `+(ml>=ms*1.4&&ml-ms>=3?'довгі йдуть помітно довше, схоже на пальці.':ml<=12?'короткі й довгі майже однаково швидко, рахує в голові.':'різниці майже немає, але поки повільно.'));
+    return[[t+' коротке','як '+a,s,ms],[t+' довге','як '+b,l,ml]];
+  });
+  $('pace').innerHTML=rows.map(([t,x,v,m])=>{const n=cnt(v);return`<li><div><b>${t}</b><span>${x}</span></div><u style="--w:${n<MIN_P?0:Math.min(100,m/30*100)}%"></u><em>${n<MIN_P?'мало даних':'~'+Math.round(m)+' с'}<span>${n} правильних</span></em></li>`}).join('');
+  $('paceT').textContent=say.join(' ')||'Запис почався з цієї версії гри. Потрібно хоча б по 6 правильних відповідей кожного виду.';
+};
 const draw=()=>{
-  const {s,when}=D,now=total(s),all={};drawCal();$('ever').hidden=!pick&&!lastDay();$('ever').textContent=pick?'За весь час':'Останній день';
+  const {s,when}=D,now=total(s),all={};drawCal();drawPace(pick?D.days[pick]||{}:now);$('ever').hidden=!pick&&!lastDay();$('ever').textContent=pick?'За весь час':'Останній день';
   for(const[k,v]of Object.entries(pick?D.days[pick]||{}:now))if(v[0]+v[1])all[k]=v;
   // Складності одного виду завдань разом: valve0, valve1… це все «Знайти невідоме»
-  const kinds={};for(const[k,v]of Object.entries(all)){if(/^(lv\d*|sea|fight)$/.test(k))continue;const c=kinds[k.replace(/\d$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}
+  const kinds={};for(const[k,v]of Object.entries(all)){if(SKIP.test(k))continue;const c=kinds[k.replace(/\d$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}
   const list=Object.entries(kinds).map(([k,v])=>({v,n:v[0]+v[1],p:v[0]/(v[0]+v[1]),t:nameOf(k)})).sort((a,b)=>a.p-b.p||b.n-a.n);
   const n=list.reduce((a,x)=>a+x.n,0),ok=list.reduce((a,x)=>a+x.v[0],0);
   const who=pick?new Date(2000+ +pick.slice(0,2),pick.slice(2,4)-1,+pick.slice(4)).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}):s.nick||U.nick;
