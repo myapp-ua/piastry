@@ -25,7 +25,7 @@ form{max-width:380px;margin:48px auto;display:grid;gap:14px}label{display:grid;g
 .sk li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr) 9.5em;gap:4px 16px;align-items:center}
 .sk b{font-weight:800}.sk span{display:block;color:var(--soft);font-size:14px}
 .sk u{height:18px;border-radius:9px;background:#e3edef;overflow:hidden;text-decoration:none}.sk u::before{content:"";display:block;height:100%;width:var(--w);background:var(--c,var(--sea));border-radius:9px 4px 4px 9px}
-.sk em{font-style:normal;font-weight:800}.hard{--c:var(--red)}
+.sk em{font-style:normal;font-weight:800}#logic li{grid-template-columns:minmax(0,15em) minmax(0,1fr) 15em}#logicT{margin-top:14px}.hard{--c:var(--red)}
 h3{font-size:17px;margin:24px 0 -4px;font-weight:800}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:15px}td,th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid var(--line);vertical-align:top}th{border:0;color:var(--soft);font-weight:700}td b{font-weight:800}
 td:last-child,th:last-child{padding-right:0;text-align:right;white-space:nowrap;color:var(--soft)}
@@ -45,7 +45,7 @@ figure{margin:0}#gAll figure{margin-top:24px}figcaption b{display:block;font-wei
 .x{display:flex;justify-content:space-between;margin:8px 0 0 40px;font-size:12px;color:var(--soft)}.x.one{justify-content:center}
 h2 span{display:block;font:700 16px/1.4 Rubik,sans-serif;color:var(--soft);margin-top:4px}
 summary{cursor:pointer;font-weight:800;padding:6px 0}
-@media(max-width:640px){.sk li{grid-template-columns:minmax(0,1fr) auto}.sk u{grid-row:2;grid-column:1/3}.sk em{text-align:right}}
+@media(max-width:640px){.sk li,#logic li{grid-template-columns:minmax(0,1fr) auto}.sk u{grid-row:2;grid-column:1/3}.sk em{text-align:right}}
 </style></head><body>
 <form id="in" hidden><h1>Статистика гри</h1><p>Увійди ніком і секретним словом сина. Лише один раз.</p>
 <label>Нік<input id="nick" autocomplete="username" autocapitalize="none" required></label>
@@ -58,7 +58,8 @@ summary{cursor:pointer;font-weight:800;padding:6px 0}
 <section><h2>Куди рухаємося</h2><p id="how"></p><div class="row" id="met" role="group" aria-label="Що показати"><button type="button" data-m="ok" aria-pressed="true">Правильно</button><button type="button" data-m="sec" aria-pressed="false">Швидкість</button></div>
 <div id="gAll"></div><div class="gs" id="gTop"></div><details><summary>Інші завдання</summary><div class="gs" id="gMore"></div></details></section>
 <section><h2>Календар</h2><p>Сторінка сама показує останній день гри. Натисни інший, щоб побачити його.</p><div class="mon"><button id="prev" type="button" aria-label="Попередній місяць">‹</button><b id="mon"></b><button id="nextM" type="button" aria-label="Наступний місяць">›</button></div><div id="cal"></div></section>
-<section><h2>Що важко, а що легко<span class="dd"></span></h2><p>Скільки завдань зроблено правильно з першої спроби.</p><div id="skills"></div></section>
+<section><h2>Що важко, а що легко<span class="dd"></span></h2><p>Приклади. Скільки зроблено правильно з першої спроби.</p><div id="skills"></div></section>
+<section><h2>Логіка<span class="dd"></span></h2><p>Скільки завдань розв’язано без жодної помилки. Багато помилок на завдання часто означає, що вгадує.</p><ul class="sk" id="logic"></ul><p id="logicT"></p></section>
 <section><h2>Пальці чи голова<span class="dd"></span></h2><p>Приклади через десяток. Хто рахує на пальцях, той на 8 + 7 думає значно довше, ніж на 8 + 3. Показано медіану: час, у який вкладається половина відповідей. Одна довга пауза її не псує.</p><ul class="sk" id="pace"></ul><p id="paceT"></p></section>
 <section><h2>Довго думав<span class="dd"></span></h2><p>Найдовші зверху.</p><table id="slow"></table></section>
 <section><h2>Останні помилки<span class="dd"></span></h2><table id="bad"></table></section>
@@ -86,7 +87,7 @@ const SAY={NET:'Немає інтернету.',TOO_MANY_ATTEMPTS_TRY_LATER:'З�
 const why=e=>SAY[e.message]||(/LOGIN|PASSWORD|EMAIL/.test(e.message)?'Нік або слово не підходить.':'Не вийшло. Спробуй ще раз.');
 
 const EX={ten:['у межах 10','4 + 3','9 − 5'],teen:['до 20, без переходу','13 + 4','17 − 5'],over:['через десяток','8 + 7','13 − 6'],unit:['двоцифрове й одноцифрове','42 + 5','67 − 3'],tens:['повні десятки','30 + 20','50 − 20'],hop:['двоцифрове й десятки','24 + 10','37 − 10'],cross:['двоцифрове, через десяток','38 + 6','52 − 7'],two:['двоцифрові, без переходу','34 + 25','68 − 24'],big:['двоцифрові, через десяток','38 + 27','52 − 27']};
-const LO={bridge:['Числовий ряд','2, 4, ?, 8'],crab:['Зайвий приклад','один із чотирьох'],ford:['Порівняти приклади','де найменше'],valve:['Знайти невідоме','11 − ? = 4'],forge:['Дві дії','27 − 7 + 10'],runes:['Числова піраміда','сума двох сусідів'],pop:['Усі приклади з відповіддю','де 14'],pair:['Два числа на суму','пара на 12'],scale:['Терези','8 + 5 = 10 + ?'],pay:['Сума з монет','заплати 12'],order:['За порядком','від меншого'],match:['Знайти пару','приклад і відповідь'],square:['Квадрат 3×3','однакова сума'],spy:['Число за підказками','більше за 10'],jump:['Стрибок через десяток','38 + 6 = 40 + 4'],latin:['Квадрат без повторів','яблуко, сир, риба'],drop:['Віднімання стрибком','42 − 5 = 40 − 3'],signs:['Квадрат зі знаками','2 < ?']};
+const LO={bridge:['Числовий ряд','2, 4, ?, 8'],crab:['Зайвий приклад','один із чотирьох'],ford:['Порівняти приклади','де найменше'],valve:['Знайти невідоме','11 − ? = 4'],forge:['Дві дії','27 − 7 + 10'],runes:['Числова піраміда','сума двох сусідів'],pop:['Усі приклади з відповіддю','де 14'],pair:['Два числа на суму','пара на 12'],scale:['Терези','8 + 5 = 10 + ?'],pay:['Сума з монет','заплати 12'],order:['За порядком','від меншого'],match:['Знайти пару','приклад і відповідь'],square:['Квадрат 3×3','однакова сума'],spy:['Число за підказками','більше за 10'],jump:['Стрибок через десяток','38 + 6 = 40 + 4'],latin:['Квадрат без повторів','яблуко, сир, риба'],drop:['Віднімання стрибком','42 − 5 = 40 − 3'],signs:['Квадрат зі знаками','2 < ?'],rect:['Поділ на прямокутники','4 дошки в одному'],sudoku:['Судоку з картинками','у рядку все різне'],tapestry:['Картинка за числами','3 зірки підряд']};
 const nameOf=k=>{const e=k.match(/^([a-z]+)([pm])$/);if(e&&EX[e[1]]){const m=e[2]==='m';return[(m?'Віднімання ':'Додавання ')+EX[e[1]][0],EX[e[1]][m?2:1]]}return k==='gap'?['На скільки більше','13 і 17']:LO[k]||[k,'']};
 const total=s=>{const o={};for(const d of Object.values(s.stat||{}))for(const[k,v]of Object.entries(d)){const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}return o};
 const day=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,nice=k=>k.split('-').reverse().slice(0,2).join('.');
@@ -96,8 +97,9 @@ const bar=(n,x,[ok,no,sec,m],c='')=>{const p=Math.round(ok/(ok+no)*100);return`<
 
 // Графіки. Кожна точка — щонайменше 5 завдань: якщо за день їх менше, додаємо наступні дні
 const TOP=[['Додавання звичайне','13 + 4',/^(ten|teen)p$/],['Додавання через десяток','8 + 7',/^overp$/],['Віднімання звичайне','17 − 5',/^(ten|teen)m$/],['Віднімання через десяток','13 − 6',/^overm$/],['Двозначні числа','24 + 10, 67 − 3',/^(unit|tens|hop|cross|two|big)[pm]$/],['Терези','8 + 5 = 10 + ?',/^scale$/]];
-const MORE=[['Стрибок через десяток','38 + 6 = 40 + 4',/^(jump|drop)$/],['Знайти невідоме','11 − ? = 4',/^valve$/],['Дві дії','27 − 7 + 10',/^forge$/],['На скільки більше','13 і 17',/^gap$/],['Логічні завдання','ряди, піраміди, пари',/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy|latin|signs)$/]];
-const SKIP=/^(lv\d*|sea|fight|q[sl][pm][ab])$/; // це не завдання, а службові записи
+const LOGIC=/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy|latin|signs|rect|sudoku|tapestry)$/;
+const MORE=[['Стрибок через десяток','38 + 6 = 40 + 4',/^(jump|drop)$/],['Знайти невідоме','11 − ? = 4',/^valve$/],['Дві дії','27 − 7 + 10',/^forge$/],['На скільки більше','13 і 17',/^gap$/],['Логічні завдання','ряди, піраміди, пари',LOGIC]];
+const SKIP=/^(lv\d*|sea|fight|q[sl][pm][ab]|x[a-z]+)$/; // це не завдання, а службові записи
 const LEAST=5,FAIR=10,GOAL=90;let metric='ok',plots=[];
 const add=(o,k,v,z=1)=>{const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]=Math.max(0,c[i]+z*x))};
 // Усе, що було до запису по днях, стає першою точкою: загальна сума мінус усі відомі дні
@@ -168,12 +170,19 @@ const drawPace=src=>{
   $('pace').innerHTML=rows.map(([t,x,v,m])=>{const n=cnt(v);return`<li><div><b>${t}</b><span>${x}</span></div><u style="--w:${n<MIN_P?0:Math.min(100,m/30*100)}%"></u><em>${n<MIN_P?'мало даних':'~'+Math.round(m)+' с'}<span>${n} правильних</span></em></li>`}).join('');
   $('paceT').textContent=say.join(' ')||'Запис почався з цієї версії гри. Потрібно хоча б по 6 правильних відповідей кожного виду.';
 };
+// Логічні ігри: головне число — без жодної помилки. Помилки лежать окремо: x і назва гри, [завдань, помилок]. Гра пише їх від версії з островами 16–25
+const drawLogic=src=>{
+  const sum=re=>{const o={};for(const[k,v]of Object.entries(src))if(re.test(k.replace(/\d+$/,''))){const c=o[k.replace(/\d+$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}return o};
+  const a=sum(LOGIC),x=sum(/^x[a-z]+$/),row=Object.entries(a).map(([k,v])=>({k,v,n:v[0]+v[1]})).filter(o=>o.n).sort((p,q)=>p.v[0]/p.n-q.v[0]/q.n||q.n-p.n);
+  $('logic').innerHTML=row.map(({k,v,n})=>{const p=Math.round(v[0]/n*100),[t,e]=nameOf(k),z=x['x'+k],few=n<8;return`<li class="${!few&&p<70?'hard':''}"><div><b>${esc(t)}</b><span>${esc(e)}</span></div><u style="--w:${p}%"></u><em>${p}%<span>${v[0]} з ${n} без помилок${few?', ще мало':''}</span><span>${z&&z[0]?(z[1]/z[0]).toFixed(1).replace('.',',')+' помилки на завдання':''}${z&&z[0]&&v[3]?', ':''}${v[3]?'~'+Math.round(v[2]/v[3])+' с':''}</span></em></li>`}).join('');
+  $('logicT').textContent=!row.length?'Логічних завдань тут немає.':Object.keys(x).length?'':'Кількість помилок на завдання з’явиться після наступної гри в новій версії.';
+};
 const draw=()=>{
-  const {s,when}=D,now=total(s),all={};drawCal();drawPace(pick?D.days[pick]||{}:now);$('ever').hidden=!pick&&!lastDay();$('ever').textContent=pick?'За весь час':'Останній день';
+  const {s,when}=D,now=total(s),all={};drawCal();drawPace(pick?D.days[pick]||{}:now);drawLogic(pick?D.days[pick]||{}:now);$('ever').hidden=!pick&&!lastDay();$('ever').textContent=pick?'За весь час':'Останній день';
   for(const[k,v]of Object.entries(pick?D.days[pick]||{}:now))if(v[0]+v[1])all[k]=v;
   // Складності одного виду завдань разом: valve0, valve1… це все «Знайти невідоме»
   const kinds={};for(const[k,v]of Object.entries(all)){if(SKIP.test(k))continue;const c=kinds[k.replace(/\d$/,'')]??=[0,0,0,0];v.forEach((x,i)=>c[i]+=x)}
-  const list=Object.entries(kinds).map(([k,v])=>({v,n:v[0]+v[1],p:v[0]/(v[0]+v[1]),t:nameOf(k)})).sort((a,b)=>a.p-b.p||b.n-a.n);
+  const list=Object.entries(kinds).map(([k,v])=>({v,n:v[0]+v[1],p:v[0]/(v[0]+v[1]),t:nameOf(k),lo:LOGIC.test(k)})).sort((a,b)=>a.p-b.p||b.n-a.n);
   const n=list.reduce((a,x)=>a+x.n,0),ok=list.reduce((a,x)=>a+x.v[0],0);
   const who=pick?new Date(2000+ +pick.slice(0,2),pick.slice(2,4)-1,+pick.slice(4)).toLocaleDateString('uk-UA',{day:'numeric',month:'long'}):s.nick||U.nick;
   for(const x of document.querySelectorAll('.dd'))x.textContent=pick?who:'За весь час';
@@ -181,7 +190,7 @@ const draw=()=>{
   $('when').textContent='Останнє збереження: '+when.toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});
   const [,no,sec,m]=list.reduce((a,x)=>a.map((q,i)=>q+x.v[i]),[0,0,0,0]);
   $('nums').innerHTML=[[n,num(n,'завдання','завдання','завдань')],[no,num(no,'помилка','помилки','помилок')],[m?Math.round(sec/m)+' с':'–','на один приклад'],[sec?Math.max(1,Math.round(sec/60))+' хв':'–','разом на приклади']].map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('');
-  const part=(t,a,c)=>a.length?`<h3>${t}</h3><ul class="sk ${c||''}">${a.map(x=>bar(...x.t,x.v)).join('')}</ul>`:'',big=list.filter(x=>x.n>=8),few=list.filter(x=>x.n<8);
+  const sums2=list.filter(x=>!x.lo),part=(t,a,c)=>a.length?`<h3>${t}</h3><ul class="sk ${c||''}">${a.map(x=>bar(...x.t,x.v)).join('')}</ul>`:'',big=sums2.filter(x=>x.n>=8),few=sums2.filter(x=>x.n<8);
   $('skills').innerHTML=(part('Важко, менше 70%',big.filter(x=>x.p<.7),'hard')+part('Виходить, 70–89%',big.filter(x=>x.p>=.7&&x.p<.9))+part('Легко, від 90%',big.filter(x=>x.p>=.9))||(few.length?'':'<h3>Поки замало даних</h3>'))
     +(few.length?`<details ${pick?'open':''}><summary>Замало даних, менше 8 завдань: ${few.length}</summary><ul class="sk">${few.map(x=>bar(...x.t,x.v)).join('')}</ul></details>`:'');
   const rows=a=>(a||[]).map(h=>h.split('|')).filter(h=>{const d=new Date(h[0]*6e4);return!pick||key(d.getFullYear(),d.getMonth(),d.getDate())===pick});
