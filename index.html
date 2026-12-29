@@ -650,12 +650,12 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 #seaP svg{height:86px}#seaP .vs div{flex-basis:110px;padding-top:38px}#seaP .big{font-size:34px}#relL{grid-template-columns:repeat(5,1fr)}#relL svg{width:44px;height:44px}}
 /* вороги на рівнях і здобич */
 #mob{pointer-events:none;color:#fff}#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 10px 0;z-index:4}
-#mobA svg{width:66px;height:66px;overflow:visible}#mobA{animation:bob 1.6s ease-in-out infinite}
+#mobA svg{width:66px;height:66px;overflow:visible}#mobA{animation:bob 1.6s ease-in-out infinite}#mob p{background:#12202a;border-radius:12px;padding:4px 12px 6px;display:grid;justify-items:center;gap:2px}#mobN{font-weight:800;font-size:16px;white-space:nowrap}#mobH{display:flex;gap:2px}#mobH svg{width:20px;height:19px}
 
 .mbolt{position:fixed;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;z-index:20;pointer-events:none;background:radial-gradient(circle at 35% 30%,#7d8b94,#1b2830 60%);box-shadow:0 0 0 3px #fff}.mbolt.au{background:radial-gradient(circle at 35% 30%,#fff3b8,#ffc531 55%,#b87908)}.mbolt.bad{background:radial-gradient(circle at 35% 30%,#ffd0a0,#ff5a2e 55%,#a81f12)}
 .mbolt.hit{left:-42px;top:-42px;width:84px;height:84px;background:none;border:9px solid #ffd166;box-shadow:none}.mbolt.tro{left:-44px;top:-44px;width:88px;height:88px;background:radial-gradient(circle,#fff6c8,#ffd16600 70%);box-shadow:none}.mbolt.tro svg{width:88px;height:88px}
 @media(min-width:1000px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){position:absolute;top:84px;right:max(10px,calc(50% - 530px));width:176px;padding:0;flex-direction:column;gap:6px}#mobA svg{width:124px;height:124px}}
-@media(max-height:500px) and (min-width:641px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){position:absolute;top:60px;right:6px;width:150px;padding:0;gap:4px}#mobA svg{width:46px;height:46px}}
+@media(max-height:500px) and (min-width:641px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){position:absolute;top:60px;right:6px;width:150px;padding:0;gap:4px}#mobA svg{width:46px;height:46px}#mob p{padding:2px 7px 4px}#mobN{font-size:12px}#mobH{gap:1px}#mobH svg{width:12px;height:11px}}
 #winL{display:flex;align-items:center;justify-content:center;gap:14px;text-align:left;font-weight:800;font-size:22px;line-height:1.2;margin-top:10px}
 .stall>svg{overflow:visible;clip-path:inset(-90px -20px 0)}
 .dimP svg{filter:brightness(0);opacity:.45;animation:jit .5s linear infinite}
@@ -671,7 +671,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .isl.fin b{background:#d8f0c8;color:#1f4a1a;border-style:solid;border-color:#3f7a30}
 .far .prize{font-size:14px;color:#fff;gap:5px;margin-top:1px}.far .prize svg{width:26px;height:26px;border-radius:6px;padding:2px}#howP .prize{margin-bottom:8px}#howP .prize svg{width:58px;height:58px;margin:0}
 button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [data-shop]{font-size:17px;padding:8px 15px}
-@media(max-width:640px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){padding-top:4px}#mobA svg{width:42px;height:42px}.wideO{display:none}#ocean [data-shop]{padding:8px;min-width:48px}#ocean [data-shop] svg{display:block}#ocean [data-shop] span{display:none}#deep [data-shop]{position:absolute;top:calc(100% + 2px);right:12px}#toTro{grid-area:1/2;justify-self:end}#map h1{grid-area:1/1/2/3!important;padding-right:54px}#relB{font-size:0!important;padding:4px 7px!important;min-width:48px}#deep .rank{flex:none;padding:7px 11px}#seaT{margin-top:54px}#troL,#catL{grid-template-columns:repeat(3,1fr)}.isl em{font-size:12px}.isl em svg{width:19px;height:19px}}
+@media(max-width:640px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){padding-top:4px}#mobA svg{width:42px;height:42px}#mob p{padding:2px 10px 4px}.wideO{display:none}#ocean [data-shop]{padding:8px;min-width:48px}#ocean [data-shop] svg{display:block}#ocean [data-shop] span{display:none}#deep [data-shop]{position:absolute;top:calc(100% + 2px);right:12px}#toTro{grid-area:1/2;justify-self:end}#map h1{grid-area:1/1/2/3!important;padding-right:54px}#relB{font-size:0!important;padding:4px 7px!important;min-width:48px}#deep .rank{flex:none;padding:7px 11px}#seaT{margin-top:54px}#troL,#catL{grid-template-columns:repeat(3,1fr)}.isl em{font-size:12px}.isl em svg{width:19px;height:19px}}
 @media(max-height:500px){#winL .tcoin{width:62px;height:62px}#winL svg{width:42px;height:42px}#winL{margin-top:4px;font-size:16px}#win .stars svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:640px){#subT{font-size:19px;line-height:1.1;margin:10px 78px 8px 58px;text-align:center;min-height:42px;display:grid;align-items:center}#fitT{margin-inline:62px 80px}}
@@ -745,7 +745,7 @@ button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [
   </header>
   <div id="board"><p id="ask"></p><p id="q"></p></div>
   <div id="tools" hidden></div>
-  <div id="mob" hidden><div id="mobA"></div></div>
+  <div id="mob" hidden><div id="mobA"></div><p><b id="mobN"></b><span id="mobH" role="img"></span></p></div>
   <div id="note" role="status"></div>
   <div id="stage"></div>
 </main>
@@ -3165,7 +3165,7 @@ let L=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const move=(el,frames,ms,easing='ease-in')=>{if(!calm)el.animate(frames,{duration:ms,easing,fill:'forwards'});return wait(calm?150:ms)};
-const start=i=>{planMix(i);L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);}go('level');next()};
+const start=i=>{planMix(i);L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);$('mobN').textContent=L.mob.n;drawMob()}go('level');next()};
 // stale: приклад замінили вже після помилки, тож «з першої спроби» не рахується
 // Логічні завдання: скільки їх закінчено і скільки було помилок. Для сторінки тата
 const logicEnd=()=>{const k=L.q.tp?.replace(/\d+$/,'');if(LOGIC.test(k))tally('x'+k,[1,Math.min(20,L.miss),0,0])};
@@ -3950,9 +3950,10 @@ const shoot=async(target,hit,from)=>{
 const ctr=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 const bolt=async(cls,frames,ms,ease='linear',html='')=>{const e=document.createElement('div');e.className='mbolt '+cls;e.innerHTML=html;document.body.append(e);await move(e,frames,ms,ease);e.remove()};
 const lob=(cls,[x,y],[a,b],ms)=>bolt(cls,Array.from({length:9},(_,j)=>{const t=j/8;return{transform:`translate(${x+(a-x)*t}px,${y+(b-y)*t-Math.sin(t*Math.PI)*50}px)`}}),ms);
+const drawMob=()=>{const m=L.max||TASKS;$('mobH').innerHTML=hps(m-L.n,m);$('mobH').setAttribute('aria-label',`Сердець у ворога: ${m-L.n}`)};
 const mobHit=async el=>{
   const me=L,to=ctr($('mobA')),end=L.n>=(L.max||TASKS);boom();await lob(L.streak||!L.miss?'au':'',ctr(el),to,430);if(L!==me)return;
-  const p=([x,y],s,o)=>({transform:`translate(${x}px,${y}px) scale(${s})`,opacity:o});bolt('hit',[p(to,.2,1),p(to,1.4,0)],380,'ease-out');
+  drawMob();const p=([x,y],s,o)=>({transform:`translate(${x}px,${y}px) scale(${s})`,opacity:o});bolt('hit',[p(to,.2,1),p(to,1.4,0)],380,'ease-out');
   if(!end)return shake($('mobA').firstChild);
   beep([392,0,.1],[330,.1,.1],[262,.2,.2]);await move($('mobA').firstChild,[{transform:'none',opacity:1},{transform:'translateY(-26px) rotate(-16deg)',opacity:1,offset:.3},{transform:'translate(70px,60px) rotate(120deg) scale(.4)',opacity:0}],620);if(L!==me)return;
   const c=[innerWidth/2,innerHeight/2];good();await bolt('tro',[p(to,.2,1),p([to[0],to[1]-20],1,1),p(c,1.9,1),p(c,1.9,1)],900,'ease-in-out',troSvg(me.i));
