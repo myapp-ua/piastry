@@ -581,7 +581,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 #subD{width:min(97vw,900px);max-width:none;max-height:97vh;max-height:97dvh;padding:10px 14px 16px;overflow:hidden}#subD[open]{display:grid;gap:6px;justify-items:center}#subT{margin:6px 0 2px}#subD>.round{position:absolute;left:12px;top:10px}
 #subS{display:block;width:100%;height:min(50vh,62vw);border-radius:18px;background:linear-gradient(#2f9fc4,#0c5a80)}#subS.sail>g{animation:bob 3s ease-in-out infinite}.sc #subS{height:min(30vh,40vw)}
 #subB{display:flex;gap:12px;min-height:58px}#subB i{width:58px;height:58px;border-radius:14px;background:#fff4d8;padding:5px;transition:opacity .3s}#subB .used{opacity:.35}#subB svg,.subfly svg{width:100%;height:100%;display:block}.subfly{position:absolute;left:0;top:0;pointer-events:none;z-index:5}
-#subQ{margin:0;font-size:clamp(30px,5vw,44px);font-weight:800;width:100%;text-align:center}#subQ svg{width:min(100%,460px);height:auto;max-height:26vh;overflow:visible}#subA{display:flex;gap:12px;justify-content:center;min-height:60px}#subA .num{min-width:88px;font-size:30px}
+#subQ{margin:0;font-size:clamp(30px,5vw,44px);font-weight:800;width:100%;text-align:center}#subQ svg{width:min(100%,460px);height:auto;max-height:26vh;overflow:visible}#subA{display:flex;gap:12px;justify-content:center;min-height:60px}#subA .num{min-width:88px;font-size:30px}#subA .num:disabled{opacity:.3}
 .subm{position:absolute;translate:-50% -50%;width:21%;background:none;border:0;padding:0;cursor:pointer;z-index:3}.subm svg{width:100%;display:block;overflow:visible}.subm b{display:block;width:max-content;margin:-12px auto 0;position:relative;background:var(--paper,#fff4d8);border:3px solid #6b3a16;border-radius:11px;padding:2px 10px 3px;font-size:16px}.subm.go b{background:#ffc531;animation:bob 1.6s ease-in-out infinite}.subm .off *{stroke:#6b3a16!important;stroke-width:4!important}
 @media(max-height:500px){#subS{height:42vh}.sc #subS{height:24vh}#subB{display:none}#subA{min-height:46px}.subm b{font-size:13px}}
 #subM{width:min(100%,340px);margin:0 auto;border-radius:16px;background:linear-gradient(#2f9fc4,#0c5a80)}
@@ -617,7 +617,10 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 @media(max-height:500px){.crank{width:120px;right:max(10px,calc(50% - 400px))}.meter{height:34px;top:6px}}
 /* монтаж покупки */
 #fit{width:min(97vw,960px);max-width:none;max-height:97vh;max-height:97dvh;padding:10px 14px 16px;overflow:hidden}#fit[open]{display:grid;gap:6px;justify-items:center}
-#fitX{position:absolute;left:12px;top:12px;z-index:3}#fitT{margin:4px 60px 0;font-size:clamp(22px,4vw,32px)}
+/* три серця: купець, монтаж деталі, частина човна */
+.hp3{position:absolute;right:14px;top:18px;display:flex;gap:4px;z-index:3}.hp3 svg,#seaP .hp3 svg{width:30px;height:28px;margin:0}
+@media(max-width:640px){.hp3{top:20px;gap:2px}.hp3 svg,#seaP .hp3 svg{width:21px;height:20px}}@media(max-height:500px){.hp3{top:12px}.hp3 svg,#seaP .hp3 svg{width:22px;height:21px}}
+#fitX{position:absolute;left:12px;top:12px;z-index:3}#fitT{margin:4px 104px 0;font-size:clamp(22px,4vw,32px)}
 #fitS{display:block;width:100%;height:min(56vh,74vw);border-radius:18px;background:#8fd6ee}
 #fitQ{margin:2px 0;font-size:clamp(36px,6.4vh,52px)!important;font-weight:800;line-height:1.1}#fitA{display:flex;justify-content:center;gap:16px;min-height:74px}
 #fitA .num{min-width:104px;min-height:70px;font-size:32px}#fitA .num:disabled{opacity:.3}#fitA .go{min-width:180px;font-size:24px}#fitD{margin:0;font-size:19px;font-weight:700}
@@ -671,6 +674,8 @@ button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [
 @media(max-width:640px){#level>#mob:not(#sky):not(#cavern):not(#reef):not([hidden]){padding-top:4px}#mobA svg{width:42px;height:42px}.wideO{display:none}#ocean [data-shop]{padding:8px;min-width:48px}#ocean [data-shop] svg{display:block}#ocean [data-shop] span{display:none}#deep [data-shop]{position:absolute;top:calc(100% + 2px);right:12px}#toTro{grid-area:1/2;justify-self:end}#map h1{grid-area:1/1/2/3!important;padding-right:54px}#relB{font-size:0!important;padding:4px 7px!important;min-width:48px}#deep .rank{flex:none;padding:7px 11px}#seaT{margin-top:54px}#troL,#catL{grid-template-columns:repeat(3,1fr)}.isl em{font-size:12px}.isl em svg{width:19px;height:19px}}
 @media(max-height:500px){#winL .tcoin{width:62px;height:62px}#winL svg{width:42px;height:42px}#winL{margin-top:4px;font-size:16px}#win .stars svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:640px){#subT{font-size:19px;line-height:1.1;margin:10px 78px 8px 58px;text-align:center;min-height:42px;display:grid;align-items:center}#fitT{margin-inline:62px 80px}}
+@media(max-height:500px){#seaD:has(.deal){padding-block:8px}#seaD:has(.deal) h2{margin:0;font-size:20px}#seaP .deal{height:92px}#seaD:has(.deal) .big{font-size:28px;margin:0}#seaD:has(.deal) #seaS{margin:2px 0 6px;font-size:16px}#seaD:has(.deal) .num{padding:6px 18px;font-size:24px}}
 </style>
 </head>
 <body>
@@ -791,12 +796,12 @@ button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [
 
 <dialog id="fit">
   <button class="round" id="fitX" aria-label="Вийти без покупки"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M16 4 7 13l9 9" fill="none" stroke="#12303f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <h2 id="fitT"></h2><svg id="fitS" viewBox="-92 -66 364 262" aria-hidden="true"></svg><p id="fitQ" role="status"></p><div id="fitA"></div><p id="fitD" hidden></p>
+  <h2 id="fitT"></h2><div class="hp3" id="fitH" role="img"></div><svg id="fitS" viewBox="-92 -66 364 262" aria-hidden="true"></svg><p id="fitQ" role="status"></p><div id="fitA"></div><p id="fitD" hidden></p>
 </dialog>
 
 <dialog id="subD">
   <button class="round" id="subX" aria-label="Зібрати пізніше"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M16 4 7 13l9 9" fill="none" stroke="#12303f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <h2 id="subT"></h2><svg id="subS" viewBox="30 5 650 400" aria-hidden="true"></svg><div id="subB"></div><p id="subQ" role="status"></p><div id="subA"></div>
+  <h2 id="subT"></h2><div class="hp3" id="subH" role="img"></div><svg id="subS" viewBox="30 5 650 400" aria-hidden="true"></svg><div id="subB"></div><p id="subQ" role="status"></p><div id="subA"></div>
 </dialog>
 
 <dialog id="userD">
@@ -2079,7 +2084,7 @@ const TRIBE=[
 ];
 // Що на голові: перший без нічого, другий з пов'язкою, третій у капелюсі, четвертий у короні
 const WEAR=['','<path d="M22 40 96 62" stroke="#12202a" stroke-width="5"/><circle cx="74" cy="58" r="13" fill="#12202a"/>','<path d="M22 34q38-16 76 0-6-30-38-30T22 34Z" fill="#26304f"/><path d="M12 36q48-22 96 0-48-10-96 0Z" fill="#ffc531" stroke="#ffc531" stroke-width="4" stroke-linejoin="round"/>','<path d="M34 32 28 4l16 12L60 0l16 16L92 4l-6 28q-26-10-52 0Z" fill="#ffc531" stroke="#b87908" stroke-width="3" stroke-linejoin="round"/><circle cx="60" cy="20" r="5" fill="#d93228"/>'];
-const mobOf=i=>{const k=isleOf(i),j=LEVELS.slice(ISLES[k][0],i).filter(l=>!FIGHT_KINDS.includes(l.kind)).length;return FIGHT_KINDS.includes(LEVELS[i].kind)?null:{k,j,n:TRIBE[k].n[j]}};
+const mobOf=i=>{const k=isleOf(i),j=LEVELS.slice(ISLES[k][0],i).filter(l=>!FIGHT_KINDS.includes(l.kind)).length;return FIGHT_KINDS.includes(LEVELS[i].kind)||k<COMES.mobs&&rookie()?null:{k,j,n:TRIBE[k].n[j]}};
 const mobSvg=m=>`<svg viewBox="-2 -4 124 124" aria-hidden="true">${TRIBE[m.k].a(...TRIBE[m.k].c[m.j])}${WEAR[m.j]}</svg>`;
 const chestSmall='<path d="M8 34h64v34q0 4-4 4H12q-4 0-4-4Z" fill="#a35c30"/><path d="M8 34V26q0-18 18-18h28q18 0 18 18v8Z" fill="#b56f3c"/><path d="M4 32h72v7H4zM18 8h8v64h-8zM54 8h8v64h-8z" fill="#ffc531"/><rect x="33" y="28" width="14" height="17" rx="3" fill="#26304f"/>';
 const barrel='<path d="M14 14q26-12 52 0 10 26 0 52-26 12-52 0-10-26 0-52Z" fill="#a5652f"/><path d="M52 9q8 2 14 5 10 26 0 52-6 3-14 5 12-30 0-62Z" fill="#74401a"/><path d="M11 22q29-10 58 0l1 7q-30-10-60 0ZM10 52q30 10 60 0l-1 7q-29 10-58 0Z" fill="#5b6b78"/>';
@@ -2182,10 +2187,14 @@ const STORY=[
     F(CAP,220,'Встиг!','dusk',peakAt(330,240,.8),an(at(myShip(),40,150,270,230,'-30 -30 250 210'),'inR'),'good'),
     F(TELL,0,'Вулкан заснув. Острів уцілів.','dusk',peakAt(220,238,1.2,true),''),
     F(GRAN,220,'Сила — це холодна голова.','emb','',an(at(letter,10,60,270,197,'0 0 260 190'),'pop')+an(an(at(heartArt,300,110,110,121,'0 0 100 110'),'sway'),'pop',.6),'fanfare')]},
-  {t:'Відкрите море',f:()=>[
+  {t:'Відкрите море',f:()=>{const all=[
     F(KR,280,'Тепер пливи, куди хочеш!','deck',an(kr('glad',110,100,330),'rise'),an(cap(0,150,220),'hop')),
     F(TELL,0,'Там скрині. І пірати!','deck',an(an(foe(20,120,140,'#8c2f6b'),'sway'),'inL')+an(an(foe(250,130,130,'#1f6f8b'),'sway'),'inR',.3),''),
-    F(GRAN,220,'Порівняй сили. Тоді вирішуй.','near','',an(at(letter,70,60,300,220,'0 0 260 190'),'pop'))]},
+    F(GRAN,220,'Порівняй сили. Тоді вирішуй.','near','',an(at(letter,70,60,300,220,'0 0 260 190'),'pop'))];
+    // новачок: спершу лише скрині, а пірати окремо, коли справді з'являться
+    if(!rookie())return all;
+    if(!ready('foes'))return[all[0],F(TELL,0,'Там плавають скрині!','deck',[[60,0],[190,.3],[320,.6]].map(([x,d])=>an(an(at(chestSmall,x,170,90,94,'0 0 80 84'),'sway'),'pop',d)).join(''),'')];
+    return S.tried.pirates?all:[F(TELL,0,'У морі пірати!','deck',an(an(foe(20,120,140,'#8c2f6b'),'sway'),'inL')+an(an(foe(250,130,130,'#1f6f8b'),'sway'),'inR',.3),''),all[2]]}},
   {t:'Місто під водою',f:()=>[
     F(TELL,0,'Під водою світло. Там місто!','under',tower(90,330,1)+tower(340,332,1.1)+tower(215,334,1.5),an(at(myShip(),-20,-50,140,120,'-30 -30 250 210'),'sway')),
     F(GRAN,220,'Його береже велика перлина.','near','',an(at(letter,10,60,270,197,'0 0 260 190'),'pop')+an(an(at(pearl,300,110,120,120,'0 0 100 100'),'sway'),'pop',.6)),
@@ -2457,12 +2466,12 @@ const subQ=k=>{
 const subView=(from,to,ms)=>new Promise(ok=>{const me=SB,t0=performance.now(),s=$('subS');const f=()=>{if(SB!==me)return ok();const t=calm?1:Math.min(1,(performance.now()-t0)/ms),e=t*t*(3-2*t);s.setAttribute('viewBox',from.map((v,i)=>v+(to[i]-v)*e).join(' '));t<1?setTimeout(f,16):ok()};f()});
 const SUB_ALL=[30,5,650,400],subNear=b=>{const w=Math.max(b[2]*1.5,b[3]*1.5*1.625,200),h=w/1.625;return[b[0]+b[2]/2-w/2,b[1]+b[3]/2-h/2,w,h]};
 const subShow=()=>{ // лише подивитися
-  SB={};$('subT').textContent='Підводний човен';$('subS').setAttribute('viewBox',SUB_ALL.join(' '));$('subS').innerHTML=subArt(subHas);$('subQ').hidden=true;$('subB').innerHTML='';$('subA').innerHTML='<button class="btn go">Готово</button>';$('subA').onclick=()=>subOff();$('subD').showModal()};
+  SB={};$('subH').innerHTML='';$('subT').textContent='Підводний човен';$('subS').setAttribute('viewBox',SUB_ALL.join(' '));$('subS').innerHTML=subArt(subHas);$('subQ').hidden=true;$('subB').innerHTML='';$('subA').innerHTML='<button class="btn go">Готово</button>';$('subA').onclick=()=>subOff();$('subD').showModal()};
 const subOpen=(p,then)=>{
-  const [n,name,,a,b]=p,box=SUB_BOX[n];SB={n,k:0,seen:new Set(),then};const me=SB;
+  const [n,name,,a,b]=p,box=SUB_BOX[n];SB={p,n,k:0,hp:TRIES,seen:new Set(),then};const me=SB;lives('subH',me.hp);
   $('subT').textContent=name;$('subS').innerHTML=subArt(subHas)+`<clipPath id="subC"><rect x="${box[0]}" y="${box[1]+box[3]}" width="${box[2]}" height="${box[3]}"/></clipPath><g clip-path="url(#subC)">${SUBP.find(x=>x[0]===n)[1]}</g><g id="subF"></g>`;
   $('subS').querySelector(`[data-n="${n}"]`).classList.add('aim');
-  $('subB').innerHTML=[...Array(b-a).keys()].map(j=>`<i>${troSvg(a+j)}</i>`).join('');$('subA').innerHTML='';$('subQ').hidden=true;$('subD').showModal();beep([392,0,.1],[523,.1,.1],[659,.2,.18]);
+  $('subB').innerHTML=[...Array(b-a).keys()].map(j=>`<i>${troSvg(a+j)}</i>`).join('');$('subA').innerHTML='';$('subQ').hidden=true;$('subD').classList.remove('sc');if(!$('subD').open)$('subD').showModal();beep([392,0,.1],[523,.1,.1],[659,.2,.18]);
   subView(SUB_ALL,subNear(box),900).then(()=>SB===me&&subAsk());
 };
 const subAsk=()=>{
@@ -2471,13 +2480,21 @@ const subAsk=()=>{
   $('subA').innerHTML=q.opts.map(o=>`<button class="btn num" data-v="${o}">${o}</button>`).join('');
   $('subA').onclick=async e=>{
     const b=e.target.closest('[data-v]');if(!b||b.disabled||busy||SB!==me)return;const v=+b.dataset.v,ok=v===q.r;if(!miss){learn(ok,v,c);save();soon()}
-    if(!ok){miss++;b.disabled=true;oops();if(miss>1){busy=true;await wait(500);if(SB===me)subAsk()}else if(last)meld(q,$('scL'));return}
+    if(!ok){miss++;b.disabled=true;oops();lives('subH',--me.hp);if(last&&miss<2&&me.hp>0){meld(q,$('scL'));return}
+      busy=true;if(last)$('scQ').textContent=q.text.split(' = ')[1].replace('?',q.r);else $('subQ').textContent=`${show(q.e)} = ${q.r}`;await wait(1300);if(SB!==me)return;return me.hp>0?subAsk():subFall(me)}
     busy=true;good();for(const x of $('subA').children)if(x!==b)x.style.visibility='hidden';if(last){$('scQ').textContent=q.text.split(' = ')[1].replace('?',q.r);$('scaleA').classList.add('even')}else $('subQ').textContent=`${show(q.e)} = ${q.r}`;
     await subFit(me);if(SB!==me)return;if(++me.k<4)return subAsk();
     S.tried[subKey(me.n)]=true;save();soon();me.made=true;
-    $('subQ').hidden=true;$('subA').innerHTML='';$('subB').innerHTML='';$('subD').classList.remove('sc');$('subS').innerHTML=subArt(subHas);fanfare();await subView(subNear(SUB_BOX[me.n]),SUB_ALL,1100);if(SB!==me)return;
+    $('subH').innerHTML='';$('subQ').hidden=true;$('subA').innerHTML='';$('subB').innerHTML='';$('subD').classList.remove('sc');$('subS').innerHTML=subArt(subHas);fanfare();await subView(subNear(SUB_BOX[me.n]),SUB_ALL,1100);if(SB!==me)return;
     if(subDone())$('subT').textContent='Човен готовий!';$('subS').classList.add('sail');$('subA').innerHTML='<button class="btn go">Готово!</button>';$('subA').onclick=()=>subOff();$('subA').firstChild.focus()};
 };
+// Серця скінчились: деталь падає на дно, частину збираємо спочатку
+const subFall=async me=>{
+  const ic=$('subB').children[me.k%$('subB').children.length],part=$('subS').querySelector('[clip-path="url(#subC)"]'),g=$('subS').getBoundingClientRect(),d=$('subD').getBoundingClientRect(),e=document.createElement('div');
+  $('subT').textContent='Зірвалося!';$('subQ').hidden=true;$('subA').innerHTML='';$('subD').classList.remove('sc');e.className='subfly';e.innerHTML=ic.innerHTML;$('subD').append(e);
+  const w=64,X=g.left-d.left+g.width/2-w/2,Y=g.top-d.top+g.height*.3;e.style.width=w+'px';beep([392,0,.12],[294,.1,.14],[196,.2,.24]);
+  move(part,[{transform:'none',opacity:1},{transform:'translateY(60px)',opacity:0}],900,'ease-in');await move(e,[{transform:`translate(${X}px,${Y}px)`,opacity:1},{transform:`translate(${X}px,${Y-14}px) rotate(-14deg)`,opacity:1,offset:.25},{transform:`translate(${X}px,${Y+g.height*.55}px) rotate(120deg)`,opacity:0}],950,'ease-in');e.remove();part.remove();if(SB!==me)return;boom();
+  $('subA').innerHTML='<button class="btn go">Ще раз!</button>';$('subA').onclick=()=>SB===me&&subOpen(me.p,me.then);$('subA').firstChild.focus()};
 // Деталь летить на місце, і частина стає видимою ще на чверть
 const subFit=async me=>{
   const box=SUB_BOX[me.n],ic=$('subB').children[me.k%$('subB').children.length],r=$('subC').firstChild,h=box[3]*(me.k+1)/4;
@@ -2505,7 +2522,15 @@ const sail=to=>{S.isle=to;save();const k=to>2?tale(to):[0,6,14][to];k&&!S.seen[k
 let screen='map';
 // Пройдений острів закритий: замість його мапи завжди мапа моря
 const landed=k=>isleDone(S,k);
-let shopFrom='map';const openShop=t=>{if(screen!=='shop')shopFrom=screen;if(t)tab=t;go('shop')};
+/* Новинки по черзі. Новий гравець починає з простої гри, а далі з'являється щось нове: число — скільки островів пройдено.
+   Хто грав до OLD_DAY включно, той має все, як було. Дні гри зливаються між пристроями, тож відповідь скрізь однакова */
+const OLD_DAY=261228,rookie=()=>Object.keys(S.days).every(d=>+d.slice(-6)>OLD_DAY);
+const COMES={foes:2,mobs:2,fit:4,dealer:6},ready=k=>!rookie()||doneIsles(S)>=COMES[k];
+const ITEM_AT={sails:1,paint:1,iron:2,guns:2,net:3,dragon:3,wind:4,mast:5,gold:6,lamps:7,rainbow:7,cat:8,oak:8,crest:9,royal:9,dolphin:10,anchor:10,ram:11,shield:12,torch:12,starry:13,glow:14};
+const lvOf=it=>it.lv&&rookie()?S.lv0+STEP*ITEM_AT[it.id]:it.lv||0; // з якого рівня корабля продають річ саме цьому гравцеві
+const dockOpen=()=>!rookie()||seaOpen(); // корабель у крамниці — разом із морем
+const BIG_NEWS={foes:'У морі ворожі кораблі! ',fit:'Тепер став деталі сам! ',dealer:'У море приплив купець! '};
+let shopFrom='map';const openShop=t=>{if(screen!=='shop')shopFrom=screen;if(t)tab=t;if(!dockOpen())tab='C';go('shop')};
 const go=s=>{if(s==='map'&&landed(S.isle))s='ocean';screen=s;document.body.className=['intro','ocean','deep'].includes(s)||s==='shop'&&shopFrom!=='map'||s==='level'&&L?.kind==='duel'?'':THEME[S.isle];for(const id of['intro','ocean','deep','map','level','shop','story'])$(id).hidden=id!==s;if(s!=='intro')clearInterval(moodT);if(s==='ocean')page=pageOf();drawMute();scrollTo(0,0);({map:drawMap,shop:drawShop,intro:drawIntro,ocean:drawWorld,deep:drawDeep})[s]?.();purse()};
 const purse=()=>document.querySelectorAll('[data-coins]').forEach(e=>{e.innerHTML=coin+`<span>${S.coins}</span>`;e.setAttribute('aria-label',`${S.coins} ${word(S.coins)}`)});
 const drawMute=()=>document.querySelectorAll('[data-mute]').forEach(b=>{
@@ -2522,7 +2547,7 @@ const GOALS=[
 ];
 const lvls=n=>n===1?'рівень':n<5?'рівні':'рівнів';
 // Що відкриє наступний рівень корабля
-const opens=()=>ITEMS.filter((it,i)=>!S.own[i]&&it.lv>rank()&&it.lv<=rank()+STEP),prize=n=>opens().slice(0,n).map(it=>icon[it.id].replace('<svg',`<svg role="img" aria-label="${it.t}"`)).join('');
+const opens=()=>!dockOpen()?[]:ITEMS.filter((it,i)=>!S.own[i]&&lvOf(it)>rank()&&lvOf(it)<=rank()+STEP),prize=n=>opens().slice(0,n).map(it=>icon[it.id].replace('<svg',`<svg role="img" aria-label="${it.t}"`)).join('');
 const FLAG='<path d="M0 30v-92" stroke="#5c2f15" stroke-width="7" stroke-linecap="round"/><path d="M3-62h62l-15 20 15 20H3Z" fill="#e5382c" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="m27-55 4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#ffd166"/>';
 const goalHtml=(isle,now,len,f,pct)=>{
   const g=GOALS[isle],p=g[f.w>f.h?'wide':'tall'],left=len-1-now;
@@ -2574,17 +2599,17 @@ const lookNext=()=>`<p class="lookN">Рівень корабля: ${rank()}</p>$
 const isles=n=>`Пройди ще ${n} ${n===1?'острів':n<5?'острови':'островів'}`;
 // Приміряти: корабель із річчю, якої ще немає. Якщо на кораблі її не видно, показуємо саму річ
 const tryOn=i=>{const it=ITEMS[i],was=myShip(),o=S.own,on=S.on;S.own=[...o];S.on=[...on];S.own[i]=S.on[i]=true;const now=myShip();S.own=o;S.on=on;
-  $('howT').textContent=it.t;$('howP').innerHTML=now===was?icon[it.id]:`<svg viewBox="-34 -34 262 212" role="img" aria-label="Корабель: ${it.t}">${now}</svg>`;$('howL').textContent=`${it.use}. ${isles(Math.ceil((it.lv-rank())/STEP))}!`;$('howS').hidden=true;$('how').showModal()};
+  $('howT').textContent=it.t;$('howP').innerHTML=now===was?icon[it.id]:`<svg viewBox="-34 -34 262 212" role="img" aria-label="Корабель: ${it.t}">${now}</svg>`;$('howL').textContent=`${it.use}. ${isles(Math.ceil((lvOf(it)-rank())/STEP))}!`;$('howS').hidden=true;$('how').showModal()};
 // Після острова: рівень зріс, у крамниці з'явилося нове
-const levelUp=()=>{const lv=rank(),news=ITEMS.filter((it,i)=>it.lv>lv-STEP&&it.lv<=lv&&!S.own[i]);$('howT').textContent=`Рівень корабля: ${lv}!`;$('howP').innerHTML=`<svg viewBox="-34 -34 262 212" aria-hidden="true">${myShip()}</svg><div class="prize">${news.map(it=>icon[it.id]).join('')}</div>`;$('howS').hidden=false;$('howL').textContent=news.length?`У крамниці нове: ${news.map(it=>it.t).join(', ')}`:'Ти сильніший за багатьох піратів!';fanfare();$('how').showModal()};
+const levelUp=()=>{const lv=rank(),news=ITEMS.filter((it,i)=>lvOf(it)>lv-STEP&&lvOf(it)<=lv&&!S.own[i]),big=rookie()?Object.keys(BIG_NEWS).filter(k=>COMES[k]===doneIsles(S)).map(k=>BIG_NEWS[k]).join(''):'';$('howT').textContent=`Рівень корабля: ${lv}!`;$('howP').innerHTML=`<svg viewBox="-34 -34 262 212" aria-hidden="true">${myShip()}</svg><div class="prize">${news.map(it=>icon[it.id]).join('')}</div>`;$('howS').hidden=false;$('howL').textContent=big+(news.length?`У крамниці нове: ${news.map(it=>it.t).join(', ')}`:big?'':'Ти сильніший за багатьох піратів!');fanfare();$('how').showModal()};
 const bigShip=()=>`<svg viewBox="-34 -34 262 212" role="img" aria-label="Твій корабель">${myShip()}</svg>${lookNext()}`;
 const drawShop=()=>{
-  const dock=tab==='S',my=rank(),row=ITEMS.map((it,i)=>i);const part=i=>S.own[i]?2:ITEMS[i].lv>my?1:0;if(dock)row.sort((a,b)=>part(a)-part(b)||(ITEMS[a].lv||0)-(ITEMS[b].lv||0)||ITEMS[a].c-ITEMS[b].c);let head;
+  const dock=tab==='S',my=rank(),row=ITEMS.map((it,i)=>i);const part=i=>S.own[i]?2:lvOf(ITEMS[i])>my?1:0;if(dock)row.sort((a,b)=>part(a)-part(b)||lvOf(ITEMS[a])-lvOf(ITEMS[b])||ITEMS[a].c-ITEMS[b].c);let head;const next=rookie()?row.find(i=>ITEMS[i].ship&&part(i)===1):-1; // новачок бачить лише одну наступну річ
   $('look').className=dock?'look dock':'look';$('look').innerHTML=dock?bigShip():`<svg class="boat" viewBox="-34 -34 262 212" aria-hidden="true">${myShip()}</svg>`+captain();
-  $('tabC').setAttribute('aria-pressed',!dock);$('tabS').setAttribute('aria-pressed',dock);
+  $('tabC').setAttribute('aria-pressed',!dock);$('tabS').setAttribute('aria-pressed',dock);$('tabC').parentNode.hidden=!dockOpen();
   $('goods').innerHTML=row.map(i=>{const it=ITEMS[i];
-    if(!!it.ship!==dock)return'';
-    const lack=it.c-S.coins,early=!S.own[i]&&it.lv>my,h=S.own[i]?'Уже твоє':early?`Рівень ${it.lv}<small>${isles(Math.ceil((it.lv-my)/STEP))}</small>`:'Можна купити зараз',top=dock&&h!==head?`<p class="grp">${h}</p>`:'';head=h;
+    if(!!it.ship!==dock||next!==-1&&part(i)===1&&i!==next)return'';
+    const lack=it.c-S.coins,early=!S.own[i]&&lvOf(it)>my,h=S.own[i]?'Уже твоє':early?`Рівень ${lvOf(it)}<small>${isles(Math.ceil((lvOf(it)-my)/STEP))}</small>`:'Можна купити зараз',top=dock&&h!==head?`<p class="grp">${h}</p>`:'';head=h;
     return top+`<div class="item ${early?'early':''}">${icon[it.id].replace('<svg','<svg aria-hidden="true"')}<p>${it.t}<small>${it.use}</small></p>${S.own[i]
       ?it.ship&&it.id!=='sails'?'<span class="own">Твоє</span>':`<button class="btn alt" id="i${i}" data-i="${i}">${S.on[i]?'Зняти':dock?'Підняти':'Вдягти'}</button>`
       :early?`<span class="need">${it.c} піастрів<button class="btn" data-see="${i}">Приміряти</button></span>`
@@ -2667,7 +2692,7 @@ const drawWorld=()=>{
 ${sub?'':`<g transform="translate(${rx} ${ry}) scale(.7)"><circle r="46" fill="#f3d79b" stroke="#6b3a16" stroke-width="4"/><path d="M0-62 11-11 62 0 11 11 0 62-11 11-62 0-11-11Z" fill="#6b3a16"/><path d="M0-62 11-11 0 0ZM62 0 11 11 0 0ZM0 62-11 11 0 0ZM-62 0-11-11 0 0Z" fill="#d93228"/></g>`}
 ${f.i.slice(1).map((_,i)=>{const on=isleOpen(from+i+1);return`<path class="leg" d="${legPath(f,i)}" fill="none" stroke="${on?'#d93228':'#6b3a16'}" stroke-width="7" stroke-dasharray="3 17" stroke-linecap="round" opacity="${on?1:.35}"/>`}).join('')}
 ${f.i.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${f.k})">${MINI[from+i]()}${landed(from+i)?FLAG:''}</g>`).join('')}
-<g transform="translate(${sx} ${sy-20}) scale(.72)"><ellipse cy="24" rx="150" ry="46" fill="#7cc4bd" opacity=".55"/><g transform="translate(-118 -62) scale(.56)"><g class="bob">${foeShip(1)}</g></g><g transform="translate(22 -30) scale(.8)"><g class="bob">${chestSmall}</g></g><path d="M-120 34q12-10 24 0t24 0 24 0M-10 44q12-10 24 0t24 0 24 0 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>${open?'':`<g class="fog">${cloud(-150,-36,1,'#f6ecd2')+cloud(-30,-20,1.1,'#fff7e2')}</g>`}</g>
+<g transform="translate(${sx} ${sy-20}) scale(.72)"><ellipse cy="24" rx="150" ry="46" fill="#7cc4bd" opacity=".55"/>${ready('foes')?`<g transform="translate(-118 -62) scale(.56)"><g class="bob">${foeShip(1)}</g></g>`:''}<g transform="translate(22 -30) scale(.8)"><g class="bob">${chestSmall}</g></g><path d="M-120 34q12-10 24 0t24 0 24 0M-10 44q12-10 24 0t24 0 24 0 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>${open?'':`<g class="fog">${cloud(-150,-36,1,'#f6ecd2')+cloud(-30,-20,1.1,'#fff7e2')}</g>`}</g>
 <g id="wShip"><g class="bob">${myShip()}</g><path d="M-6 160q24-14 48 0t48 0 48 0 48 0" fill="none" stroke="#6b3a16" stroke-width="7" stroke-linecap="round"/></g></svg>`
   +f.i.map((p,j)=>{const i=from+j,on=isleOpen(i),[a,b]=ISLES[i];return[i,p,HARBOR[i],landed(i)?`Пройдено ${star(true)}${got(a,b)}`:on?`${star(true)}${got(a,b)} з ${(b-a)*3}`:isleOpen(i-1)?`Спершу: ${HARBOR[i-1]}`:'Ще закрито',canLand(i),on&&goal>=0&&isleOf(goal)===i]}).concat([[ISLES.length,f.s,'Відкрите море',open?`Твій рівень: ${rank()}`:'Спершу здолай кракена',open,false]])
     .map(([i,[x,y],t,sub,on,now])=>`<button class="isl ${now?'now':''} ${ISLES[i]&&landed(i)?'fin':''}" data-w="${i}" ${on?'':'disabled'} style="left:${x/f.w*100}%;top:${y/f.h*100}%"><b>${t}<small>${sub}</small>${now&&opens().length?`<em>Рівень ${rank()+STEP}: ${prize(3)}</em>`:''}</b></button>`).join('')
@@ -2731,14 +2756,14 @@ const LOOT=[['Скриня',chestSmall],['Бочка',barrel],['Пляшка','<
 const LOOT_MAX=4,addLoot=(k=pick([0,0,1,2]),away=300)=>Q.loot.push({...spot(away),k,t:rnd(0,9)});
 // Три вороги: слабший, трохи сильніший, набагато сильніший
 const addFoe=(k,away=620)=>{const my=rank(),lv=Math.max(1,my+[-rnd(1,3),rnd(1,2),rnd(3,5)][k]);Q.foes.push({...spot(away),k,lv,hp:4+k,face:1,to:null,t:rnd(0,9)})};
-const setSail=()=>{const [x,y]=berth();const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14,dealer:null,dealerT:rnd(18,30)};[0,0,1,2].forEach(k=>addLoot(k));[0,1,2,1,0,2,1].forEach(k=>addFoe(k))};
-const toSea=()=>{setSail();S.seen[13]?go('deep'):tell(13,()=>go('deep'),'Пливемо!')};
+const setSail=()=>{const [x,y]=berth();const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14,dealer:null,dealerT:rnd(18,30)};[0,0,1,2].forEach(k=>addLoot(k));if(ready('foes'))[0,1,2,1,0,2,1].forEach(k=>addFoe(k))};
+const toSea=()=>{setSail();const news=rookie()&&ready('foes')&&!S.tried.pirates,on=()=>{if(news){S.tried.pirates=true;save();soon()}go('deep')};S.seen[13]&&!news?go('deep'):tell(13,on,'Пливемо!')};
 const mk=(o,cls,html,w)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=`<div style="width:${w}px">${html}</div>`;$('bayW').append(e);o.el=e;return o};
 const badge=lv=>{const my=rank();return`<b class="lv ${lv>my?'hard':lv<my?'soft':''}">${lv}</b>`};
 const foeShip=(k,lv)=>`<g transform="translate(180) scale(-1 1)">${shipArt(['#6b5a78','#3b2b46','#1d1626'][k],['#1f6f8b','#8c2f6b','#6e1512'][k],stripes(lv,'#b79ac9')+'<path d="m76 56 28 24M104 56 76 80" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="90" cy="62" r="11" fill="#fff"/><circle cx="86" cy="61" r="2.5"/><circle cx="94" cy="61" r="2.5"/>')}${rig(lv)}</g>`;
 const showLoot=o=>mk(o,'',`<svg class="bob" viewBox="0 0 80 84">${LOOT[o.k][1]}<path d="M-8 70q12-9 24 0t24 0 24 0 24 0" fill="none" stroke="#bff0ee" stroke-width="6" stroke-linecap="round"/></svg>`,84);
 const showFoe=o=>mk(o,'',`${badge(o.lv)}<svg class="bob" viewBox="0 0 180 176"><g class="fl">${foeShip(o.k,o.lv)}</g><path d="M-6 164q24-14 48 0t48 0 48 0 48 0" fill="none" stroke="#bff0ee" stroke-width="7" stroke-linecap="round"/></svg>`,[126,142,164][o.k]);
-const drawRank=()=>{$('rank').innerHTML=`<span>Корабель: рівень</span><i>Рівень</i> ${rank()}`;$('relB').innerHTML=`<svg viewBox="0 0 80 80" aria-hidden="true">${chestSmall}</svg>${S.relic.filter(Boolean).length} з ${NR}`};
+const drawRank=()=>{$('rank').innerHTML=`<span>Корабель: рівень</span><i>Рівень</i> ${rank()}`;$('relB').innerHTML=`<svg viewBox="0 0 80 80" aria-hidden="true">${chestSmall}</svg>${ready('foes')?`${S.relic.filter(Boolean).length} з ${NR}`:''}`};
 const drawDeep=()=>{
   if(!Q)setSail();
   $('bayW').innerHTML='';drawRank();$('land').hidden=true;Q.dock=-1;Q.held=Q.goal=null;Q.keys={};
@@ -2861,7 +2886,7 @@ const tripTime=dt=>{
 /* купець: зрідка трапляється в морі й купує всі скарби одного пройденого острова. Кожен острів — один раз.
    Рахуємо виторг по частинах, а в кінці решту. Самі скарби лишаються в «Моїх скарбах» із позначкою «продано» */
 const HELLO=53,SELL_ISLES=13,soldKey=k=>'sold'+'abcdefghijklmnopqrstuvwxyz'[k];
-const forSale=()=>ISLES.map((_,k)=>k).filter(k=>k<SELL_ISLES&&landed(k)&&!S.tried[soldKey(k)]);
+const forSale=()=>!ready('dealer')?[]:ISLES.map((_,k)=>k).filter(k=>k<SELL_ISLES&&landed(k)&&!S.tried[soldKey(k)]);
 const dealerArt=`<path d="M10 62q0-20 20-20t20 20v6H10Z" fill="#7a3f9a"/><path d="M24 42h12l-2 26h-8Z" fill="#ffd98a"/><circle cx="30" cy="28" r="14" fill="#e5a67a"/><path d="M18 31q4 17 12 17t12-17q-3 5-8 5-2-3-4-3t-4 3q-5 0-8-5Z" fill="#3a2114"/><circle cx="25" cy="26" r="2"/><circle cx="35" cy="26" r="2"/><path d="M14 22Q12 4 30 4t16 18q-16-7-32 0Z" fill="#fff4d8"/><path d="M16 17q14-10 28 0" fill="none" stroke="#e8bd74" stroke-width="3"/><circle cx="30" cy="12" r="4" fill="#d93228"/>`;
 const dealerShip=`<path d="M86 6h7v80h-7z" fill="#5c2f15"/><path d="M93 6h28l-7 7 7 7H93z" fill="#ffc531"/><path d="M20 66 36 30h108l16 36Z" fill="#fff4d8"/><path d="M20 66 36 30h18L46 66ZM72 66l2-36h18v36ZM118 66l-8-36h18l12 36Z" fill="#d93228"/><path d="M20 66q8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 20 0Z" fill="#b8261c"/><path d="M28 66h5v46h-5zM146 66h5v46h-5z" fill="#8a4b25"/><g transform="translate(60 48)">${dealerArt}</g><path d="M2 112h176q-8 46-38 50H46Q12 158 2 112Z" fill="#7a3f9a"/><path d="M2 112h176l-2 11H5Z" fill="#ffc531"/><path d="M178 112q-8 46-38 50h-22q30-14 34-50Z" fill="#000" opacity=".18"/><g fill="#ffd98a"><path d="M118 112v-22h22v22zM36 112V96h18v16z"/></g><circle cx="129" cy="98" r="7" fill="#ffc531" stroke="#b87908" stroke-width="2"/>`;
 const showDealer=()=>{if(Q.dealer)mk(Q.dealer,'',`<b class="lv shop">Купець</b><svg class="bob" viewBox="0 0 180 176"><g class="fl">${dealerShip}</g><path d="M-6 164q24-14 48 0t48 0 48 0 48 0" fill="none" stroke="#bff0ee" stroke-width="7" stroke-linecap="round"/></svg>`,168)};
@@ -2890,17 +2915,21 @@ const meetDealer=()=>{
 const deal=(k,ids)=>{
   const n=ids.length,lots=n>5?[ids.slice(0,1),ids.slice(1,2),ids.slice(2,4),ids.slice(4)]:[ids.slice(0,1),ids.slice(1,2),ids.slice(2,4),ids.slice(4)],p=dealPrices(),s1=p[0]+p[1],s2=s1+p[2],s=s2+p[3];
   const T=[[show(E(p[0],'+',p[1])),s1,'overp','Скільки за ці два?'],[show(E(s1,'+',p[2])),s2,'hopp','Додай наступні'],[show(E(s2,'+',p[3])),s,s2%10+p[3]%10<10?'unitp':p[3]>9?'bigp':'crossp',ids.length>5?'І останні':'І останній скарб'],[`${s} + ? = 50`,50-s,'valve2','Купець дає 50. Скільки решти?']];
+  let hp=TRIES;
   const step=j=>{
     const [t,r,tp,say]=T[j],q={...T3(t,r),tp},c={q,t0:performance.now(),kind:'loot'},done=j?j+1:0;let miss=0;
-    popup('Купець',dealPic(k,lots,p,done,j?[0,s1,s2,s][j]:'')+`<p class="big">${q.text}</p>`,say,q.opts.map(v=>({t:v,c:'num',f:el=>{
+    popup('Купець','<div class="hp3" id="dealH" role="img"></div>'+dealPic(k,lots,p,done,j?[0,s1,s2,s][j]:'')+`<p class="big">${q.text}</p>`,say,q.opts.map(v=>({t:v,c:'num',f:el=>{
       if(L||popB.busy)return true;const ok=v===r;if(!miss){learn(ok,v,c);Q.run=bumpD(ok,Q.run);save()}
-      if(!ok){miss++;el.disabled=true;oops();$('seaS').textContent='Перелічи ще раз!';return true}
+      if(!ok){miss++;el.disabled=true;oops();lives('dealH',--hp);if(hp>0){$('seaS').textContent='Перелічи ще раз!';return true}
+        // Серця скінчились: купець відпливає, скарби лишаються, згодом він повернеться
+        popB.busy=true;$('seaP').querySelector('.big').textContent=q.done;wait(1100).then(()=>{if(screen!=='deep'||!$('seaD').open)return;Q.dealer?.el.remove();Q.dealer=null;Q.dealerT=rnd(90,140);
+          popup('Купець відпливає',`<svg viewBox="0 0 180 176">${dealerShip}</svg>`,'Повернуся пізніше!',[{t:'Гаразд',f:()=>{}}])});return true}
       popB.busy=true;good();$('seaP').querySelector('.big').textContent=q.done;
       const go=j<3?[...$('seaP').querySelectorAll('.lot.hot')]:[];go.forEach((g,i)=>move(g,[{transform:'none',opacity:1},{transform:'translateY(-14px)',opacity:1,offset:.3},{transform:'translate(0,-90px) scale(.9)',opacity:0}],620));
       wait(j<3?760:620).then(()=>{if(screen!=='deep'||!$('seaD').open)return;if(j<3)return step(j+1);
         S.tried[soldKey(k)]=true;Q.dealer?.el.remove();Q.dealer=null;Q.dealerT=rnd(90,140);earn(s);fanfare();
         popup('Продано!',`<div class="wares sold">${ids.map(troSvg).join('')}</div>`,`+${s} ${word(s)}`,[{t:'Пливемо!',f:()=>{}}])});
-      return true}})));
+      return true}})));lives('dealH',hp);
   };
   step(0);
 };
@@ -3095,31 +3124,41 @@ const SHOES=captainS=>captainS.replace('<svg class="cap"','<svg class="cap" x="-
 const buy=i=>{S.paid[ITEMS[i].id]=ITEMS[i].c;recount();S.own[i]=S.on[i]=true;save();soon();purse()};
 const mount=i=>{
   const it=ITEMS[i],was=myShip(),o=S.own,on=S.on;S.own=[...o];S.on=[...on];S.own[i]=S.on[i]=true;const now=myShip();S.own=o;S.on=on;
-  M={i,f:FIT[it.id],k:0,at:[-54,172],seen:new Set()};const wave=(y,c)=>`<path d="M-600 ${y}${'q12-10 24 0t24 0'.repeat(28)}V400H-600Z" fill="${c}"/>`;
+  M={i,f:FIT[it.id],k:0,hp:TRIES,at:[-54,172],seen:new Set()};const wave=(y,c)=>`<path d="M-600 ${y}${'q12-10 24 0t24 0'.repeat(28)}V400H-600Z" fill="${c}"/>`;
   $('fitS').innerHTML=`<defs><clipPath id="fc"><rect/><rect/><rect/></clipPath><linearGradient id="fsk" x2="0" y2="1"><stop stop-color="#5fb8e6"/><stop offset="1" stop-color="#d8f3f4"/></linearGradient></defs>
 <path d="M-600-600H900V400H-600Z" fill="url(#fsk)"/><g fill="#fff" opacity=".85"><path d="M-70-14q-14 0-14-10t15-9q4-15 20-12 13 2 15 13 16-2 16 9t-15 9zM190 10q-14 0-14-10t15-9q4-15 20-12 13 2 15 13 16-2 16 9t-15 9z"/></g>
 <g id="fnt" opacity="0"><path d="M-600-600H900V400H-600Z" fill="#0c1536"/><g fill="#fff">${[...Array(30)].map((_,j)=>`<circle cx="${-200+R1(j)*600}" cy="${-60+R1(j+40)*150}" r="${.8+R1(j+80)*1.4}"/>`).join('')}</g></g>
 <g id="fback"></g>${wave(158,'#3fa9c4')}<g id="fship"><g>${was}</g><g clip-path="url(#fc)">${now}</g></g>${wave(172,'#0f8fa3')}
 <path d="M-600 172H-26v12H-600Z" fill="#a5652f"/><path d="M-600 180H-26v4H-600ZM-44 184h9v60h-9zM-88 184h9v60h-9z" fill="#6e3d18"/><path id="fdm" d="M-600-600H900V400H-600Z" fill="#0c1536" opacity="0"/>
 <g id="fcap"><path id="fraft" d="M-26-2h52v8h-52z" fill="#c98a4a" stroke="#6e3d18" stroke-width="2" opacity="0"/>${SHOES(captain())}</g><g id="ffx"></g>`;
-  setG($('fcap'),...M.at);$('fitX').hidden=false;$('fit').showModal();beep([392,0,.1],[523,.1,.1],[659,.2,.18]);fitAsk();
+  setG($('fcap'),...M.at);lives('fitH',M.hp);$('fitX').hidden=false;if(!$('fit').open)$('fit').showModal();beep([392,0,.1],[523,.1,.1],[659,.2,.18]);fitAsk();
 };
 // Приклади для монтажу: один спокійний і два через десяток, порядок щоразу інший
 const fitQ=()=>{const m=nowMix();if(m){let x;do x=withMix(m,M.k,()=>anyE(['unit','over','cross'][M.k]));while(M.seen.has(show(x.e)));M.seen.add(show(x.e));return{tp:x.k+(x.e.op==='+'?'p':'m'),e:x.e,r:calc(x.e),opts:options(calc(x.e))}}M.kinds??=shuffle([pick(['unit','hop']),'over',S.d[SEA_I]>3?'cross':'over']);let e;do e=kinds[M.kinds[M.k]](Math.random()<.45);while(M.seen.has(show(e)));M.seen.add(show(e));return{tp:M.kinds[M.k]+(e.op==='+'?'p':'m'),e,r:calc(e),opts:options(calc(e))}};
+// Серця скінчились: деталь зривається з гака у воду. Піастри на місці, бо покупка ще не завершена
+const fitFall=async()=>{
+  const me=M,art=icon[ITEMS[me.i].id].replace('<svg','<svg x="-24" y="-10" width="48" height="48"');me.busy=true;$('fitT').textContent='Зірвалося!';$('fitQ').hidden=true;$('fitA').innerHTML='';
+  const rope=fxG('<path d="M0-420V-14" stroke="#5c2f15" stroke-width="3"/><path d="M-6-20h12l-4 10h-4Z" fill="#ffc531"/>'),g=fxG(art);
+  await tw(700,t=>{const k=eout(t),x=228+Math.sin(t*9)*8*(1-t);setG(rope,x,mix(-120,60,k));setG(g,x,mix(-120,60,k))});await tw(260,t=>setG(g,228,60,1,Math.sin(t*20)*8));
+  beep([392,0,.12],[294,.1,.14],[196,.2,.24]);await tw(460,t=>{setG(rope,228,60-t*30);setG(g,228,60+t*t*128,1,t*150)});g.remove();boom();burst(228,176,'#bff0ee',14,46);await tw(420,t=>setG(rope,228,30-t*190));rope.remove();if(M!==me)return;
+  $('fitA').innerHTML='<button class="btn go">Ще раз!</button>';$('fitA').onclick=()=>M===me&&mount(me.i);$('fitA').firstChild.focus()};
 const fitAsk=()=>{
   const me=M,q=fitQ(),c={q,t0:performance.now(),kind:'fit'};let miss=0;$('fitT').textContent=M.f.w[M.k];$('fitQ').hidden=false;$('fitD').hidden=true;$('fitQ').textContent=show(q.e)+' = ?';
   $('fitA').innerHTML=q.opts.map(o=>`<button class="btn num" data-v="${o}">${o}</button>`).join('');
   $('fitA').onclick=async e=>{
     const b=e.target.closest('[data-v]');if(!b||b.disabled||M!==me||me.busy)return;const v=+b.dataset.v,ok=v===q.r;if(!miss){learn(ok,v,c);save();soon()}
-    if(!ok){miss++;b.disabled=true;me.busy=true;oops();const [x,y]=me.at;await tw(420,t=>setG($('fcap'),x+Math.sin(t*22)*6*(1-t),y-Math.sin(t*Math.PI)*12));me.busy=false;if(M===me&&miss>1)fitAsk();return}
+    if(!ok){miss++;b.disabled=true;me.busy=true;oops();lives('fitH',--me.hp);$('fitQ').textContent=`${show(q.e)} = ${q.r}`;const [x,y]=me.at;await tw(420,t=>setG($('fcap'),x+Math.sin(t*22)*6*(1-t),y-Math.sin(t*Math.PI)*12));await tw(900,()=>{});if(M!==me)return;me.busy=false;return me.hp>0?fitAsk():fitFall()}
     me.busy=true;$('fitQ').textContent=`${show(q.e)} = ${q.r}`;for(const x of $('fitA').children)x.style.visibility=x===b?'visible':'hidden';good();
     await walk(me.f.p[me.k%me.f.p.length]);if(M===me)await me.f.f(me.k);if(M!==me)return;me.busy=false;if(++me.k<3)return fitAsk();
     // Готово: тепер річ справді твоя
     if(S.own[me.i]||S.coins<ITEMS[me.i].c){$('fit').close();return}
-    $('fitX').hidden=true;buy(me.i);$('fitA').innerHTML='';$('fitQ').hidden=true;$('fitT').textContent=ITEMS[me.i].t;$('fitD').hidden=false;$('fitD').textContent=ITEMS[me.i].how;for(const r of $('fc').children){r.setAttribute('x',-600);r.setAttribute('y',-600);r.setAttribute('width',1500);r.setAttribute('height',1500)}
+    $('fitX').hidden=true;$('fitH').innerHTML='';buy(me.i);$('fitA').innerHTML='';$('fitQ').hidden=true;$('fitT').textContent=ITEMS[me.i].t;$('fitD').hidden=false;$('fitD').textContent=ITEMS[me.i].how;for(const r of $('fc').children){r.setAttribute('x',-600);r.setAttribute('y',-600);r.setAttribute('width',1500);r.setAttribute('height',1500)}
     fanfare();await tw(260,()=>{});if(M===me)await me.f.end();if(M===me){$('fitA').innerHTML='<button class="btn go">Готово!</button>';$('fitA').onclick=()=>$('fit').close();$('fitA').firstChild.focus()}
   };
 };
+
+// Серця там, де немає ні зірок, ні бою. Помилка забирає одне; скінчились — починай спочатку з новими прикладами. Так клацати навмання довше, ніж порахувати
+const TRIES=3,lives=(id,n)=>{const e=$(id);if(!e)return;e.innerHTML=hps(n,TRIES);e.setAttribute('aria-label',`Сердець: ${n}`)};
 
 /* рівень */
 let L=null;
@@ -4138,7 +4177,7 @@ $('tools').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)useT
 $('seaB').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled)press(+b.dataset.b,b)};
 $('seaD').addEventListener('cancel',e=>e.preventDefault());
 $('deepX').onclick=()=>{Q=null;go('ocean')};$('land').onclick=()=>{const d=Q?.dock;if(d>=0){Q=null;good();sail(d)}};
-for(const b of document.querySelectorAll('[data-tro]'))b.onclick=()=>{$('subM').style.display=isleOpen(15)?'block':'none';$('subM').innerHTML=subArt(subHas);const all=TROPHY.map((t,i)=>i).filter(i=>TROPHY[i]);$('relH').textContent=`З моря: ${S.relic.filter(Boolean).length} з ${NR}`;$('catH').textContent=`Улов: ${CATCH.filter(c=>S.tried[c[0]]).length} з ${CATCH.length}`;$('catL').innerHTML=CATCH.map((c,k)=>`<div class="${S.tried[c[0]]?'':'no'}">${catchSvg(k)}${S.tried[c[0]]?c[1]:'?'}</div>`).join('');$('troH').textContent=`З островів: ${all.filter(gotTro).length} з ${all.length}`;$('troL').innerHTML=all.map(i=>`<div class="${S.stars[i]===3?'au':gotTro(i)?'':'no'}">${troSvg(i)}${gotTro(i)?TROPHY[i][0]:'?'}${S.tried[soldKey(isleOf(i))]?'<small>продано</small>':''}</div>`).join('');$('relL').innerHTML=RELICS.map((x,k)=>`<div class="${S.relic[k]?'':'no'}">${relicSvg(k)}${S.relic[k]?x[0]:'?'}</div>`).join('');$('relT').textContent=legend()?'Ти легендарний капітан!':'Скарби мають сильніші за тебе';$('relD').showModal();$('relD').scrollTop=0};$('relX').onclick=()=>$('relD').close();
+for(const b of document.querySelectorAll('[data-tro]'))b.onclick=()=>{$('subM').style.display=isleOpen(15)?'block':'none';$('subM').innerHTML=subArt(subHas);for(const id of['relH','relL','relT'])$(id).hidden=!ready('foes');for(const id of['catH','catL'])$(id).hidden=rookie()&&!has('net');const all=TROPHY.map((t,i)=>i).filter(i=>TROPHY[i]&&(!rookie()||isleOpen(isleOf(i))));$('relH').textContent=`З моря: ${S.relic.filter(Boolean).length} з ${NR}`;$('catH').textContent=`Улов: ${CATCH.filter(c=>S.tried[c[0]]).length} з ${CATCH.length}`;$('catL').innerHTML=CATCH.map((c,k)=>`<div class="${S.tried[c[0]]?'':'no'}">${catchSvg(k)}${S.tried[c[0]]?c[1]:'?'}</div>`).join('');$('troH').textContent=`З островів: ${all.filter(gotTro).length} з ${all.length}`;$('troL').innerHTML=all.map(i=>`<div class="${S.stars[i]===3?'au':gotTro(i)?'':'no'}">${troSvg(i)}${gotTro(i)?TROPHY[i][0]:'?'}${S.tried[soldKey(isleOf(i))]?'<small>продано</small>':''}</div>`).join('');$('relL').innerHTML=RELICS.map((x,k)=>`<div class="${S.relic[k]?'':'no'}">${relicSvg(k)}${S.relic[k]?x[0]:'?'}</div>`).join('');$('relT').textContent=legend()?'Ти легендарний капітан!':'Скарби мають сильніші за тебе';$('relD').showModal();$('relD').scrollTop=0};$('relX').onclick=()=>$('relD').close();
 {const b=$('bay'),at=e=>{if(Q?.held)Q.held=[e.clientX,e.clientY]},off=()=>{if(Q)Q.held=null};
 b.addEventListener('pointerdown',e=>{if(!Q)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}Q.held=[e.clientX,e.clientY]});b.addEventListener('pointermove',at);for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{if(Q?.held&&Q.cam){const r=b.getBoundingClientRect();Q.goal={x:(Q.held[0]-r.left)/Q.k+Q.cam.x,y:(Q.held[1]-r.top)/Q.k+Q.cam.y+40}}off()})}
 const SK={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
@@ -4156,7 +4195,7 @@ addEventListener('keyup',e=>{if(R&&HK[e.code])hold(HK[e.code],false)});
 $('goods').onclick=e=>{
   const t=e.target.closest('[data-see]');if(t)return tryOn(+t.dataset.see);
   const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i;
-  if(S.own[i])S.on[i]=!S.on[i];else if(S.coins>=ITEMS[i].c&&!(ITEMS[i].lv>rank())){if(ITEMS[i].ship)return mount(i);buy(i);fanfare();showNew(i)}
+  if(S.own[i])S.on[i]=!S.on[i];else if(S.coins>=ITEMS[i].c&&!(lvOf(ITEMS[i])>rank())){if(ITEMS[i].ship&&ready('fit'))return mount(i);buy(i);fanfare();showNew(i)}
   save();soon();drawShop();purse();if(!$('how').open)$('i'+i)?.focus();
 };
 $('howX').onclick=()=>$('how').close();$('fitX').onclick=()=>$('fit').close();$('fit').onclose=()=>{if($('fit').open)return;const i=M?.i;M=null;$('fitS').innerHTML=$('fitA').innerHTML='';if(screen==='shop'){drawShop();purse();$('i'+i)?.focus()}};$('tabC').onclick=()=>{tab='C';drawShop()};$('tabS').onclick=()=>{tab='S';drawShop()};
