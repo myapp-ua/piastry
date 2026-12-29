@@ -232,9 +232,10 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 #live{display:flex;gap:1px;flex:none}#live svg{width:32px;height:32px}
 #live .hit{animation:hit .7s ease-out}
 @keyframes hit{20%{transform:scale(1.7) rotate(-14deg)}45%{transform:scale(1.4) rotate(12deg)}}
-#note{height:0;text-align:center;z-index:6;pointer-events:none}
-#note span{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-weight:700;font-size:18px;animation:note 2.4s ease-out both}
-@keyframes note{0%{transform:translateY(-12px);opacity:0}10%,82%{transform:none;opacity:1}100%{opacity:0}}
+#note{height:0;text-align:center;z-index:6;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+#note span{display:inline-block;margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 16px;font-weight:700;font-size:21px;flex:none;max-width:94vw;animation:note var(--t,3s) ease-out both}#level #note span+span{margin-top:6px}
+.rule #q{font-size:clamp(25px,4.4vw,38px);line-height:1.15;color:#ffe36a;text-wrap:balance}#board.rule{display:grid;align-content:center}
+@keyframes note{0%{transform:translateY(-12px);opacity:0}6%,93%{transform:none;opacity:1}100%{opacity:0}}
 #tools{display:flex;justify-content:center;gap:8px;padding:12px 10px 0}
 #tools button{flex:0 1 190px;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:8px;text-align:left;background:var(--paper);border-radius:14px;padding:6px 12px 7px 8px;line-height:1.15;box-shadow:0 4px 0 #d1a75b;border:2px solid var(--gold)}
 #tools button:active{transform:translateY(3px);box-shadow:none}
@@ -365,7 +366,8 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .stone{width:36px;height:36px;border-radius:44% 56% 50% 50%;background:radial-gradient(circle at 38% 32%,#ffd04a 0 12%,#c2431b 34%,#4a3035 70%);box-shadow:0 0 14px 3px rgba(255,122,42,.6)}
 .aimr{width:64px;height:12px;border-radius:50%;background:rgba(255,208,74,.85);box-shadow:0 0 0 4px rgba(240,82,26,.55)}
 .snow{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#a8f0ff 55%,#3f9db0);box-shadow:0 0 18px 6px rgba(168,240,255,.7)}
-#hearts{position:absolute;top:10px;right:12px;display:flex;gap:4px;z-index:3}#hearts svg{width:30px;height:28px}
+#hearts{display:flex;align-items:center;gap:3px;flex:none;margin-left:14px}#hearts:empty{display:none}#hearts .mug{width:44px;height:44px;border-radius:50%;background:#9fdcf0;border:3px solid #fff;margin-right:2px;flex:none}
+#foeP{position:absolute;top:10px;right:12px;z-index:3;pointer-events:none;color:#fff;background:#12202a;border-radius:12px;padding:4px 12px 6px;display:grid;justify-items:center;gap:2px}#foeP b{font-weight:800;font-size:16px;white-space:nowrap}#foeP span{display:flex;gap:2px}#foeP svg{width:20px;height:19px}#hearts svg{width:30px;height:28px}
 #keys{flex:none;display:flex;gap:12px;align-items:center;padding:10px max(16px,calc(50% - 420px)) 16px;background:#1c1110;border-top:3px solid #6b4d47;touch-action:none}
 #keys button{height:78px;width:86px;border-radius:12px;background:linear-gradient(#5a3f39,#3a2724);box-shadow:inset 0 0 0 2px #a5735f,0 5px 0 #0c0606;display:grid;place-items:center;touch-action:none}
 #keys button.on{transform:translateY(4px);box-shadow:inset 0 0 0 2px #ffb52e}#keys #kj{margin-left:auto;width:126px;background:linear-gradient(#e2541f,#a82c0c);color:#fff;font:700 18px Tektur,Rubik,sans-serif}
@@ -506,7 +508,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .fth,.strm{position:absolute;left:-32px;top:-32px;width:64px;z-index:3;pointer-events:none}.strm{left:-44px;top:-40px;width:88px}
 .zone{position:absolute;opacity:0;pointer-events:none;border-radius:28px;background:#ffffff1f;box-shadow:inset 0 0 0 4px #ffffff66;z-index:5;transition:opacity .2s;display:grid;place-items:center;cursor:pointer}.duelo .zone{opacity:1;pointer-events:auto}.zl{left:1.5%;top:24%;bottom:4%;width:29%}.zr{right:1.5%;top:24%;bottom:4%;width:29%}.zt{left:32%;right:32%;top:4%;height:56%}
 .sbr{opacity:0;height:80%;aspect-ratio:3/10}.sbr svg{height:100%;display:block}.zone.now{background:#ff3a2a70;box-shadow:inset 0 0 0 6px #ff5a3a,0 0 30px #ff5a3a}.zone.now .sbr{opacity:1;animation:sbr var(--t) ease-in both}@keyframes sbr{0%{transform:rotate(-50deg) scale(.7)}70%{transform:rotate(-34deg) scale(1)}100%{transform:rotate(30deg) scale(1.2)}}.zr.now .sbr{scale:-1 1}
-.a-fence.duelo #hearts{top:auto;bottom:8px;right:50%;translate:50% 0}
+
 @media(max-width:900px){.room{max-width:none}}@media(max-height:500px){#arena{min-height:140px}.shots.ar{padding:4px 8px 6px}.hr{width:52px}.leap{min-height:130px}.arcs{bottom:58px;height:60px}.spot{height:62px}.spot b{font-size:28px;bottom:6px}.who3{bottom:54px;width:46px}.arc{bottom:104px;font-size:24px}.a-rex .hr{width:48px}.knot{width:76px;height:76px}.room{margin:4px 8px 6px 170px;width:auto;max-width:none}.dr span{font-size:26px}}.thm #bgx{display:block;position:absolute!important;inset:0;width:100%;height:100%;pointer-events:none}.thm #sky{display:none}
 .thm .btn.alt,.thm dialog .btn.alt,.thm .item .btn.alt{background:var(--alt);color:var(--ink);box-shadow:0 5px 0 var(--dark)}.thm .btn.off{background:var(--dark);color:var(--ink);opacity:.8;box-shadow:inset 0 0 0 2px var(--line)}
 .thm .round{box-shadow:0 4px 0 var(--dark)}.thm .round svg [stroke="#12303f"]{stroke:var(--ink)}.thm .round svg [fill="#12303f"]{fill:var(--ink)}.thm .round svg [fill="#fff"]{fill:none}
@@ -561,7 +563,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 @media(max-height:500px){.gr{--z:min(44px,12vh)}.gr.sudo{--z:min(46px,13vh)}.tape{--z:min(42px,11.5vh)}#level.sudoku #stage{flex-direction:row;align-items:center;justify-content:center}}
 .gr.rect.zbed>b>span{position:absolute;left:4%;top:4%;width:calc(var(--z)*.46);height:calc(var(--z)*.46);font-size:calc(var(--z)*.32)}
 /* ігри фіналів 16–25 */
-.zg{position:absolute;inset:0;z-index:5;background:color-mix(in srgb,var(--dark) 86%,transparent);touch-action:none;overflow:hidden;animation:zgin .25s}@keyframes zgin{from{opacity:0}}.zg button{background:none;border:0;padding:0;cursor:pointer}.zg~#hearts,#arena #hearts{z-index:7}
+.zg{position:absolute;inset:0;z-index:5;background:color-mix(in srgb,var(--dark) 86%,transparent);touch-action:none;overflow:hidden;animation:zgin .25s}@keyframes zgin{from{opacity:0}}.zg button{background:none;border:0;padding:0;cursor:pointer}#arena #foeP{z-index:7}
 .zt0{position:absolute;left:0;bottom:0;height:8px;width:100%;background:#ffd23c;transform-origin:0 50%;animation:zt0 var(--t) linear both}@keyframes zt0{to{transform:scaleX(0)}}
 .holes{position:absolute;inset:0 4% 0;display:grid;grid-template-columns:repeat(4,1fr);align-items:end;justify-items:center}.hl0{width:min(92%,150px);transform:translateY(105%);transition:transform .16s;margin-bottom:64px;pointer-events:none}.hl0 svg{width:100%;display:block;max-height:52vh}.hl0.up{transform:none;pointer-events:auto}.hl0.bop{filter:brightness(1.6)}.plk{position:absolute;inset:auto 0 0;height:78px;pointer-events:none}.plk svg{width:100%;height:100%;display:block}
 .wires{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:0;--k:min(17vw,14vh,112px)}.wg{display:grid;grid-template-columns:repeat(4,var(--k));grid-template-rows:repeat(2,var(--k))}.wg button{width:var(--k);height:var(--k);transform:rotate(var(--r));transition:transform .15s}.wg svg{width:100%;height:100%;display:block}.wg .on .wr{stroke:#ffb52e}.wg .on .wi{stroke:#fffbe0;filter:drop-shadow(0 0 5px #ffe36a)}.src,.end{width:calc(var(--k)*.8);height:var(--k);display:grid;place-items:center}.src svg,.end svg{width:100%;height:100%}.src{transform:translateY(calc((var(--a) - .5)*var(--k)))}.end{transform:translateY(calc((var(--b) - .5)*var(--k)));filter:grayscale(1) brightness(.55)}.z-wire.lit .end{filter:drop-shadow(0 0 18px #ffe36a)}
@@ -574,7 +576,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .lum{position:absolute;left:50%;translate:-50% 0;top:62px;width:min(50%,260px);height:18px;border-radius:9px;background:#0009;overflow:hidden;box-shadow:0 0 0 3px #fff6}.lum i{display:block;height:100%;width:0;background:#ffe36a}
 @media(orientation:portrait){.grs{flex-direction:column}.grs .hole{width:min(44vw,24vh)}.opt button{width:26vw}}
 #wtow g>path:first-child{display:none}
-@media(max-width:640px){#arena:has(.zg) #hearts{top:52px}.lum{top:92px}}@media(max-height:500px){.lum{top:44px}}
+@media(max-width:640px){#hearts{order:9;flex-basis:100%;margin:-4px 0 -2px;justify-content:center}#hearts svg{width:24px;height:23px}#hearts .mug{width:34px;height:34px}#foeP{right:8px;padding:3px 8px 4px}#foeP b{font-size:13px}#foeP svg{width:15px;height:14px}#level:has(#foeP:not([hidden])) #note span:first-child{margin-top:56px}.lum{top:92px}}@media(max-height:500px){.lum{top:44px}#hearts{gap:2px}#hearts svg{width:22px;height:21px}#hearts .mug{width:36px;height:36px}#foeP{top:6px;right:8px;padding:2px 7px 4px}#foeP b{font-size:12px}#foeP svg{width:13px;height:12px}#note span{font-size:18px}.rule #q{font-size:23px}}
 @media(max-height:500px){.wires{top:34px;--k:min(14vw,14vh,60px)}}
 /* підводний човен */
 .off *{fill:none!important;stroke:#bfe9f5!important;stroke-width:2!important;stroke-dasharray:6 6}.off{opacity:.75}.off .d{display:none}.off.aim *{stroke:#ffe36a!important;stroke-width:3!important}.off.aim{opacity:1}
@@ -612,7 +614,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .a-tug #bs,.a-lift #bs{width:100%;height:100%;max-width:900px}.a-tug,.a-lift{cursor:pointer}
 .meter{position:absolute;left:50%;top:14px;translate:-50% 0;width:min(78%,440px);height:46px;border-radius:23px;background:#1c2412;box-shadow:inset 0 0 0 4px #fff3cf,0 4px 0 #0006;opacity:0;transition:opacity .2s;pointer-events:none;overflow:hidden}.tugo .meter{opacity:1}.meter i{position:absolute;top:5px;bottom:5px;width:18%;border-radius:9px;background:#3fbf62}.meter b{position:absolute;top:3px;bottom:3px;width:12px;margin-left:-6px;border-radius:6px;background:#fff}.meter.hot i{background:#7dff8f}.meter.yes{background:#1f7f4a}.meter.no{background:#a8281a}
 #level:has(.tugo) #note span{margin-top:70px}
-.tugo #hearts,.lifto #hearts{opacity:.9}.a-tug.tugo #hearts{top:auto;bottom:8px}
+
 .crank{position:absolute;right:max(10px,calc(50% - 540px));bottom:12px;width:min(40vw,190px);aspect-ratio:1;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .2s;z-index:6;touch-action:none;cursor:grab}.lifto .crank{opacity:1;pointer-events:auto}.crank i{position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#ffd166 calc(var(--p,0)*360deg),#06303bcc 0)}.crank svg{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;background:#0f5666}
 @media(max-height:500px){.crank{width:120px;right:max(10px,calc(50% - 400px))}.meter{height:34px;top:6px}}
 /* монтаж покупки */
@@ -740,7 +742,7 @@ button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [
   <svg id="bgx" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
   <header>
     <button class="round" id="quit" aria-label="Назад на мапу"><svg width="26" height="26" viewBox="0 0 26 26"><path d="M16 4 7 13l9 9" fill="none" stroke="#12303f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <div id="prog"></div><div id="live" role="img"></div><span class="sp"></span>
+    <div id="prog"></div><div id="live" role="img"></div><div id="hearts"></div><span class="sp"></span>
     <div class="coins" data-coins></div>
   </header>
   <div id="board"><p id="ask"></p><p id="q"></p></div>
@@ -2481,7 +2483,7 @@ const subAsk=()=>{
   $('subA').onclick=async e=>{
     const b=e.target.closest('[data-v]');if(!b||b.disabled||busy||SB!==me)return;const v=+b.dataset.v,ok=v===q.r;if(!miss){learn(ok,v,c);save();soon()}
     if(!ok){miss++;b.disabled=true;oops();lives('subH',--me.hp);if(last&&miss<2&&me.hp>0){meld(q,$('scL'));return}
-      busy=true;if(last)$('scQ').textContent=q.text.split(' = ')[1].replace('?',q.r);else $('subQ').textContent=`${show(q.e)} = ${q.r}`;await wait(1300);if(SB!==me)return;return me.hp>0?subAsk():subFall(me)}
+      busy=true;if(last)$('scQ').textContent=q.text.split(' = ')[1].replace('?',q.r);else $('subQ').textContent=`${show(q.e)} = ${q.r}`;await wait(2200);if(SB!==me)return;return me.hp>0?subAsk():subFall(me)}
     busy=true;good();for(const x of $('subA').children)if(x!==b)x.style.visibility='hidden';if(last){$('scQ').textContent=q.text.split(' = ')[1].replace('?',q.r);$('scaleA').classList.add('even')}else $('subQ').textContent=`${show(q.e)} = ${q.r}`;
     await subFit(me);if(SB!==me)return;if(++me.k<4)return subAsk();
     S.tried[subKey(me.n)]=true;save();soon();me.made=true;
@@ -2777,7 +2779,15 @@ const drawDeep=()=>{
   me.loop=loop;me.cam=null;paintSea();requestAnimationFrame(loop);
   if(!me.told){me.told=true;seaNote('Торкнись моря — і пливи')}
 };
-let noteT;const seaNote=t=>{$('seaT').textContent=t;$('seaT').classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>$('seaT').classList.remove('on'),2600)};
+// Торкнутися свого корабля в морі: дракон на носі дихає вогнем, як тоді, коли його ставили. Нічого не змінює в грі
+const roar=()=>{
+  const me=Q,box=me?.el?.querySelector('.fl');if(!box||me.hot>performance.now())return;me.hot=performance.now()+1300;beep([90,0,.5,'sawtooth'],[70,.2,.5,'sawtooth']);
+  for(let i=0;i<9;i++)setTimeout(()=>{if(Q!==me||!box.isConnected)return;
+    const g=document.createElementNS('http://www.w3.org/2000/svg','g'),t0=performance.now(),x=290+i*4,y=64+i%3*22;g.innerHTML=TOOL.flame;box.append(g);
+    const go=()=>{const k=Math.min(1,(performance.now()-t0)/430);setG(g,mix(214,x,k),mix(82,y,k),mix(.6,2.7,k),90*k);k<1&&g.isConnected?setTimeout(go,16):g.remove()};go()},i*80);
+};
+const onShip=(x,y)=>{const r=Q?.el?.querySelector('.fl')?.getBoundingClientRect();return!!r&&has('dragon')&&x>r.left&&x<r.right&&y>r.top&&y<r.bottom};
+let noteT;const seaNote=t=>{$('seaT').textContent=t;$('seaT').classList.add('on');clearTimeout(noteT);noteT=setTimeout(()=>$('seaT').classList.remove('on'),readMs(t)+400)};
 const steer=(o,x,y,v,dt,turn=4)=>{const dx=x-o.x,dy=y-o.y,l=Math.hypot(dx,dy)||1;o.vx=(o.vx||0)+(dx/l*v-(o.vx||0))*Math.min(1,dt*turn);o.vy=(o.vy||0)+(dy/l*v-(o.vy||0))*Math.min(1,dt*turn);return l};
 const sailOn=(o,dt)=>{
   o.x=Math.max(90,Math.min(SEA.w-90,o.x+o.vx*dt));o.y=Math.max(190,Math.min(SEA.h-50,o.y+o.vy*dt));
@@ -2922,7 +2932,7 @@ const deal=(k,ids)=>{
       if(L||popB.busy)return true;const ok=v===r;if(!miss){learn(ok,v,c);Q.run=bumpD(ok,Q.run);save()}
       if(!ok){miss++;el.disabled=true;oops();lives('dealH',--hp);if(hp>0){$('seaS').textContent='Перелічи ще раз!';return true}
         // Серця скінчились: купець відпливає, скарби лишаються, згодом він повернеться
-        popB.busy=true;$('seaP').querySelector('.big').textContent=q.done;wait(1100).then(()=>{if(screen!=='deep'||!$('seaD').open)return;Q.dealer?.el.remove();Q.dealer=null;Q.dealerT=rnd(90,140);
+        popB.busy=true;$('seaP').querySelector('.big').textContent=q.done;wait(2200).then(()=>{if(screen!=='deep'||!$('seaD').open)return;Q.dealer?.el.remove();Q.dealer=null;Q.dealerT=rnd(90,140);
           popup('Купець відпливає',`<svg viewBox="0 0 180 176">${dealerShip}</svg>`,'Повернуся пізніше!',[{t:'Гаразд',f:()=>{}}])});return true}
       popB.busy=true;good();$('seaP').querySelector('.big').textContent=q.done;
       const go=j<3?[...$('seaP').querySelectorAll('.lot.hot')]:[];go.forEach((g,i)=>move(g,[{transform:'none',opacity:1},{transform:'translateY(-14px)',opacity:1,offset:.3},{transform:'translate(0,-90px) scale(.9)',opacity:0}],620));
@@ -2942,7 +2952,7 @@ const startDuel=f=>{
   // У сильнішого завжди більше сердець. Серця ворога — це й кількість прикладів у бою
   const my=rank(),hp=(f.lv<my?5:4)+(has('iron')?1:0)+(has('oak')?1:0)+(Q.heart?1:0),foeHp=f.lv<my?4:f.lv-my<3?6:7;
   L={i:SEA_I,kind:'duel',ask:'Вогонь!',max:foeHp,foe:f,my,hp,hpMax:hp,from:performance.now(),n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0,bad:0};
-  Q.heart=false;R=D=null;$('note').innerHTML='';$('level').className='duel0';$('mob').hidden=true;go('level');next();
+  Q.heart=false;R=D=null;$('note').innerHTML=$('hearts').innerHTML='';$('level').className='duel0';$('mob').hidden=true;go('level');next();
 };
 const hps=(n,m)=>Array.from({length:m},(_,i)=>heart(i<n)).join('');
 const drawHp=()=>{$('hpA').innerHTML=hps(L.hp,L.hpMax);$('hpA').setAttribute('aria-label',`Твоїх сердець: ${L.hp}`);$('hpB').innerHTML=hps(L.max-L.n,L.max)};
@@ -2951,7 +2961,7 @@ const drawHp=()=>{$('hpA').innerHTML=hps(L.hp,L.hpMax);$('hpA').setAttribute('ar
 const foeFire=async me=>{
   const ape=me.skin==='ape',hard=ape||me.foe.lv>me.my,n=hard?(me.n>=me.max-2?2:1):me.n%2;if(!n)return true;
   if(!ape&&has('shield')&&!me.used.shield){me.used.shield=true;note('Щит відбив ядро!');boom();const b=document.createElement('div');b.className='bubble';$('mineS').append(b);await wait(900);b.remove();return L===me}
-  note(ape?'Збий кокос!':'Збий ядро!');
+  await rule(ape?'Збий кокос!':'Збий ядро!');if(L!==me)return false;
   for(let i=0;i<n;i++){
     const [x,y]=mid(foeEl()),[tx,ty]=mid(mine()),b=document.createElement('button'),ms=(hard?1700:2100)-(i?200:0),lift=rnd(30,110);
     b.className='foeB'+(ape?' nut':'');b.setAttribute('aria-label','Збити');$('stage').append(b);boom();
@@ -2968,10 +2978,10 @@ const foeFire=async me=>{
 const FIXER=`<div class="fixer" aria-hidden="true"><svg viewBox="0 0 120 92"><path d="M34 62q-2-22 12-24 14 2 12 24Z" fill="#e8e2d0"/><path d="M36 50h20M35 57h22" stroke="#c0392f" stroke-width="4"/><circle cx="46" cy="29" r="11" fill="#f1bd8c"/><path d="M34 27q2-14 14-13 11 1 10 11-12-4-24 2Z" fill="#c0392f"/><circle cx="51" cy="30" r="1.800" fill="#1a1a1a"/><path d="M8 60h84q-6 24-24 24H28Q12 84 8 60Z" fill="#a5652f"/><path d="M8 60h84l-2 8H11Z" fill="#7a451c"/><path d="M-8 84q14-9 28 0t28 0 28 0 28 0" fill="none" stroke="#dff6ff" stroke-width="5" stroke-linecap="round" opacity=".85"/><g class="arm"><path d="M46 44 74 40" stroke="#f1bd8c" stroke-width="7" stroke-linecap="round"/><path d="M72 46V20" stroke="#8a5426" stroke-width="5" stroke-linecap="round"/><rect x="62" y="11" width="24" height="12" rx="3" fill="#5d6b75"/></g><g class="chip" fill="none" stroke="#ffd166" stroke-width="4" stroke-linecap="round"><path d="M98 42l10-6M100 50h12M97 34l5-9"/></g></svg></div>`;
 const foeFix=async(me,same)=>{
   const heal=me.n>0;if(!same&&(L.q.done||L.q.e))$('q').textContent=L.q.done||`${show(L.q.e)} = ${L.q.r}`; // приклад зміниться, тож показуємо, як було правильно
-  if(!heal)return wait(same?300:1100);
+  if(!heal)return wait(same?300:2000);
   note('Ворог латає корабель!');foeEl().insertAdjacentHTML('beforeend',FIXER);
   for(let i=0;i<3;i++){await wait(i?340:480);if(L!==me)return;beep([310,0,.05,'square'],[190,.03,.07])}
-  me.n--;drawHp();$('hpB').children[me.max-me.n-1]?.classList.add('back');beep([523,0,.08],[659,.08,.12]);await wait(420);foeEl()?.querySelector('.fixer')?.remove();
+  me.n--;drawHp();$('hpB').children[me.max-me.n-1]?.classList.add('back');beep([523,0,.08],[659,.08,.12]);await wait(same?420:900);foeEl()?.querySelector('.fixer')?.remove();
 };
 // Терези після першої помилки: 6 + 7 = 5 + ? стає 13 = 5 + ?. Без слів: перший крок уже зроблено, лишається другий
 const isScale=q=>/^scale/.test(q.tp);
@@ -3147,7 +3157,7 @@ const fitAsk=()=>{
   $('fitA').innerHTML=q.opts.map(o=>`<button class="btn num" data-v="${o}">${o}</button>`).join('');
   $('fitA').onclick=async e=>{
     const b=e.target.closest('[data-v]');if(!b||b.disabled||M!==me||me.busy)return;const v=+b.dataset.v,ok=v===q.r;if(!miss){learn(ok,v,c);save();soon()}
-    if(!ok){miss++;b.disabled=true;me.busy=true;oops();lives('fitH',--me.hp);$('fitQ').textContent=`${show(q.e)} = ${q.r}`;const [x,y]=me.at;await tw(420,t=>setG($('fcap'),x+Math.sin(t*22)*6*(1-t),y-Math.sin(t*Math.PI)*12));await tw(900,()=>{});if(M!==me)return;me.busy=false;return me.hp>0?fitAsk():fitFall()}
+    if(!ok){miss++;b.disabled=true;me.busy=true;oops();lives('fitH',--me.hp);$('fitQ').textContent=`${show(q.e)} = ${q.r}`;const [x,y]=me.at;await tw(420,t=>setG($('fcap'),x+Math.sin(t*22)*6*(1-t),y-Math.sin(t*Math.PI)*12));await tw(1800,()=>{});if(M!==me)return;me.busy=false;return me.hp>0?fitAsk():fitFall()}
     me.busy=true;$('fitQ').textContent=`${show(q.e)} = ${q.r}`;for(const x of $('fitA').children)x.style.visibility=x===b?'visible':'hidden';good();
     await walk(me.f.p[me.k%me.f.p.length]);if(M===me)await me.f.f(me.k);if(M!==me)return;me.busy=false;if(++me.k<3)return fitAsk();
     // Готово: тепер річ справді твоя
@@ -3165,7 +3175,7 @@ let L=null;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const move=(el,frames,ms,easing='ease-in')=>{if(!calm)el.animate(frames,{duration:ms,easing,fill:'forwards'});return wait(calm?150:ms)};
-const start=i=>{planMix(i);L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);$('mobN').textContent=L.mob.n;drawMob()}go('level');next()};
+const start=i=>{planMix(i);L={i,from:performance.now(),max:SHORT[LEVELS[i].kind],...LEVELS[i],n:0,first:0,streak:0,saved:0,used:{},seen:new Set(),pen:0,heal:0,shown:0,gems:0};R=D=null;$('stage').innerHTML='';$('note').innerHTML=$('hearts').innerHTML='';$('level').className=i<COLD?{chest:'cave',crab:'beach'}[L.kind]||'':L.kind+' '+(L.skin||'');if(S.isle>2)$('bgx').innerHTML=scenery(S.isle,1200,800,400);L.mob=mobOf(i);$('mob').hidden=!L.mob;if(L.mob){$('mobA').innerHTML=mobSvg(L.mob);$('mobN').textContent=L.mob.n;drawMob()}go('level');next()};
 // stale: приклад замінили вже після помилки, тож «з першої спроби» не рахується
 // Логічні завдання: скільки їх закінчено і скільки було помилок. Для сторінки тата
 const logicEnd=()=>{const k=L.q.tp?.replace(/\d+$/,'');if(LOGIC.test(k))tally('x'+k,[1,Math.min(20,L.miss),0,0])};
@@ -3178,19 +3188,25 @@ const next=(stale=false)=>{
   // Останні 18 прикладів рівня пам'ятаємо, щоб повторне проходження було іншим
   L.seen.add(q.key);S.last[L.i]=[...S.last[L.i],q.key].slice(-18);save();q.tp??=g+d;Object.assign(L,{q,t0:performance.now(),stale,miss:0,shield:false,busy:false,done:false,typed:'',got:new Set(),sel:[],tray:[]});
   const eq=q.text||(q.e?show(q.e)+' = ?':'');
-  $('ask').textContent=reword(q.ask||L.ask);$('q').textContent=eq;$('q').hidden=!eq;
+  unrule();$('ask').textContent=reword(q.ask||L.ask);$('q').textContent=eq;$('q').hidden=!eq;
   $('prog').innerHTML=Array.from({length:L.max||TASKS},(_,j)=>`<i class="${j<L.n?'on':''}"></i>`).join('');
   $('prog').setAttribute('aria-label',`Завдання ${L.n+1} з ${L.max||TASKS}`);
   if(L.kind==='run'){if(R)setBlocks(q);else{const {W,html}=runScene();$('stage').innerHTML=html;startRun(W,q)}}
   else if(L.kind==='snake'){if(D)setPearls(q);else startDive(q)}
-  else if(BOSS[L.kind]){const B=BOSS[L.kind],first=!$('arena');if(first)$('stage').innerHTML=`<div id="arena" class="a-${L.kind}">${B.scene()}<div id="hearts"></div></div><div class="shots ar"></div>`;
+  else if(BOSS[L.kind]){const B=BOSS[L.kind],first=!$('arena');if(first)$('stage').innerHTML=`<div id="arena" class="a-${L.kind}">${B.scene()}<div id="foeP" hidden></div></div><div class="shots ar"></div>`;
     const s=$('arena').nextElementSibling;s.classList.remove('off');s.innerHTML=q.opts.map(o=>`<button data-a="${o}" aria-label="Відповідь ${o}">${o}</button>`).join('');if(first)B.init?.(L)}
   else {$('stage').innerHTML=SCENES[L.kind](q);if(L.kind==='pay')drawTray();GRID[L.kind]?.(q)}
-  drawTools();drawStars();if(L.skin==='ape'||BOSS[L.kind]){const m=hearts3();drawHearts(L.H??={hp:m,max:m})}
+  drawFoe();drawTools();drawStars();if(L.skin==='ape'||BOSS[L.kind]){const m=hearts3();drawHearts(L.H??={hp:m,max:m})}
 };
 /* зірки в моменті: скільки їх лишиться, якщо далі все буде правильно */
 const lostNow=()=>Math.max(0,L.n-L.first+(!L.done&&(L.stale||L.miss>0&&!L.shield)?1:0)+L.pen-L.heal);
-const note=t=>{$('note').innerHTML=`<span></span>`;$('note').firstChild.textContent=t};
+// Скільки тримати напис: дитина читає приблизно слово за секунду. Нова підказка стає під попередню, а не замість неї
+const readMs=t=>Math.max(3000,1400+t.trim().split(/\s+/).length*800);let noteEnd=0;
+const note=t=>{const n=$('note'),e=document.createElement('span'),ms=readMs(t);for(const x of[...n.children])if(x.textContent===t)x.remove();while(n.children.length>1)n.firstChild.remove();e.textContent=t;e.style.setProperty('--t',ms+'ms');n.append(e);setTimeout(()=>e.remove(),ms);noteEnd=performance.now()+ms};
+const noteRead=()=>wait(Math.max(0,Math.min(3000,noteEnd-performance.now())));
+// Правило короткої гри: пишемо на дошці замість розв'язаного прикладу, воно висить усю гру. Уперше за рівень чекаємо, доки дитина прочитає
+const rule=async(t,ms)=>{const b=$('board'),me=L,old=me.ruled===t;me.ruled=t;b.style.minHeight=b.offsetHeight+'px';b.classList.add('rule');$('ask').textContent='';$('q').hidden=false;$('q').textContent=t;await wait(ms??(old?1100:readMs(t)-600))};
+const unrule=()=>{$('board').classList.remove('rule');$('board').style.minHeight=''};
 const drawStars=msg=>{
   if(L.kind==='duel'){$('live').innerHTML='';drawHp();if(msg)note(msg);return}
   const lost=lostNow(),row=starRow(lost),was=starRow(L.shown);
@@ -3248,11 +3264,14 @@ const runScene=()=>{
 ${W.movers.map(()=>`<div class="plat" style="width:92px"></div>`).join('')}${W.gems.map(g=>put('pick',g.x,g.y,0,0,coin)).join('')}${W.fires.map(()=>'<div class="fire"></div>').join('')}
 ${put('gol',W.arena+418,G-198,0,0,`<div><svg viewBox="0 0 600 300" preserveAspectRatio="none">${skin().art(6)}</svg></div>`)}
 ${W.pads.filter((p,i)=>i<=RUNPADS).map(p=>p.blocks.map(b=>`<div class="${p.boss?'bk':''}" style="transform:translate(${b}px,${G-164}px)"><div class="blk idle">?</div></div>`).join('')+(p.boss?'':put('door',p.door,G-170))).join('')}
-<div id="hero">${captain()}</div>${put('mag',-400,LAVA,W.end+900)}</div><div id="hearts"></div></div>
+<div id="hero">${captain()}</div>${put('mag',-400,LAVA,W.end+900)}</div><div id="foeP" hidden></div></div>
 <div id="keys"><button data-h="l" aria-label="Ліворуч"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M22 5 9 17l13 12Z" fill="#ffe9d6"/></svg></button><button data-h="r" aria-label="Праворуч"><svg width="34" height="34" viewBox="0 0 34 34"><path d="M12 5l13 12-13 12Z" fill="#ffe9d6"/></svg></button><button data-h="j" id="kj">Стрибок</button></div>`;
   return{W,html};
 };
-const drawHearts=(o=R)=>{$('hearts').innerHTML=Array.from({length:o.max},(_,i)=>heart(i<o.hp)).join('');$('hearts').setAttribute('role','img');$('hearts').setAttribute('aria-label',`Сердець: ${o.hp}`)};
+const myFace=()=>captain().replace('class="cap" viewBox="0 0 200 252"','class="mug" viewBox="38 20 124 124"').replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"');
+const drawHearts=(o=R)=>{$('hearts').innerHTML=myFace()+Array.from({length:o.max},(_,i)=>heart(i<o.hp)).join('');$('hearts').setAttribute('role','img');$('hearts').setAttribute('aria-label',`Твоїх сердець: ${o.hp}`)};
+// Ім'я боса і його серця. У втечі бос з'являється після бігу, тож і серця лише за приклади бою
+const drawFoe=()=>{const e=$('foeP');if(!e||!L)return;const run=L.kind==='run',m=run?TASKS-RUNPADS:L.max||TASKS,n=run?TASKS-Math.max(L.n,RUNPADS):m-L.n;e.hidden=run&&(!R||R.boss.mode==='far');e.innerHTML=`<b>${run&&!L.skin?'Голем':L.t}</b><span role="img" aria-label="Сердець у ворога: ${n}">${hps(n,m)}</span>`};
 // Мінус серце. Скінчились усі — мінус зірка, і серця знову повні
 const bleed=o=>{oops();if(--o.hp<=0){o.hp=o.max;const l=lostNow();L.pen+=Math.max(0,Math.min(2,4-l));drawStars(l<4?'Серця скінчились. Мінус зірка':'Серця скінчились');drawTools()}drawHearts(o)};
 const setBlocks=q=>{R.pads[L.n].els.forEach((e,i)=>{e.className='blk';e.disabled=false;e.dataset.a=q.opts[i];e.textContent=q.opts[i]})};
@@ -3317,7 +3336,7 @@ const tickRun=dt=>{
 };
 /* бій із големом. Він кидає каміння, а блоки тим часом високо. Утомився — блоки опускаються, можна рахувати спокійно */
 const FIGHT=[['roll','drop'],['drop','roll','drop'],['roll','drop','roll','drop']];
-const bossMode=(b,m)=>{b.mode=m;b.t=0;b.el.className='gol '+({pre:'rage',throw:'rage',calm:'tired',done:'cold'}[m]||'');b.bk.forEach(e=>e.classList.toggle('up',m==='pre'||m==='throw'))};
+const bossMode=(b,m)=>{b.mode=m;b.t=0;drawFoe();b.el.className='gol '+({pre:'rage',throw:'rage',calm:'tired',done:'cold'}[m]||'');b.bk.forEach(e=>e.classList.toggle('up',m==='pre'||m==='throw'))};
 const addRock=(r,kind)=>{
   const b=r.boss,el=document.createElement('div');el.className='stone';r.world.append(el);
   const o={kind,el,x:r.arena+400,y:RUN.G,s:.2,t:0,a:0};
@@ -3355,7 +3374,7 @@ const freeze=async(p,el)=>{
   const me=R,b=me.boss,j=p.els.indexOf(el),x=p.blocks[j]+10,tx=me.arena+500,ty=RUN.G-130,y=RUN.G-156,ball=document.createElement('div');
   b.mode='hit';b.t=0;ball.className='snow';me.world.append(ball);beep([880,0,.1],[1175,.08,.12]);
   await move(ball,Array.from({length:9},(_,i)=>{const t=i/8;return{transform:`translate(${x+(tx-x)*t}px,${y+(ty-y)*t-Math.sin(t*Math.PI)*46}px)`}}),520,'linear');
-  ball.remove();if(R!==me)return false;boom();
+  ball.remove();if(R!==me)return false;boom();drawFoe();
   if(me.hp<me.max){me.hp++;drawHearts()} // влучив у голема — серце повернулося
   const left=TASKS-L.n;b.el.querySelector('svg').innerHTML=skin().art(left*2,!left);await shake(b.el.firstChild);
   return R===me;
@@ -3371,7 +3390,7 @@ const snakeHead=mood=>{const a=skin().art(mood,0);return a.slice(a.indexOf('<g i
 const startDive=q=>{
   $('stage').innerHTML=`<div id="view" class="dive"><div id="world"><div class="lane"></div><div class="tmark"></div><div class="tl"><svg viewBox="0 0 60 300" preserveAspectRatio="none"><path d="M8 300Q-2 120 30 0 62 120 52 300Z" fill="${skin().tail[0]}"/><path d="M30 0Q62 120 52 300H34Q46 120 30 0Z" fill="${skin().tail[1]}"/><path d="M20 90h20M17 140h26M15 190h30M13 240h34" stroke="${skin().tail[2]}" stroke-width="7" stroke-linecap="round"/></svg></div>
 ${Array.from({length:SEGS},(_,i)=>`<div class="sg" data-g="${SEGS-1-i}"></div>`).join('')}<div class="sh"><svg viewBox="130 -8 340 202">${snakeHead('mad')}</svg></div>
-<div class="goalr"></div>${'<div class="pw"><div class="prl"></div></div>'.repeat(3)}<div id="hero" class="dv">${captain()}</div></div><div id="hearts"></div></div>`;
+<div class="goalr"></div>${'<div class="pw"><div class="prl"></div></div>'.repeat(3)}<div id="hero" class="dv">${captain()}</div></div><div id="foeP" hidden></div></div>`;
   const w=$('world'),one=c=>w.querySelector(c),max=hearts3();
   D={me:L,world:w,hero:$('hero'),lane:one('.lane'),mark:one('.tmark'),tail:one('.tl'),head:one('.sh'),ring:one('.goalr'),segs:[...w.querySelectorAll('.sg')].reverse().map(el=>({el,x:0,y:0})),pw:[...w.querySelectorAll('.pw')].map(el=>({el,in:el.firstChild,fx:.5,fy:.5})),
     orbs:[],plan:[...DIVE[0]],act:null,mode:'in',t:0,T:0,keys:{},goal:null,held:false,x:0,y:0,vx:0,vy:0,face:1,inv:0,hp:max,max,W:600,H:360,pad:0,k:1};
@@ -3467,7 +3486,7 @@ const paintDive=()=>{
 const giveLight=async el=>{
   const d=D,p=d.pw.find(q=>q.in===el),[x,y]=pearlAt(p),b=document.createElement('div');diveMode('hit');b.className='orb gold';d.world.append(b);el.classList.add('got');beep([880,0,.1],[1175,.08,.12]);
   await move(b,Array.from({length:9},(_,i)=>{const t=i/8;return{transform:`translate(${x-17+(d.hx-x)*t}px,${y-17+(d.hy-y)*t-Math.sin(t*Math.PI)*40}px)`}}),560,'linear');
-  b.remove();if(D!==d)return false;d.segs.slice(0,L.n===TASKS?SEGS:L.n).forEach(g=>g.el.classList.add('lit'));
+  b.remove();if(D!==d)return false;drawFoe();d.segs.slice(0,L.n===TASKS?SEGS:L.n).forEach(g=>g.el.classList.add('lit'));
   if(d.hp<d.max){d.hp++;drawHearts(d)}
   await wait(450);return D===d;
 };
@@ -3497,11 +3516,11 @@ const BOSS={
     miss:()=>lunge(),
     async act(me){
       const c=[...$('arena').querySelectorAll('.cof')],at=[0,1,2],it=rnd(0,2),put=()=>c.forEach((e,j)=>e.style.left=18+at[j]*32+'%'),n=L.n;
-      put();$('arena').classList.add('hide');c.forEach(e=>e.classList.remove('open'));c[it].classList.add('open');note('Стеж за мумією!');await wait(1300);if(L!==me)return;
+      put();$('arena').classList.add('hide');c.forEach(e=>e.classList.remove('open'));c[it].classList.add('open');await rule('Стеж за мумією!');if(L!==me)return;
       c[it].classList.remove('open');beep([150,0,.15,'sawtooth']);await wait(450);
       const ms=Math.max(330,640-n*60);$('arena').style.setProperty('--sw',ms*.85+'ms');
       for(let k=0,was='';k<2+n;k++){let a,b;do{a=rnd(0,2);b=(a+rnd(1,2))%3}while([a,b].sort().join()===was);was=[a,b].sort().join();[at[a],at[b]]=[at[b],at[a]];put();beep([300+k*30,0,.05]);await wait(ms);if(L!==me)return}
-      note('Де вона?');
+      rule('Де вона?',0);
       const got=await new Promise(ok=>{L.hot=k=>{const p={ArrowLeft:0,ArrowUp:1,ArrowDown:1,ArrowRight:2}[k];if(p===undefined)return false;ok(at.indexOf(p));return true};c.forEach((e,j)=>e.onpointerdown=()=>ok(j))});
       if(L!==me)return;L.hot=null;c.forEach(e=>e.onpointerdown=null);c[got].classList.add('open',got===it?'mum':'emp');
       if(got===it){good();mend()}else{ouch();await wait(450);if(L!==me)return;c[it].classList.add('open')}
@@ -3526,7 +3545,7 @@ const BOSS={
     async hit(me){const X=L.X;note('Швидше!');beep([440,0,.08],[660,.07,.08],[880,.14,.12]);X.want=620;X.gap=Math.min(1.1,X.gap+.22);await wait(900)},
     async miss(){const X=L.X;X.gap=Math.max(.1,X.gap-.2);boom();note('Він ближче!');await wait(600)},
     async act(me){
-      const X=L.X,A=$('arena'),W=A.clientWidth;X.want=Math.max(270,Math.min(430,W*.42))+L.n*12;X.hits=0;note('Стрибай!');await wait(500);
+      const X=L.X,A=$('arena'),W=A.clientWidth;X.want=Math.max(270,Math.min(430,W*.42))+L.n*12;X.hits=0;await rule('Стрибай!');if(L!==me)return;
       for(let k=0;k<(me.n>2?5:4);k++){if(L!==me)return;const el=addBit('obs',Math.random()<.5?TREE:BOULDER);X.obs.push({el,x:W+30});el.style.transform=`translateX(${W+30}px)`;await wait(rnd(1150,1650))}
       while(L===me&&X.obs.length)await wait(120);if(L!==me)return;if(!X.hits)mend();X.want=130;await wait(500)},
     async win(me){const X=L.X;X.want=0;X.stop=true;await wait(900);if(L!==me)return;bs().innerHTML=rexArt(6,true);X.gap=-.28;note('Він хоче гратися!');beep([392,0,.12],[523,.12,.12],[659,.24,.2]);await wait(2000)}
@@ -3537,7 +3556,7 @@ const BOSS={
     async hit(me){const t=$('arena').querySelectorAll('.thr'),j=[0,3,1,4,2,5][(L.n-1)%6];await shoot(t[j],true,aCap());if(L!==me)return;t[j].classList.add('cut');beep([1200,0,.05],[700,.05,.12]);await shake($('spi'))},
     miss:()=>move($('spi'),[{transform:'none'},{transform:'translateY(26px)'},{transform:'none'}],460),
     async act(me){
-      const A=$('arena'),n=L.n>2?6:5,ms=Math.max(1250,1900-L.n*110);let lost=0,px=.5,py=.5;note('Торкни вузлики!');await wait(650);
+      const A=$('arena'),n=L.n>2?6:5,ms=Math.max(1250,1900-L.n*110);let lost=0,px=.5,py=.5;await rule('Торкни вузлики!');if(L!==me)return;
       for(let k=0;k<n;k++){if(L!==me)return;let x,y;do{x=.12+Math.random()*.76;y=.26+Math.random()*.56}while(Math.hypot(x-px,y-py)<.24);px=x;py=y;
         const e=addBit('knot','<i></i>');e.style.left=x*100+'%';e.style.top=y*100+'%';e.style.setProperty('--t',ms+'ms');
         const ok=await new Promise(f=>{const t=setTimeout(()=>f(false),ms);onTap(e,()=>{clearTimeout(t);f(true)})});if(L!==me)return;
@@ -3565,7 +3584,7 @@ const BOSS={
     async hit(me){await shoot(foeEl(),true,aCap());if(L!==me)return;bs().innerHTML=griffinArt((L.max||TASKS)-L.n);await shake($('arena').querySelector('#kh'))},
     miss:()=>lunge(),
     async act(me){
-      const X=L.X,A=$('arena');X.fly=true;X.bx=.62;X.got=X.hits=0;note('Збирай пір’я!');await wait(600);let was=.5;
+      const X=L.X,A=$('arena');X.fly=true;X.bx=.62;X.got=X.hits=0;await rule('Збирай пір’я!');if(L!==me)return;let was=.5;
       for(let k=0;k<8+(me.n>2);k++){if(L!==me)return;const g=k%2===0;let y;do y=.24+Math.random()*.58;while(Math.abs(y-was)<.16);was=y;const el=addBit(g?'fth':'strm',g?FEATHER:STORM);X.obs.push({el,x:A.clientWidth+60,y,good:g,r:g?30:26});el.style.transform=`translate(${A.clientWidth+60}px,-200px)`;await wait(Math.max(560,760-me.n*30))}
       while(L===me&&X.obs.length)await wait(120);if(L!==me)return;if(X.got>2&&!X.hits)mend();X.fly=false;X.bx=0;await wait(700)},
     async win(me){const X=L.X;bs().innerHTML=griffinArt(6,true);X.bx=-.22;X.ride=1;note('Летімо разом!');await wait(2300)}
@@ -3576,7 +3595,7 @@ const BOSS={
     async hit(me){const h=$('arena').querySelector('.hr');beep([900,0,.05],[1400,.05,.1]);await move(h,[{transform:'none'},{transform:'translateY(-46px) scale(1.1)'},{transform:'none'}],420,'ease-out');if(L!==me)return;const A=$('arena');spark(A.clientWidth/2,A.clientHeight*.45);boom();bs().innerHTML=blackArt((L.max||TASKS)-L.n);await shake(bs())},
     miss:()=>lunge(),
     async act(me){
-      const A=$('arena'),late=L.n>=3,n=late?5:4,ms=late?1150:1550,z=[...A.querySelectorAll('.zone')];let lost=0,was=-1;A.classList.add('duelo');note('Відбивай удари!');await wait(800);
+      const A=$('arena'),late=L.n>=3,n=late?5:4,ms=late?1150:1550,z=[...A.querySelectorAll('.zone')];let lost=0,was=-1;A.classList.add('duelo');await rule('Відбивай удари!');if(L!==me)return;
       for(let k=0;k<n;k++){if(L!==me)return;let j;do j=rnd(0,2);while(j===was&&Math.random()<.7);was=j;z[j].style.setProperty('--t',ms+'ms');z[j].classList.add('now');beep([260,0,.07]);
         const got=await new Promise(ok=>{const t=setTimeout(()=>ok(-1),ms),f=i=>{clearTimeout(t);ok(i)};z.forEach((e,i)=>e.onpointerdown=()=>f(i));L.hot=c=>{const i={ArrowLeft:0,ArrowUp:1,ArrowRight:2}[c];if(i===undefined)return false;f(i);return true}});
         if(L!==me)return;z.forEach(e=>{e.onpointerdown=null;e.classList.remove('now')});L.hot=null;
@@ -3598,7 +3617,7 @@ const BOSS={
     async hit(me){const X=L.X;X.to=L.n*26;note('Раз! І ще ближче!');spark($('arena').clientWidth*.42,$('arena').clientHeight*.6);await this.pull(800)},
     async miss(){const X=L.X,b=X.to;X.to=b-34;boom();await wait(480);X.to=b},
     async act(me){
-      const A=$('arena'),m=A.querySelector('.meter'),b=m.querySelector('b'),z=m.querySelector('i'),X=L.X,T=Math.max(1.5,2.3-L.n*.13);let lost=0;A.classList.add('tugo');note('Смикай, коли зелене!');await wait(700);
+      const A=$('arena'),m=A.querySelector('.meter'),b=m.querySelector('b'),z=m.querySelector('i'),X=L.X,T=Math.max(1.5,2.3-L.n*.13);let lost=0;A.classList.add('tugo');await rule('Смикай, коли зелене!');if(L!==me)return;
       for(let k=0;k<3;k++){if(L!==me)return;const g=rnd(24,58);z.style.left=g+'%';let t=0,done=null;const f=()=>{if(done===null)done=p>=g-1&&p<=g+19},off=new AbortController();let p=0;
         A.addEventListener('pointerdown',e=>{e.preventDefault();f()},{signal:off.signal});L.hot=c=>c==='Space'?(f(),true):false;
         await play(me,dt=>{t+=dt;p=50-50*Math.cos(t/T*Math.PI*2);b.style.left=p+'%';m.classList.toggle('hot',p>=g-1&&p<=g+19);if(t>8&&done===null)done=false;return done!==null});off.abort();L.hot=null;if(L!==me)return;
@@ -3623,7 +3642,7 @@ const BOSS={
     async hit(me){const X=L.X;this.rise();note('Скриня вище!');beep([196,0,.1,'square'],[247,.12,.1,'square'],[294,.24,.14,'square']);for(let i=0;i<14&&L===me;i++){X.spin+=26;await wait(50)}},
     async miss(){const X=L.X,o=X.to;X.to=Math.min(290,o+22);boom();await wait(520);X.to=o},
     async act(me){
-      const A=$('arena'),X=L.X,w=A.querySelector('.crank'),NEED=3,T=Math.max(6.5,9-L.n*.4);let got=0,last=null,tick=0;X.nx=X.sx;X.ny=X.sy;w.style.setProperty('--p',0);A.classList.add('lifto');note('Крути, поки акула далеко!');await wait(500);if(L!==me)return;
+      const A=$('arena'),X=L.X,w=A.querySelector('.crank'),NEED=3,T=Math.max(6.5,9-L.n*.4);let got=0,last=null,tick=0;X.nx=X.sx;X.ny=X.sy;w.style.setProperty('--p',0);A.classList.add('lifto');await rule('Крути, поки акула далеко!');if(L!==me)return;
       const ang=e=>{const b=w.getBoundingClientRect();return Math.atan2(e.clientY-b.top-b.height/2,e.clientX-b.left-b.width/2)},off=new AbortController(),o={signal:off.signal};
       const add=v=>{got+=Math.abs(v)/360;X.spin+=v;w.lastElementChild.style.transform=`rotate(${X.spin}deg)`;if(got*4>tick){tick++;beep([240+tick*25,0,.05,'square'])}w.style.setProperty('--p',Math.min(1,got/NEED))};
       w.addEventListener('pointerdown',e=>{e.preventDefault();last=ang(e);try{w.setPointerCapture(e.pointerId)}catch{}},o);w.addEventListener('pointermove',e=>{if(last===null)return;const a=ang(e);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;last=a;add(d*180/Math.PI)},o);for(const t of['pointerup','pointercancel'])w.addEventListener(t,()=>last=null,o);
@@ -3665,20 +3684,20 @@ Object.assign(BOSS,{
   // Рак: клешні висовуються з-за дошки
   bclaw:newBoss({art:hermitArt,miss:'Рак клацає!',say:'Рак хоче дружити!',async act(me){
     const p=zgPanel(`<div class="holes">${[0,1,2,3].map(j=>`<button class="hl0" data-c="${j}" aria-label="Клешня">${CLAW}</button>`).join('')}</div><div class="plk">${PLANK}</div>`,'claw'),b=[...p.querySelectorAll('.hl0')],n=4+Math.min(2,me.n);let hits=0,last=-1;
-    note('Торкайся клешень!');await wait(500);
+    await rule('Торкайся клешень!');if(L!==me)return;
     for(let k=0;k<n;k++){if(L!==me)return;let j;do j=rnd(0,3);while(j===last);last=j;const ok=await new Promise(done=>{const e=b[j],t=setTimeout(()=>done(false),Math.max(850,1250-me.n*60));e.classList.add('up');beep([340,0,.05]);e.onpointerdown=x=>{x.preventDefault();clearTimeout(t);done(true)}});b[j].onpointerdown=null;b[j].classList.remove('up');if(ok){hits++;b[j].classList.add('bop');beep([660,0,.07]);setTimeout(()=>b[j].classList.remove('bop'),250)}await wait(260)}
     await zgEnd(me,p,hits>=n-1)}}),
   // Вугор: повернути дроти, щоб струм дійшов до лампи
   bwire:newBoss({art:eelArt,miss:'Вугор іскрить!',say:'Тепер він світить усім!',async act(me){
     const w=wirePath();w.c.forEach(t=>{do t.r=rnd(0,3);while(String(wireEnds(t))===String(t.need))});
     const p=zgPanel(`<div class="wires" style="--a:${w.y0};--b:${w.y1}"><span class="src"><svg viewBox="-40 -118 80 120">${battD(0,0)}</svg></span><div class="wg">${w.c.map((t,i)=>`<button data-c="${i}" style="grid-column:${t.x+1};grid-row:${t.y+1};--r:${t.r*90}deg" aria-label="Дріт">${wireArt(t.line)}</button>`).join('')}</div><span class="end"><svg viewBox="-62 -150 124 154">${bulbD(0,0)}</svg></span></div>`,'wire');
-    note('Поверни дроти до лампи!');zgClock(p,30);
+    await rule('Поверни дроти до лампи!');if(L!==me)return;zgClock(p,30);
     const flow=()=>{let on=true;return w.c.map(t=>on=on&&String(wireEnds(t))===String(t.need))},paint=()=>{const f=flow();p.querySelectorAll('.wg button').forEach((e,i)=>e.classList.toggle('on',f[i]));return f.at(-1)};paint();
     const ok=await new Promise(done=>{const t=setTimeout(()=>done(false),30000);p.querySelectorAll('.wg button').forEach((e,i)=>onTap(e,()=>{const c=w.c[i];c.r=(c.r+1)%4;c.a=(c.a??c.r-1)+1;e.style.setProperty('--r',c.a*90+'deg');beep([500,0,.04]);if(paint()){clearTimeout(t);done(true)}}))});
     if(L!==me)return;p.classList.toggle('lit',ok);await wait(500);await zgEnd(me,p,ok)}}),
   // Вихор: ловити речі кошиком
   bgust:newBoss({art:windArt,miss:'Вихор дме!',say:'Вихор ущух. Він хороший!',async act(me){
-    const p=zgPanel(`<div class="bsk">${BASKET}</div>`,'gust'),W=p.clientWidth,H=p.clientHeight,bk=p.querySelector('.bsk'),n=6;let x=W/2,to=x,got=0,made=0,next=.2,items=[],t=0;note('Лови речі кошиком!');
+    const p=zgPanel(`<div class="bsk">${BASKET}</div>`,'gust'),W=p.clientWidth,H=p.clientHeight,bk=p.querySelector('.bsk'),n=6;let x=W/2,to=x,got=0,made=0,next=.2,items=[],t=0;await rule('Лови речі кошиком!');if(L!==me)return;
     const go=e=>{to=Math.max(50,Math.min(W-50,e.clientX-p.getBoundingClientRect().left))};p.addEventListener('pointerdown',go);p.addEventListener('pointermove',go);
     await play(me,dt=>{t+=dt;x+=(to-x)*Math.min(1,dt*14);bk.style.transform=`translate(${x-60}px,0)`;
       if(made<n&&(next-=dt)<=0){next=1.05-me.n*.05;const e=document.createElement('div');e.className='thg';e.innerHTML=THINGS[made%3]();p.append(e);items.push({e,x:rnd(60,W-60),y:-60,s:Math.random()*6,v:H/(2.3-me.n*.08)});made++}
@@ -3687,7 +3706,7 @@ Object.assign(BOSS,{
     if(L===me)await zgEnd(me,p,got>=n-1)}}),
   // Громовий птах: розтерти хмари пальцем
   bwipe:newBoss({art:thunderArt,miss:'Гримить!',say:'Небо чисте. Птах радий!',async act(me){
-    const n=4+Math.min(2,me.n),p=zgPanel([...Array(n).keys()].map(j=>`<div class="gcl" style="left:${[18,50,82,32,68,50][j]}%;top:${[26,20,28,62,60,84][j]}%">${GCLOUD}</div>`).join(''),'wipe'),c=[...p.querySelectorAll('.gcl')].map(e=>({e,h:1}));let last=null;note('Розітри хмари пальцем!');zgClock(p,9);
+    const n=4+Math.min(2,me.n),p=zgPanel([...Array(n).keys()].map(j=>`<div class="gcl" style="left:${[18,50,82,32,68,50][j]}%;top:${[26,20,28,62,60,84][j]}%">${GCLOUD}</div>`).join(''),'wipe'),c=[...p.querySelectorAll('.gcl')].map(e=>({e,h:1}));let last=null;await rule('Розітри хмари пальцем!');if(L!==me)return;zgClock(p,9);
     const rub=e=>{if(!last)return;const d=Math.hypot(e.clientX-last[0],e.clientY-last[1]);last=[e.clientX,e.clientY];for(const o of c){if(o.h<=0)continue;const r=o.e.getBoundingClientRect();if(e.clientX>r.left-12&&e.clientX<r.right+12&&e.clientY>r.top-12&&e.clientY<r.bottom+12){o.h-=d/260;o.e.style.opacity=Math.max(0,.25+o.h*.75);o.e.firstChild.style.transform=`scale(${.6+.4*Math.max(0,o.h)})`;if(o.h<=0){o.e.style.visibility='hidden';beep([700,0,.07],[900,.05,.08])}}}};
     p.onpointerdown=e=>{last=[e.clientX,e.clientY];try{p.setPointerCapture(e.pointerId)}catch{}};p.onpointermove=rub;p.onpointerup=p.onpointercancel=()=>last=null;
     let t=0;await play(me,dt=>(t+=dt)>9||c.every(o=>o.h<=0));if(L===me)await zgEnd(me,p,c.every(o=>o.h<=0))}}),
@@ -3696,7 +3715,7 @@ Object.assign(BOSS,{
     let bad=0;const p=zgPanel('','pour');
     for(let k=0;k<2;k++){
       const goal=rnd(42,82),c=[['#7fe06a','#4fae48'],['#ff7ab8','#c43a80']][k];p.innerHTML=`<svg class="fl0" viewBox="0 0 200 240"><clipPath id="fk"><path d="M40 20v190q0 18 18 18h84q18 0 18-18V20Z"/></clipPath><path d="M40 20v190q0 18 18 18h84q18 0 18-18V20Z" fill="#e4f6ff" opacity=".9"/><g clip-path="url(#fk)"><rect class="lq" x="30" y="230" width="140" height="220" fill="${c[0]}"/><rect class="lq" x="130" y="230" width="40" height="220" fill="${c[1]}"/></g><path d="M40 20v190q0 18 18 18h84q18 0 18-18V20" fill="none" stroke="#9fb4c4" stroke-width="8"/><path d="M28 14h144" stroke="#9fb4c4" stroke-width="12" stroke-linecap="round"/><rect x="34" y="${228-goal*2-13}" width="132" height="26" fill="#ffe36a" opacity=".45"/><path d="M24 ${228-goal*2}h152" stroke="#e5382c" stroke-width="6"/></svg>`;
-      note('Тримай палець. Відпусти на рисці!');let hold0=false,used=false,v=0;p.onpointerdown=e=>{e.preventDefault();if(!used)hold0=used=true;try{p.setPointerCapture(e.pointerId)}catch{}};p.onpointerup=p.onpointercancel=()=>hold0=false;
+      if(!k){await rule('Тримай палець. Відпусти на рисці!');if(L!==me)return}let hold0=false,used=false,v=0;p.onpointerdown=e=>{e.preventDefault();if(!used)hold0=used=true;try{p.setPointerCapture(e.pointerId)}catch{}};p.onpointerup=p.onpointercancel=()=>hold0=false;
       let idle=0;await play(me,dt=>{if(hold0){v+=dt*(34+me.n*3);p.querySelectorAll('.lq').forEach(e=>e.setAttribute('y',228-v*2));if(v>104)return true}else idle+=dt;return used&&!hold0||idle>12});
       if(L!==me)return;p.onpointerdown=null;Math.abs(v-goal)<=7?beep([700,0,.08],[940,.07,.1]):(bad++,beep([240,0,.2]));await wait(700)}
     await zgEnd(me,p,!bad)}}),
@@ -3704,7 +3723,7 @@ Object.assign(BOSS,{
   brail:newBoss({art:moleArt,miss:'Кріт риє!',say:'Кріт допоможе копати!',async act(me){
     const p=zgPanel('<svg class="rl" viewBox="0 0 600 260"><g fill="none" stroke="#5c3416" stroke-width="22" stroke-dasharray="7 15"><path d="M0 130H200Q250 130 290 70H600"/><path d="M200 130Q250 130 290 200H600"/></g><g fill="none" stroke="#c9d6de" stroke-width="7"><path d="M0 130H200Q250 130 290 70H600"/><path d="M200 130Q250 130 290 200H600"/></g><g id="rsw"></g><g id="rst"></g><g id="rct"></g></svg>','rail'),q=s=>p.querySelector(s),n=3;let up=true,bad=0;
     const sw=()=>{q('#rsw').innerHTML=`<path d="M176 130H200Q250 130 ${up?'290 70h60':'290 200h60'}" fill="none" stroke="#ffd23c" stroke-width="13" stroke-linecap="round"/><path d="${up?'m340 48 34 22-34 22Z':'m340 178 34 22-34 22Z'}" fill="#ffd23c"/>`};
-    onTap(p,()=>{up=!up;sw();beep([up?520:400,0,.05])});sw();note('Торкнись, щоб перевести стрілку!');
+    onTap(p,()=>{up=!up;sw();beep([up?520:400,0,.05])});sw();await rule('Торкнись, щоб перевести стрілку!');if(L!==me)return;
     for(let k=0;k<n;k++){
       const st=Math.random()<.5;if(L!==me)return;q('#rst').innerHTML=`<g transform="translate(500 ${st?74:204})">${STONE}</g>`;let x=-60,way=null;const v=150+me.n*12;
       await play(me,dt=>{x+=v*dt*(x>300?1.8:1);if(way===null&&x>=205)way=up;const f=Math.max(0,Math.min(1,(x-205)/85)),y=130+(way===null?0:(way?-60:70)*f*f*(3-2*f));q('#rct').innerHTML=`<g transform="translate(${x} ${y+8}) scale(.62)">${cartD(0,0,1)}</g>`;return x>(way===st?455:660)});
@@ -3714,19 +3733,19 @@ Object.assign(BOSS,{
   blamp:newBoss({art:owlArt,miss:'Угу-гу!',say:'Сова покаже шлях!',async act(me){
     const n=Math.min(5,3+Math.floor(me.n/2)),seq=[];while(seq.length<n){const j=rnd(0,3);if(j!==seq.at(-1))seq.push(j)}
     const p=zgPanel(`<div class="lns">${['#ff8a7a','#ffe36a','#8fe08a','#8fc8ff'].map((c,j)=>`<button data-c="${j}" style="--c:${c}" aria-label="Ліхтар ${j+1}"><svg viewBox="0 0 100 150"><path d="M50 0v20" stroke="#c9b27e" stroke-width="7"/><path d="M22 20h56l8 14H14Z" fill="#c98a12"/><path class="gl" d="M20 36h60l8 78H12Z"/><path d="M50 58q18 20 0 40-18-20 0-40Z" fill="#fff" opacity=".8"/><path d="M10 114h80v14H10Z" fill="#c98a12"/></svg></button>`).join('')}</div>`,'lamp'),b=[...p.querySelectorAll('button')],lit=async(j,ms)=>{b[j].classList.add('on');beep([[392,0,.2],[494,0,.2],[587,0,.2],[740,0,.2]][j]);await wait(ms);b[j].classList.remove('on')};
-    note('Дивись!');await wait(700);for(const j of seq){if(L!==me)return;await lit(j,520);await wait(200)}if(L!==me)return;note('Тепер ти!');
+    await rule('Дивись!');for(const j of seq){if(L!==me)return;await lit(j,520);await wait(200)}if(L!==me)return;rule('Тепер ти!',0);
     let ok=true;for(const j of seq){const got=await new Promise(r=>b.forEach((e,i)=>e.onpointerdown=x=>{x.preventDefault();r(i)}));if(L!==me)return;b.forEach(e=>e.onpointerdown=null);if(got!==j){ok=false;b[got].classList.add('bad');break}await lit(got,220)}
     await zgEnd(me,p,ok)}}),
   // Ведмідь: знайти шестірню, що стане в отвір
   bgear:newBoss({art:toyArt,miss:'Дзинь-дзень!',say:'Ведмідь знову грає!',async act(me){
     const d=me.n>2?1:2,n=rnd(7,9),all=shuffle([{n,r:62},{n:n+d,r:62},{n,r:62-(d===1?14:18)}]),it=all.findIndex(o=>o.n===n&&o.r===62);
     const p=zgPanel(`<div class="grs"><svg class="hole" viewBox="-80 -80 160 160"><rect x="-78" y="-78" width="156" height="156" rx="20" fill="#d99c5b"/>${gearPic(n,64,'#2b1a10','#d99c5b')}</svg><div class="opt">${all.map((o,j)=>`<button data-c="${j}" aria-label="Шестірня"><svg viewBox="-80 -80 160 160">${gearPic(o.n,o.r,['#ffc531','#7fd0f0','#ff8a7a'][j],'#0005')}</svg></button>`).join('')}</div></div>`,'gear');
-    note('Яка шестірня стане сюди?');const got=await new Promise(r=>p.querySelectorAll('button').forEach((e,j)=>e.onpointerdown=x=>{x.preventDefault();r(j)}));if(L!==me)return;
+    rule('Яка шестірня стане сюди?',0);const got=await new Promise(r=>p.querySelectorAll('button').forEach((e,j)=>e.onpointerdown=x=>{x.preventDefault();r(j)}));if(L!==me)return;
     const e=p.querySelectorAll('.opt button')[got],h=p.querySelector('.hole');if(got===it){const [a,b]=ctr(e),[x,y]=ctr(h);await move(e,[{transform:'none'},{transform:`translate(${x-a}px,${y-b}px) scale(${h.clientWidth/e.clientWidth})`}],450);beep([523,0,.08],[784,.08,.14])}else{e.classList.add('no');await shake(e)}
     await wait(300);await zgEnd(me,p,got===it)}}),
   // Крокодил: торкнутися хворого зуба, поки рот відкритий
   btooth:newBoss({art:crocArt,miss:'Ой-ой! Болить!',say:'Зуб більше не болить!',async act(me){
-    const p=zgPanel('<div class="jaw up"></div><div class="jaw dn"></div>','jaws'),n=3;let got=0,last=-1;note('Торкнись хворого зуба!');
+    const p=zgPanel('<div class="jaw up"></div><div class="jaw dn"></div>','jaws'),n=3;let got=0,last=-1;await rule('Торкнись хворого зуба!');if(L!==me)return;
     for(let k=0;k<n;k++){
       if(L!==me)return;let s;do s=rnd(0,9);while(s===last);last=s;[...p.querySelectorAll('.jaw')].forEach((e,q)=>e.innerHTML=[0,1,2,3,4].map(j=>`<button data-c="${q*5+j}" aria-label="Зуб">${toothArt(q*5+j===s)}</button>`).join(''));
       p.classList.add('open');beep([220,0,.12]);const ms=Math.max(1500,2500-me.n*150),hit=await new Promise(done=>{const t=setTimeout(()=>done(-1),ms);p.querySelectorAll('button').forEach(b=>b.onpointerdown=e=>{e.preventDefault();clearTimeout(t);done(+b.dataset.c)})});if(L!==me)return;
@@ -3734,7 +3753,7 @@ Object.assign(BOSS,{
     await zgEnd(me,p,got>=n-1)}}),
   // Кит: світити промінем маяка, щоб він бачив дорогу
   bbeam:newBoss({art:whaleArt,miss:'Туман густіший!',say:'Кит знайшов дорогу!',async act(me){
-    const p=zgPanel(`<svg class="bm" viewBox="0 0 600 340"><g id="wbeam"><path d="M0 0-46-700H46Z" fill="#fff3a0" opacity=".75"/></g><g id="wtow">${lightD(300,344,.62)}</g><g id="wwh"><g transform="scale(.26) translate(-300 -150)">${whaleArt(0,true).replace(' id="kh"','')}</g></g></svg><b class="lum"><i></i></b>`,'beam'),q=s=>p.querySelector(s),sv=q('.bm'),need=3.2;let an=0,to=0,t=0,lit=0;note('Веди промінь за китом!');zgClock(p,11);
+    const p=zgPanel(`<svg class="bm" viewBox="0 0 600 340"><g id="wbeam"><path d="M0 0-46-700H46Z" fill="#fff3a0" opacity=".75"/></g><g id="wtow">${lightD(300,344,.62)}</g><g id="wwh"><g transform="scale(.26) translate(-300 -150)">${whaleArt(0,true).replace(' id="kh"','')}</g></g></svg><b class="lum"><i></i></b>`,'beam'),q=s=>p.querySelector(s),sv=q('.bm'),need=3.2;let an=0,to=0,t=0,lit=0;await rule('Веди промінь за китом!');if(L!==me)return;zgClock(p,11);
     const aim=e=>{const m=sv.getScreenCTM().inverse(),x=m.a*e.clientX+m.e,y=m.d*e.clientY+m.f;to=Math.max(-80,Math.min(80,Math.atan2(x-300,250-y)*180/Math.PI))};p.onpointerdown=e=>{e.preventDefault();aim(e)};p.onpointermove=aim;
     const s=Math.random()*6,v=.75+me.n*.06;await play(me,dt=>{t+=dt;an+=(to-an)*Math.min(1,dt*10);const x=300+Math.sin(t*v+s)*210,y=86+Math.sin(t*1.3+s)*34;q('#wbeam').setAttribute('transform',`translate(300 250) rotate(${an})`);const on=Math.abs(Math.atan2(x-300,250-y)*180/Math.PI-an)<11;q('#wwh').setAttribute('transform',`translate(${x} ${y})`);q('#wwh').style.opacity=on?1:.35;if(on)lit+=dt;p.querySelector('.lum i').style.width=Math.min(100,lit/need*100)+'%';return lit>=need||t>11});
     if(L===me)await zgEnd(me,p,lit>=need)}})
@@ -3916,7 +3935,7 @@ ${PAD}</div>`,
   valve:q=>`<svg id="boiler" viewBox="0 -10 640 240" aria-hidden="true">${({zrain:rainPipe,zlamp:lampRoom}[L.skin]||boilerArt)()}</svg><div class="picks">${q.opts.map(o=>`<button data-a="${o}" aria-label="Кран ${o}"><svg viewBox="0 0 120 120">${wheelArt()}</svg><span>${o}</span></button>`).join('')}</div>`,
   forge:()=>`<div class="vault"><svg id="chest" viewBox="0 0 300 250" aria-hidden="true">${({zbatt:battArt,zpot:potArt}[L.skin]||anvilArt)(L.n)}</svg>${PAD}</div>`,
   runes:q=>`<div class="gate" id="gate"><svg viewBox="0 -14 600 314" aria-hidden="true">${gatePic()}</svg><div class="pyr">${q.rows.map((r,y)=>`<div>${r.map((x,j)=>y===q.gap[0]&&j===q.gap[1]?'<b class="gap">?</b>':`<b>${x}</b>`).join('')}</div>`).join('')}</div></div><div class="picks">${q.opts.map(o=>`<button class="slab" data-a="${o}">${o}</button>`).join('')}</div>`,
-  golem:q=>`${L.skin==='ape'?'<div id="hearts"></div>':''}<svg id="golem" class="boss" viewBox="0 0 600 300" role="img" aria-label="${L.t}">${skin().art(TASKS-L.n)}</svg><div class="magma low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>${LEDGE(gun)}`,
+  golem:q=>`<div id="foeP" hidden></div><svg id="golem" class="boss" viewBox="0 0 600 300" role="img" aria-label="${L.t}">${skin().art(TASKS-L.n)}</svg><div class="magma low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>${LEDGE(gun)}`,
   pop:q=>`<div class="bubs four">${q.cards.map((c,j)=>card(show(c),j)).join('')}</div>`,
   pair:q=>`<div class="bubs four pearls" id="pearls">${q.nums6.map(card).join('')}</div>`,
   scale:q=>`<svg id="scaleA" viewBox="-10 30 620 270" aria-hidden="true">${scaleArt(q)}</svg><div class="picks">${q.opts.map(o=>`<button data-a="${o}">${o}</button>`).join('')}</div>`,
@@ -3930,7 +3949,7 @@ ${PAD}</div>`,
   signs:q=>{const sg=(a,b,v)=>{const s=q.signs.find(x=>x[0]===a&&x[1]===b&&x[2]===v);return`<i class="${v?'v':''}">${s?s[3].replace('<','&lt;'):''}</i>`};return`<div class="panes"><div class="g5">${[0,1,2].map(a=>[0,1,2].map(b=>{const n=q.rows[a][b],me=a===q.gap[0]&&b===q.gap[1];return`<b class="${me?'gap':n===null?'blank':''}">${S.isle===18?DROPTILE:SHELL}<span>${me?'?':n??''}</span></b>`+(b<2?sg(a,b,0):'')}).join('')+(a<2?[0,1,2].map(b=>sg(a,b,1)+(b<2?'<i></i>':'')).join(''):'')).join('')}</div></div><div class="picks">${q.opts.map(o=>`<button data-a="${o}">${o}</button>`).join('')}</div>`},
   spy:q=>`<div class="hints"><div class="clues">${q.clues.map(c=>`<b>${c}</b>`).join('')}</div><div class="six">${q.nums7.map((n,j)=>`<button data-a="${j}" aria-label="${n}"><svg viewBox="-44 -54 88 104">${S.isle===21?`<path d="${SHADES[j%6]}" fill="#1a1f4a" stroke="#aebcf0" stroke-width="2.500"/>`:[7,9].includes(S.isle)?eggArt(j):wisp(0,0,1,['#d9d0ff','#c5e8ff','#ffd9ee'][j%3]).replace(/<circle[^>]*>|<ellipse[^>]*>/g,'')}</svg><span>${n}</span></button>`).join('')}</div></div>`,
   kraken:q=>{
-    return`<svg id="kraken" viewBox="0 0 600 300" role="img" aria-label="Кракен">${krakenArt('mad',TASKS-L.n)}</svg><div class="water low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>${DECK()}`}
+    return`<div id="foeP" hidden></div><svg id="kraken" viewBox="0 0 600 300" role="img" aria-label="Кракен">${krakenArt('mad',TASKS-L.n)}</svg><div class="water low"><div class="shots">${q.opts.map(o=>`<button data-a="${o}" aria-label="Ядро ${o}">${o}</button>`).join('')}</div></div>${DECK()}`}
 };
 // Ціль шукаємо лише на екрані бою: на мапі є свій маленький голем із такою ж позначкою
 const mine=()=>$('mineS')||$('stage').querySelector('.cap');
@@ -3943,7 +3962,7 @@ const shoot=async(target,hit,from)=>{
   boom();move(g,[{transform:'translateY(0)'},{transform:'translateY(14px)'},{transform:'translateY(0)'}],260);
   const b=mk(L.kind==='golem'&&!L.skin?'ball ice':has('gold')&&!(from&&from===foeEl())?'ball au':'ball',0,0,15),at=(X,Y,s)=>({transform:`translate(${X}px,${Y}px) scale(${s})`});
   await move(b,[at(x,y,1.3),at((x+tx)/2,Math.min(y,ty)-50,1.1),at(tx,ty,.8)],520,'linear');b.remove();
-  const s=mk('splash',tx,ty,45);move(s,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.5)',opacity:0}],420,'ease-out').then(()=>s.remove());
+  if(hit)drawFoe();const s=mk('splash',tx,ty,45);move(s,[{transform:'scale(.2)',opacity:1},{transform:'scale(1.5)',opacity:0}],420,'ease-out').then(()=>s.remove());
 };
 // Вороги на острові: кожна правильна відповідь летить у них ядром, після помилки вони стріляють по зірках.
 // Постріли йдуть поруч з анімацією рівня й нічого не затримують. Програти тут не можна
@@ -4054,8 +4073,8 @@ const answer=async(val,el)=>{
     await move(w,Array.from({length:9},(_,j)=>{const t=j/8;return{transform:`translate(${(x-a)*t}px,${(y-b+el.clientHeight*.16)*t-(j%2?8:0)}px) scale(${1-t*.5})`,opacity:j===8?.2:1}}),900,'linear');if(L!==me)return;good();
     $('room').classList.add(L.n===L.max?'gold':'dark');await wait(L.n===L.max?1100:380)}
   else if(L.kind==='jump'){st.querySelectorAll('.picks button').forEach(b=>b.disabled=b!==el);await leapTo(2,L.q.r);if(L!==me)return;good();await wait(700)}
-  else if(BOSS[L.kind]){const B=BOSS[L.kind];$('arena').nextElementSibling.classList.add('off');await B.hit(me,el);if(L!==me)return;
-    if(L.n<(L.max||TASKS)){good();await wait(350);if(L!==me)return;await B.act(me);if(L!==me)return}else{fanfare();await B.win(me)}}
+  else if(BOSS[L.kind]){const B=BOSS[L.kind];$('arena').nextElementSibling.classList.add('off');await B.hit(me,el);if(L!==me)return;drawFoe();
+    if(L.n<(L.max||TASKS)){good();await wait(350);if(L!==me)return;await B.act(me);if(L!==me)return}else{fanfare();await B.win(me);if(L!==me)return;await noteRead()}}
   else if(L.kind==='chest'&&(L.skin==='dig'||L.skin==='zgem')){good();$('chest').innerHTML=digPic();await shake($('chest'));await wait(500)}
   else if(L.kind==='chest'){good();$('chest').classList.add('open');await wait(1000)}
   else{good();await move(el,[{transform:'none',opacity:1},{transform:'translateY(-18px)',opacity:1},{transform:'translate(30px,90px) scale(.6)',opacity:0}],750)}
@@ -4179,8 +4198,8 @@ $('seaB').onclick=e=>{const b=e.target.closest('[data-b]');if(b&&!b.disabled)pre
 $('seaD').addEventListener('cancel',e=>e.preventDefault());
 $('deepX').onclick=()=>{Q=null;go('ocean')};$('land').onclick=()=>{const d=Q?.dock;if(d>=0){Q=null;good();sail(d)}};
 for(const b of document.querySelectorAll('[data-tro]'))b.onclick=()=>{$('subM').style.display=isleOpen(15)?'block':'none';$('subM').innerHTML=subArt(subHas);for(const id of['relH','relL','relT'])$(id).hidden=!ready('foes');for(const id of['catH','catL'])$(id).hidden=rookie()&&!has('net');const all=TROPHY.map((t,i)=>i).filter(i=>TROPHY[i]&&(!rookie()||isleOpen(isleOf(i))));$('relH').textContent=`З моря: ${S.relic.filter(Boolean).length} з ${NR}`;$('catH').textContent=`Улов: ${CATCH.filter(c=>S.tried[c[0]]).length} з ${CATCH.length}`;$('catL').innerHTML=CATCH.map((c,k)=>`<div class="${S.tried[c[0]]?'':'no'}">${catchSvg(k)}${S.tried[c[0]]?c[1]:'?'}</div>`).join('');$('troH').textContent=`З островів: ${all.filter(gotTro).length} з ${all.length}`;$('troL').innerHTML=all.map(i=>`<div class="${S.stars[i]===3?'au':gotTro(i)?'':'no'}">${troSvg(i)}${gotTro(i)?TROPHY[i][0]:'?'}${S.tried[soldKey(isleOf(i))]?'<small>продано</small>':''}</div>`).join('');$('relL').innerHTML=RELICS.map((x,k)=>`<div class="${S.relic[k]?'':'no'}">${relicSvg(k)}${S.relic[k]?x[0]:'?'}</div>`).join('');$('relT').textContent=legend()?'Ти легендарний капітан!':'Скарби мають сильніші за тебе';$('relD').showModal();$('relD').scrollTop=0};$('relX').onclick=()=>$('relD').close();
-{const b=$('bay'),at=e=>{if(Q?.held)Q.held=[e.clientX,e.clientY]},off=()=>{if(Q)Q.held=null};
-b.addEventListener('pointerdown',e=>{if(!Q)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}Q.held=[e.clientX,e.clientY]});b.addEventListener('pointermove',at);for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{if(Q?.held&&Q.cam){const r=b.getBoundingClientRect();Q.goal={x:(Q.held[0]-r.left)/Q.k+Q.cam.x,y:(Q.held[1]-r.top)/Q.k+Q.cam.y+40}}off()})}
+{let tap=null;const b=$('bay'),at=e=>{if(Q&&tap&&Math.hypot(e.clientX-tap[0],e.clientY-tap[1])>24){tap=null;Q.held=[0,0]}if(Q?.held)Q.held=[e.clientX,e.clientY]},off=()=>{tap=null;if(Q)Q.held=null};
+b.addEventListener('pointerdown',e=>{if(!Q)return;e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch{}if(onShip(e.clientX,e.clientY)){tap=[e.clientX,e.clientY];return roar()}Q.held=[e.clientX,e.clientY]});b.addEventListener('pointermove',at);for(const t of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,()=>{if(Q?.held&&Q.cam){const r=b.getBoundingClientRect();Q.goal={x:(Q.held[0]-r.left)/Q.k+Q.cam.x,y:(Q.held[1]-r.top)/Q.k+Q.cam.y+40}}off()})}
 const SK={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d'};
 addEventListener('keyup',e=>{const k=SK[e.code];if(k&&Q)Q.keys[k]=false;if(k&&D)D.keys[k]=false});
 const HK={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowUp:'j',KeyW:'j',Space:'j'};
