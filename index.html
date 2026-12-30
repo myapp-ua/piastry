@@ -2758,7 +2758,7 @@ const LOOT=[['Скриня',chestSmall],['Бочка',barrel],['Пляшка','<
 const LOOT_MAX=4,addLoot=(k=pick([0,0,1,2]),away=300)=>Q.loot.push({...spot(away),k,t:rnd(0,9)});
 // Три вороги: слабший, трохи сильніший, набагато сильніший
 const addFoe=(k,away=620)=>{const my=rank(),lv=Math.max(1,my+[-rnd(1,3),rnd(1,2),rnd(3,5)][k]);Q.foes.push({...spot(away),k,lv,hp:4+k,face:1,to:null,t:rnd(0,9)})};
-const setSail=()=>{const [x,y]=berth();const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14,dealer:null,dealerT:rnd(18,30)};[0,0,1,2].forEach(k=>addLoot(k));if(ready('foes'))[0,1,2,1,0,2,1].forEach(k=>addFoe(k))};
+const setSail=()=>{const [x,y]=berth();const side=x>SEA.w*.7?-1:1;Q={x:x+side*(SEA.rx+70),y:y+90,vx:0,vy:0,face:side,goal:null,held:null,keys:{},loot:[],foes:[],safe:2,back:[],run:0,next:14,dealer:null,dealerT:S.seen[HELLO]?rnd(18,30):6};[0,0,1,2].forEach(k=>addLoot(k));if(ready('foes'))[0,1,2,1,0,2,1].forEach(k=>addFoe(k))};
 const toSea=()=>{setSail();const news=rookie()&&ready('foes')&&!S.tried.pirates,on=()=>{if(news){S.tried.pirates=true;save();soon()}go('deep')};S.seen[13]&&!news?go('deep'):tell(13,on,'Пливемо!')};
 const mk=(o,cls,html,w)=>{const e=document.createElement('div');e.className=cls;e.innerHTML=`<div style="width:${w}px">${html}</div>`;$('bayW').append(e);o.el=e;return o};
 const badge=lv=>{const my=rank();return`<b class="lv ${lv>my?'hard':lv<my?'soft':''}">${lv}</b>`};
@@ -2825,10 +2825,10 @@ const paintSea=()=>{
   const put=(o,flip)=>{o.el.style.transform=`translate(${o.x}px,${o.y}px)`;o.el.style.zIndex=Math.round(o.y);if(flip!==undefined&&o.was!==flip){o.was=flip;o.el.querySelector('.fl').setAttribute('transform',flip<0?`translate(${o===q?194:180}) scale(-1 1)`:'')}};
   put(q,q.face);q.foes.forEach(f=>put(f,-f.face));if(q.dealer)put(q.dealer,q.dealer.face);q.loot.forEach(o=>put(o));
   q.ring.firstChild.firstChild.classList.toggle('on',!!q.goal);if(q.goal)q.ring.style.transform=`translate(${q.goal.x}px,${q.goal.y-14}px)`;
-  // Стрілка до найближчого, якщо поруч нічого не видно
-  const seen=o=>o.x>q.cam.x+30&&o.x<q.cam.x+W-30&&o.y>q.cam.y+40&&o.y<q.cam.y+H,all=[...q.loot,...q.foes,...(q.dealer?[q.dealer]:[])],a=$('aim');
-  if(!all.length||all.some(seen))a.hidden=true;
-  else{const o=all.sort((m,n)=>Math.hypot(m.x-q.x,m.y-q.y)-Math.hypot(n.x-q.x,n.y-q.y))[0],an=Math.atan2(o.y-q.y,o.x-q.x),x=vw/2+Math.cos(an)*(vw/2-46),y=vh/2+Math.sin(an)*(vh/2-96);a.hidden=false;a.style.transform=`translate(${x-26}px,${y-26}px) rotate(${an}rad)`}
+  // Стрілка до найближчого, якщо поруч нічого не видно. Купець, що пливе до гравця, важливіший за все
+  const seen=o=>o.x>q.cam.x+30&&o.x<q.cam.x+W-30&&o.y>q.cam.y+40&&o.y<q.cam.y+H,all=[...q.loot,...q.foes,...(q.dealer?[q.dealer]:[])],a=$('aim'),guest=q.dealer?.come>0&&!seen(q.dealer)&&q.dealer;
+  if(!guest&&(!all.length||all.some(seen)))a.hidden=true;
+  else{const o=guest||all.sort((m,n)=>Math.hypot(m.x-q.x,m.y-q.y)-Math.hypot(n.x-q.x,n.y-q.y))[0],an=Math.atan2(o.y-q.y,o.x-q.x),x=vw/2+Math.cos(an)*(vw/2-46),y=vh/2+Math.sin(an)*(vh/2-96);a.hidden=false;a.style.transform=`translate(${x-26}px,${y-26}px) rotate(${an}rad)`}
 };
 /* віконце в морі. Кнопка повертає true, якщо віконце ще не закриваємо */
 let popB=[];
@@ -2900,11 +2900,15 @@ const forSale=()=>!ready('dealer')?[]:ISLES.map((_,k)=>k).filter(k=>k<SELL_ISLES
 const dealerArt=`<path d="M10 62q0-20 20-20t20 20v6H10Z" fill="#7a3f9a"/><path d="M24 42h12l-2 26h-8Z" fill="#ffd98a"/><circle cx="30" cy="28" r="14" fill="#e5a67a"/><path d="M18 31q4 17 12 17t12-17q-3 5-8 5-2-3-4-3t-4 3q-5 0-8-5Z" fill="#3a2114"/><circle cx="25" cy="26" r="2"/><circle cx="35" cy="26" r="2"/><path d="M14 22Q12 4 30 4t16 18q-16-7-32 0Z" fill="#fff4d8"/><path d="M16 17q14-10 28 0" fill="none" stroke="#e8bd74" stroke-width="3"/><circle cx="30" cy="12" r="4" fill="#d93228"/>`;
 const dealerShip=`<path d="M86 6h7v80h-7z" fill="#5c2f15"/><path d="M93 6h28l-7 7 7 7H93z" fill="#ffc531"/><path d="M20 66 36 30h108l16 36Z" fill="#fff4d8"/><path d="M20 66 36 30h18L46 66ZM72 66l2-36h18v36ZM118 66l-8-36h18l12 36Z" fill="#d93228"/><path d="M20 66q8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 15 0 8 10 20 0Z" fill="#b8261c"/><path d="M28 66h5v46h-5zM146 66h5v46h-5z" fill="#8a4b25"/><g transform="translate(60 48)">${dealerArt}</g><path d="M2 112h176q-8 46-38 50H46Q12 158 2 112Z" fill="#7a3f9a"/><path d="M2 112h176l-2 11H5Z" fill="#ffc531"/><path d="M178 112q-8 46-38 50h-22q30-14 34-50Z" fill="#000" opacity=".18"/><g fill="#ffd98a"><path d="M118 112v-22h22v22zM36 112V96h18v16z"/></g><circle cx="129" cy="98" r="7" fill="#ffc531" stroke="#b87908" stroke-width="2"/>`;
 const showDealer=()=>{if(Q.dealer)mk(Q.dealer,'',`<b class="lv shop">Купець</b><svg class="bob" viewBox="0 0 180 176"><g class="fl">${dealerShip}</g><path d="M-6 164q24-14 48 0t48 0 48 0 48 0" fill="none" stroke="#bff0ee" stroke-width="7" stroke-linecap="round"/></svg>`,168)};
+// Купець з'являється за краєм екрана й сам пливе до гравця. Уперше — аж до борту, далі стає неподалік. Відмовили або минуло 45 секунд — пливе у своїх справах
+const dealerSpot=()=>{for(let i=0;i<80;i++){const a=Math.random()*6.283,l=rnd(700,880),x=Q.x+Math.cos(a)*l,y=Q.y+Math.sin(a)*l*.8;if(x>140&&x<SEA.w-140&&y>230&&y<SEA.h-110&&inIsle(x,y,1.45)<0)return{x,y}}return spot(520)};
 const dealerTime=dt=>{
   const d=Q.dealer;
-  if(!d){if(Math.hypot(Q.vx,Q.vy)>60)Q.dealerT-=dt;if(Q.dealerT>0)return false;Q.dealerT=rnd(90,140);if(!forSale().length)return false;Q.dealer={...spot(520),face:1,to:null,t:0};showDealer();seaNote('Десь поруч купець!');return false}
-  if(!d.to||Math.hypot(d.to.x-d.x,d.to.y-d.y)<60||(d.t+=dt)>16){d.t=0;d.to={x:rnd(140,SEA.w-140),y:rnd(230,SEA.h-110)}}
-  steer(d,d.to.x,d.to.y,40,dt,1.5);sailOn(d,dt);d.rest=Math.max(0,(d.rest||0)-dt);
+  if(!d){if(Math.hypot(Q.vx,Q.vy)>60)Q.dealerT-=dt;if(Q.dealerT>0)return false;Q.dealerT=rnd(90,140);if(!forSale().length)return false;Q.dealer={...dealerSpot(),face:1,to:null,t:0,come:45};showDealer();seaNote('Купець пливе до тебе!');return false}
+  if((d.come-=dt)>0){const l=Math.hypot(Q.x-d.x,Q.y-d.y);if(l>230||!S.seen[HELLO])steer(d,Q.x,Q.y,150,dt,2);else{d.vx*=1-Math.min(1,dt*3);d.vy*=1-Math.min(1,dt*3)}}
+  else{if(!d.to||Math.hypot(d.to.x-d.x,d.to.y-d.y)<60||(d.t+=dt)>16){d.t=0;d.to={x:rnd(140,SEA.w-140),y:rnd(230,SEA.h-110)}}
+  steer(d,d.to.x,d.to.y,40,dt,1.5)}
+  sailOn(d,dt);d.rest=Math.max(0,(d.rest||0)-dt);
   if(Q.safe<=0&&!d.rest&&Math.hypot(Q.x-d.x,Q.y-d.y)<118){d.vx=d.vy=Q.vx=Q.vy=0;meetDealer();return true}
   return false;
 };
@@ -2919,7 +2923,7 @@ const dealPic=(k,lots,p,done,bag)=>{
 const meetDealer=()=>{
   if(!S.seen[HELLO])return tell(HELLO,()=>{go('deep');if(Q.dealer)meetDealer()},'Показуй!');
   const k=forSale()[0],ids=LEVELS.map((_,i)=>i).slice(...ISLES[k]);beep([523,0,.1],[659,.1,.1],[587,.2,.14]);
-  const no=()=>{Q.dealer.rest=14};Q.safe=Math.max(Q.safe,4);
+  const no=()=>{Q.dealer.rest=14;Q.dealer.come=0};Q.safe=Math.max(Q.safe,4);
   popup('Купець!',`<div class="wares">${ids.map(troSvg).join('')}</div>`,`${HARBOR[k]}: куплю всі ці скарби! Малюнки лишаться тобі.`,[{t:'Не зараз',c:'alt',f:no},{t:'Продати',f:()=>{deal(k,ids);return true}}]);
 };
 const deal=(k,ids)=>{
