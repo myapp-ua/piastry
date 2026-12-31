@@ -557,7 +557,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .gr{--z:min(clamp(52px,12.5vh,104px),calc((100vw - 48px)/(var(--w) + var(--p,0))));position:relative;display:grid;grid-template-columns:repeat(var(--w),var(--z));grid-auto-rows:var(--z);touch-action:none;user-select:none;-webkit-user-select:none}
 .gr>b,.gr>button{position:relative;display:grid;place-items:center;padding:0;border:0;border-radius:0;font-size:calc(var(--z)*.46);font-weight:800;line-height:1;min-width:0;min-height:0}.gr>b>svg,.gr>button>svg{width:80%;height:80%;display:block;pointer-events:none}
 .gr.rect{border:6px solid #4a2a12;border-radius:12px;background:#4a2a12;box-shadow:0 8px 0 #0005;cursor:pointer}.gr.rect>b{outline:2px solid #4a2a1299;outline-offset:-1px}.gr.rect>b>svg{position:absolute;inset:0;width:100%;height:100%}.gr.rect>b>span{position:relative;background:#fff8e4;color:#2a1704;border:3px solid #4a2a12;border-radius:50%;width:calc(var(--z)*.6);height:calc(var(--z)*.6);display:grid;place-items:center;font-size:calc(var(--z)*.4)}
-.gr.rect>i{position:absolute;pointer-events:none;border-radius:12px;box-sizing:border-box}.gr.rect .box{border:6px solid var(--c);background:color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 0 0 0 2px #fff9}.gr.rect .box.no{border-color:#e02a1a;border-style:dashed}.gr.rect #frame{border:6px dashed #fff;background:#fff5;z-index:3}.gr.rect #frame[hidden]{display:none}.gr.rect #frame em{position:absolute;right:-14px;top:-18px;background:#12303f;color:#fff;font:800 22px/1 Rubik,sans-serif;border-radius:12px;padding:6px 10px}
+.gr.rect>i{position:absolute;pointer-events:none;border-radius:12px;box-sizing:border-box}.gr.rect .box{border:6px solid var(--c);background:color-mix(in srgb,var(--c) 32%,transparent);box-shadow:inset 0 0 0 2px #fff9}.gr.rect .box.no{border-color:#e02a1a;border-style:dashed}.gr.rect #frame{border:6px dashed #fff;background:#fff5;z-index:3}.gr.rect #frame[hidden]{display:none}.gr.rect .demo{border:6px dashed #fff;background:#fff5;z-index:4;transition:width .35s,height .35s,opacity .3s}.gr.rect .demo em{position:absolute;right:-14px;top:-18px;background:#12303f;color:#fff;font:800 22px/1 Rubik,sans-serif;border-radius:12px;padding:6px 10px}.hand.go{position:absolute!important;z-index:8;width:52px;height:60px;opacity:0;background:none!important;box-shadow:none;pointer-events:none;transition:left .5s,top .5s,opacity .3s}.hand.go .hand{width:52px;height:60px;filter:drop-shadow(0 3px 3px #0006)}.shade{position:absolute;inset:0;display:grid;place-items:center;opacity:.6;pointer-events:none}.shade svg{width:80%;height:80%}.gr .lit{box-shadow:0 0 0 4px #ffd166!important}.tape u.lit{border-radius:10px;opacity:1!important}.pics .lit{outline:5px solid #ffd166;outline-offset:2px}@media(max-width:480px){#level.sudoku .picks.pics{flex-wrap:nowrap;gap:8px}#level.sudoku .picks.pics button{width:21vw;height:21vw;flex:none}#level.sudoku .picks.pics svg{height:15vw}}.demo .hand{position:absolute;right:-6px;bottom:-34px;width:52px;height:60px;filter:drop-shadow(0 3px 3px #0006)}.gr.rect #frame em{position:absolute;right:-14px;top:-18px;background:#12303f;color:#fff;font:800 22px/1 Rubik,sans-serif;border-radius:12px;padding:6px 10px}
 .gr.sudo{padding:8px;border-radius:16px;background:var(--dark);box-shadow:inset 0 0 0 4px var(--wood2),0 8px 0 #0005;gap:8px;--z:min(clamp(50px,11.6vh,96px),calc((100vw - 72px)/4))}.gr.sudo>*{background:linear-gradient(135deg,#fff8e4,#ead9ae);border-radius:8px}.gr.sudo::before,.gr.sudo::after{content:"";position:absolute;background:var(--wood2);border-radius:3px;pointer-events:none}.gr.sudo::before{left:calc(50% - 3px);width:6px;top:8px;bottom:8px}.gr.sudo::after{top:calc(50% - 3px);height:6px;left:8px;right:8px}
 .gr.sudo .hole{background:#0004;color:#ffd166;box-shadow:inset 0 0 0 3px #ffd166}.gr.sudo .hole.sel{background:#ffd166;color:#2a1704}.gr.sudo .hl{box-shadow:0 0 0 3px #ffd166}.gr.sudo .won{background:#c9f5dc}.pics button.sel{outline:5px solid #ffd166;outline-offset:2px}
 .tape{--p:1.25;grid-template-columns:calc(var(--z)*1.25) repeat(var(--w),var(--z));grid-template-rows:calc(var(--z)*1.1);gap:3px;padding:8px;border-radius:16px;background:var(--dark);box-shadow:0 8px 0 #0005;--z:min(clamp(44px,10.6vh,92px),calc((100vw - 60px)/(var(--w) + 1.3)))}.tape u{text-decoration:none;display:flex;gap:calc(var(--z)*.1);align-items:center;justify-content:flex-end;padding:0 calc(var(--z)*.14) 0 0;font-size:calc(var(--z)*.42);font-weight:800;color:#fff;line-height:1}.tape u.c{flex-direction:column;padding:0 0 calc(var(--z)*.08);gap:2px}.tape s{text-decoration:none}.tape u.ok{opacity:.32}
@@ -1367,7 +1367,7 @@ const LEVELS=[
   {t:'Дошки палуби',kind:'bridge',lo:1,ask:'Якого числа бракує?'},
   {t:'Старі бочки',kind:'scale',skin:'zbarrel',gen:'soft',lo:1,ask:'Зрівняй терези'},
   {t:'Двері кают',kind:'maze',lo:1,ask:'Які двері з відповіддю?'},
-  {t:'Поділи палубу',kind:'rect',skin:'zdeck',ask:'Обведи прямокутники. Число каже, скільки в ньому дощок'},
+  {t:'Поділи палубу',kind:'rect',skin:'zdeck',ask:'Поділи всю палубу на прямокутники. Число каже, скільки в ньому дощок'},
   {t:'Рак Клац',kind:'bclaw',lo:1,top:2,ask:'Правильна відповідь б’є по мушлі'},
   {t:'Лови іскри',kind:'pop',skin:'zspark',lo:2},
   {t:'Рубильники',kind:'square',skin:'zlever',lo:1},
@@ -1377,7 +1377,7 @@ const LEVELS=[
   {t:'Мішки борошна',kind:'scale',skin:'zsack',gen:'soft',lo:1,ask:'Зрівняй терези'},
   {t:'Сходи млина',kind:'order',lo:1},
   {t:'Пари тюльпанів',kind:'pair',skin:'ztulip',lo:2},
-  {t:'Поділи грядки',kind:'rect',skin:'zbed',ask:'Обведи грядки. Число каже, скільки в ній тюльпанів'},
+  {t:'Поділи грядки',kind:'rect',skin:'zbed',ask:'Поділи весь город на грядки. Число каже, скільки в ній тюльпанів'},
   {t:'Вихор Шалапут',kind:'bgust',lo:1,top:2,ask:'Правильна відповідь спиняє вітер'},
   {t:'Краплі дощу',kind:'pop',skin:'zdrop',lo:2},
   {t:'Дощова труба',kind:'valve',skin:'zrain',lo:2,ask:'Поверни кран із потрібним числом'},
@@ -2005,7 +2005,7 @@ const TROPHY=[
   ['Морська зірка','<path d="M40 4 51 28 76 31 57 48 63 74 40 60 17 74 23 48 4 31 29 28Z" fill="#ff8a4a" stroke="#d9541f" stroke-width="5" stroke-linejoin="round"/><g fill="#ffe0b0"><circle cx="40" cy="22" r="3.500"/><circle cx="40" cy="42" r="4.500"/><circle cx="56" cy="37" r="3"/><circle cx="24" cy="37" r="3"/><circle cx="51" cy="58" r="3"/><circle cx="29" cy="58" r="3"/></g>'],
   ['Панцир черепахи','<path d="M4 54Q8 14 40 12t36 42q-36 16-72 0Z" fill="#4fa05a"/><path d="M54 14q22 10 22 40-12 6-26 7 12-24 4-47Z" fill="#2f7a3f"/><path d="M4 54q36 18 72 0v8q-36 18-72 0Z" fill="#e8c98a"/><path d="m40 20 13 9-4 16H31l-4-16ZM27 29 12 36M53 29l15 7M31 45l-8 14M49 45l8 14" fill="none" stroke="#d8f0a0" stroke-width="4" stroke-linejoin="round"/>'],
   ['Ключ від скрині',lootKey('#2fb8b0','#b8fff2')],
-  ['Мапа човна','<path d="M6 16q10-8 18-4l32-4q12-2 18 4v52q-8 8-18 4l-32 4q-10 2-18-4Z" fill="#f3d79b" stroke="#a5703c" stroke-width="3"/><path d="M18 44q2-12 20-12 20 0 22 12-2 12-22 12-18 0-20-12ZM32 32l3-10h9l3 10M60 44l8-7v14Z" fill="none" stroke="#7a4a20" stroke-width="3.500" stroke-dasharray="5 3" stroke-linejoin="round"/><circle cx="32" cy="44" r="3.500" fill="none" stroke="#7a4a20" stroke-width="2.500"/><circle cx="45" cy="44" r="3.500" fill="none" stroke="#7a4a20" stroke-width="2.500"/>'],
+  ['Схема човна','<path d="M6 16q10-8 18-4l32-4q12-2 18 4v52q-8 8-18 4l-32 4q-10 2-18-4Z" fill="#f3d79b" stroke="#a5703c" stroke-width="3"/><path d="M18 44q2-12 20-12 20 0 22 12-2 12-22 12-18 0-20-12ZM32 32l3-10h9l3 10M60 44l8-7v14Z" fill="none" stroke="#7a4a20" stroke-width="3.500" stroke-dasharray="5 3" stroke-linejoin="round"/><circle cx="32" cy="44" r="3.500" fill="none" stroke="#7a4a20" stroke-width="2.500"/><circle cx="45" cy="44" r="3.500" fill="none" stroke="#7a4a20" stroke-width="2.500"/>'],
   ['Сталевий лист','<path d="M8 22 60 8l14 48-52 16Z" fill="#2fb0b8"/><path d="M60 8l14 48-14 4L48 11Z" fill="#187a84"/><circle cx="18" cy="28" r="5" fill="#5b6b78"/><circle cx="17" cy="27" r="2.5" fill="#d5e0e7"/><circle cx="56" cy="18" r="5" fill="#5b6b78"/><circle cx="55" cy="17" r="2.5" fill="#d5e0e7"/><circle cx="28" cy="62" r="5" fill="#5b6b78"/><circle cx="27" cy="61" r="2.5" fill="#d5e0e7"/><circle cx="64" cy="52" r="5" fill="#5b6b78"/><circle cx="63" cy="51" r="2.5" fill="#d5e0e7"/>'],
   ['Жменя заклепок','<path d="M20 30h8v16h-8z" fill="#5b6b78"/><ellipse cx="24" cy="30" rx="12" ry="8" fill="#8fa0ac"/><ellipse cx="21" cy="28" rx="5" ry="3" fill="#fff"/><path d="M50 24h8v16h-8z" fill="#5b6b78"/><ellipse cx="54" cy="24" rx="12" ry="8" fill="#8fa0ac"/><ellipse cx="51" cy="22" rx="5" ry="3" fill="#fff"/><path d="M36 46h8v16h-8z" fill="#5b6b78"/><ellipse cx="40" cy="46" rx="12" ry="8" fill="#8fa0ac"/><ellipse cx="37" cy="44" rx="5" ry="3" fill="#fff"/><path d="M16 60h8v16h-8z" fill="#5b6b78"/><ellipse cx="20" cy="60" rx="12" ry="8" fill="#8fa0ac"/><ellipse cx="17" cy="58" rx="5" ry="3" fill="#fff"/><path d="M56 58h8v16h-8z" fill="#5b6b78"/><ellipse cx="60" cy="58" rx="12" ry="8" fill="#8fa0ac"/><ellipse cx="57" cy="56" rx="5" ry="3" fill="#fff"/>'],
   ['Ліва клешня','<path d="M40 76q-6-16 2-28h14q6 14 0 28Z" fill="#5b6b78"/><path d="M48 50Q8 46 8 22 12 6 32 4 22 20 36 28 48 14 44 2q30 4 30 28 0 18-26 20Z" fill="#e5483a"/><path d="M44 2q30 4 30 28 0 18-26 20 24-22-4-48Z" fill="#a8281a"/>'],
@@ -2135,7 +2135,7 @@ const peakAt=(x,y,k,calm)=>`<g transform="translate(${x} ${y}) scale(${k})">${ca
 const F=(w,x,s,bg,b,f,snd)=>({w,x,s,bg,b,f,snd});
 const ZM='Морський змій',TELL='Оповідач',CAP='Капітан',KR='Кракен',GRAN='Дідусів лист',CRAB='Краб',PEN='Пінгвін',YET='Велетень',APE='Мавпа',WIS='Привидик',KNG='Король привидів',BOT='Робот',IRN='Залізний велет',DRA='Дракон',BLK='Чорний капітан',MUM='Мумія',REX='Тиранозавр',SPI='Павук',GRI='Грифон',BUG='Скарабей',BUM='Бум',SHK='Акула';
 // Мапа підводного човна: лише пунктир, сам човен ще треба зібрати
-const subMap=`<path d="M20 34q40-24 80-10l460-14q50-6 80 14v380q-36 26-80 12l-460 12q-50 8-80-14Z" fill="#f3d79b" stroke="#a5703c" stroke-width="8"/><path d="M60 60q30-14 60-8M600 380q-30 14-70 8" stroke="#c99b5a" stroke-width="6" fill="none"/><g transform="translate(-10 0)" fill="none" stroke="#7a4a20" stroke-width="7" stroke-dasharray="16 9" stroke-linecap="round" stroke-linejoin="round"><path d="M140 240Q150 162 300 155H420Q530 165 545 240 530 318 420 325H300Q150 318 140 240Z"/><path d="M306 155 344 92h62l38 64M368 90V48h36M145 226 84 180q-24 40 8 60-32 20-8 62l62-46M470 176q-36 64 0 128"/><circle cx="250" cy="238" r="24"/><circle cx="326" cy="238" r="24"/><circle cx="402" cy="238" r="24"/></g><path d="m556 330 26 26M582 330l-26 26" stroke="#d93228" stroke-width="11" stroke-linecap="round"/>`;
+const subMap=`<path d="M20 34q40-24 80-10l460-14q50-6 80 14v380q-36 26-80 12l-460 12q-50 8-80-14Z" fill="#f3d79b" stroke="#a5703c" stroke-width="8"/><path d="M60 60q30-14 60-8M600 380q-30 14-70 8" stroke="#c99b5a" stroke-width="6" fill="none"/><g transform="translate(-10 0)" fill="none" stroke="#7a4a20" stroke-width="7" stroke-dasharray="16 9" stroke-linecap="round" stroke-linejoin="round"><path d="M140 240Q150 162 300 155H420Q530 165 545 240 530 318 420 325H300Q150 318 140 240Z"/><path d="M306 155 344 92h62l38 64M368 90V48h36M145 226 84 180q-24 40 8 60-32 20-8 62l62-46M470 176q-36 64 0 128"/><circle cx="250" cy="238" r="24"/><circle cx="326" cy="238" r="24"/><circle cx="402" cy="238" r="24"/></g>`;
 const KEYS=['#ffc531','#7fe06a','#d07af0','#7fd0ff','#ff5a4a'];
 const keyF=(i,t)=>F(CAP,110,t,['sand','saur','gem','cloud','fort'][i],'',an(cap(10,140,210),'hop')+an(an(at(lootKey(KEYS[i],'#6b4306'),240,150,130,130,'0 0 80 80'),'sway'),'pop'),'fanfare');
 const boss6=(a,x=0,y=110,w=440)=>at(a,x,y,w,w/2,'0 0 600 300');
@@ -2335,10 +2335,10 @@ const STORY=[
   {t:'Хто стереже скриню?',f:()=>[
     F(SHK,150,'Скриня моя! Не чіпай!','under','',an(boss6(sharkArt()),'inR'),'boom'),
     F(CAP,70,'Підніму її канатом!','under','',boss6(sharkArt(),130,110,330)+an(cap(-10,190,180),'hop')+an(at(TROPHY[71][1],110,290,90,90,'0 0 80 80'),'pop',.3))]},
-  {t:'Мапа човна',f:()=>[
+  {t:'Схема човна',f:()=>[
     F(SHK,150,'Відкривай! Мені цікаво!','lagoon','',an(boss6(sharkArt(0,true)),'sway')),
     F(TELL,0,'Клац! Скриня відчинилась.','near','',at(chestOpen,100,176,240,240,'0 -8 80 80')+an(an(at(lootKey('#2fb8b0','#b8fff2'),40,90,100,100,'0 0 80 80'),'sway'),'inL')+an(at(TROPHY[76][1],150,40,150,150,'0 0 80 80'),'rise',.6)),
-    F(CAP,220,'Мапа підводного човна!','near','',an(at(subMap,0,20,440,293,'0 0 660 440'),'pop'),'fanfare'),
+    F(CAP,220,'Схема підводного човна!','near','',an(at(subMap,0,20,440,293,'0 0 660 440'),'pop'),'fanfare'),
     F(CAP,360,'Я зберу його!','lagoon','',at(subMap,0,60,290,193,'0 0 660 440')+an(cap(270,150,200),'hop'),'fanfare')]}
 ,
   {t:'Купець',f:()=>[
@@ -2962,7 +2962,7 @@ const deal=(k,ids)=>{
   };
   step(0);
 };
-/* скарби, яких бракує: їх зрідка ловить і сітка. Канат Бума (71) і мапу човна (76) дає лише пригода. Для острівних ставимо позначку, бо зірок за рівень іще немає */
+/* скарби, яких бракує: їх зрідка ловить і сітка. Канат Бума (71) і схему човна (76) дає лише пригода. Для острівних ставимо позначку, бо зірок за рівень іще немає */
 const troKey=i=>'tr'+String.fromCharCode(97+Math.floor(i/26),97+i%26),gotTro=i=>S.stars[i]>0||!!S.tried[troKey(i)];
 const missing=()=>[...CATCH.map((c,k)=>S.tried[c[0]]?null:['c',k]).filter(Boolean),...TROPHY.map((t,i)=>t&&i<76&&i!==71&&!gotTro(i)?['t',i]:null).filter(Boolean),...RELICS.map((_,k)=>S.relic[k]?null:['r',k]).filter(Boolean)];
 
@@ -3897,6 +3897,18 @@ const rectScene=q=>`<div class="panes"><div class="gr rect ${L.skin}" id="grid" 
 const sudoScene=q=>{const [pic,name]=QUADS[L.skin];return`<div class="panes"><div class="gr sudo" id="grid" style="--w:4;--h:4">${q.s.map((v,k)=>v===null?`<button class="hole" data-k="${k}" aria-label="Порожня клітинка">?</button>`:`<b data-k="${k}">${pic[v]}</b>`).join('')}</div></div><div class="picks pics">${pic.map((p,v)=>`<button data-v="${v}" aria-label="${name[v]}">${p}</button>`).join('')}</div>`};
 const tapScene=q=>{const n=q.n;return`<div class="panes"><div class="gr tape ${L.skin}" id="grid" style="--w:${n};--h:${n}"><u></u>${q.C.map((c,i)=>`<u class="c" data-c="${i}">${c.map(x=>`<s>${x}</s>`).join('')}</u>`).join('')}${q.R.map((r,i)=>`<u class="r" data-r="${i}">${r.map(x=>`<s>${x}</s>`).join('')}</u>`+[...Array(n).keys()].map(j=>{const k=i*n+j,on=q.given.includes(k);return`<button data-k="${k}" class="${on?'on':''}" ${on?'disabled':''} aria-label="Клітинка">${CELL[L.skin][+on]}</button>`}).join('')).join('')}</div></div>`};
 const gridDone=me=>{if(L===me)answer(-1,$('grid'))};
+const HAND='<svg class="hand" viewBox="0 0 60 70" aria-hidden="true"><path d="M22 6q7-5 11 3v22l14 4q8 3 7 12l-3 19H22L6 45q-3-7 4-8l9 6V12q0-4 3-6Z" fill="#fff" stroke="#12303f" stroke-width="4" stroke-linejoin="round"/></svg>';
+// Показ пальцем: на першому полі кожної гри, поки гравець не розв'язав його сам, і після двох помилок. Торкання ховає палець; завмер на 9 с — палець вертається
+const coach=(g,draw)=>{
+  const me=L,kind=L.kind;let run=0,t=0;
+  const wipe=()=>{run++;clearTimeout(t);document.querySelectorAll('.demo,.hand,.shade').forEach(e=>e.remove());document.querySelectorAll('.lit').forEach(e=>e.classList.remove('lit'))};
+  const ok=()=>L===me&&g.isConnected,show=()=>{if(!ok()||L.busy)return;wipe();const my=run;draw(()=>ok()&&my===run)},later=ms=>{clearTimeout(t);t=setTimeout(show,ms)};
+  if(!S.tried[kind])later(900);
+  return{show,hush:()=>{wipe();if(!S.tried[kind])later(9000)},done:()=>{wipe();S.tried[kind]=true}};
+};
+const handTo=(h,el,g)=>{const a=el.getBoundingClientRect(),b=g.getBoundingClientRect();h.style.left=a.left-b.left+a.width*.45+'px';h.style.top=a.top-b.top+a.height*.5+'px'};
+const newHand=g=>{const h=document.createElement('i');h.className='hand go';h.innerHTML=HAND;g.append(h);return h};
+const shade=(el,html)=>{const e=document.createElement('i');e.className='shade';e.innerHTML=html;el.append(e)};
 const GRID={
   // Тягнемо пальцем від кутка до кутка. Можна й двома торканнями. Свій прямокутник прибираємо торканням
   rect(q){
@@ -3905,6 +3917,19 @@ const GRID={
     const lay=(el,[x,y,c,d])=>{el.style.cssText=`left:${x/w*100}%;top:${y/q.h*100}%;width:${c/w*100}%;height:${d/q.h*100}%`};
     const at=e=>{const r=g.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*w),y=Math.floor((e.clientY-r.top)/r.height*q.h);return Math.max(0,Math.min(q.h-1,y))*w+Math.max(0,Math.min(w-1,x))};
     const draw=()=>{f.hidden=a===null;if(a!==null){const o=box(a,b);lay(f,o);f.firstChild.textContent=o[2]*o[3]}};
+    // Палець показує один правильний прямокутник: на першому полі, поки гравець не зрозумів, і після двох помилок. Обвести має гравець
+    const cells=([x,y,c,d])=>Array.from({length:c*d},(_,i)=>(y+Math.floor(i/c))*w+x+i%c),placed=p=>{const id=own[cells(p)[0]];return id>=0&&cells(p).every(k=>own[k]===id)&&own.filter(v=>v===id).length===p[2]*p[3]};
+    const extra=()=>{const ok=new Set(q.parts.filter(placed).map(p=>own[cells(p)[0]]));g.querySelectorAll('.box[data-id]').forEach(e=>{if(!ok.has(+e.dataset.id))e.animate([{rotate:'0deg'},{rotate:'-3deg'},{rotate:'3deg'},{rotate:'0deg'}],{duration:350,iterations:5})})};
+    const C=coach(g,async live=>{
+      const p=q.parts.filter(p=>cells(p).every(k=>own[k]<0)).sort((m,n)=>n[2]*n[3]-m[2]*m[3])[0];
+      if(!p){if(own.some(v=>v<0)){extra();note('Торкни зайвий, він зникне')}return}
+      const e=document.createElement('i');e.className='demo';e.innerHTML='<em></em>'+HAND;g.append(e);
+      while(live()){
+        for(let i=1;i<=Math.max(p[2],p[3]);i++){const c=Math.min(i,p[2]),d=Math.min(i,p[3]);lay(e,[p[0],p[1],c,d]);e.firstChild.textContent=c*d;e.style.opacity=1;await wait(i===1?700:550);if(!live())return}
+        await wait(1300);if(!live())return;e.style.opacity=0;await wait(700)}
+    });
+    // Жодне вільне число вже не має місця: зайвий прямокутник хитається
+    const stuck=()=>q.g.some((v,k)=>{if(!v||own[k]>=0)return false;for(let c=1;c<=v;c++){if(v%c)continue;const d=v/c;for(let x=Math.max(0,k%w-c+1);x<=k%w&&x+c<=w;x++)for(let y=Math.max(0,Math.floor(k/w)-d+1);y<=Math.floor(k/w)&&y+d<=q.h;y++)if(cells([x,y,c,d]).every(m=>own[m]<0&&(m===k||!q.g[m])))return false}return true});
     const end=()=>{
       if(!down)return;down=false;
       if(a===b){if(first===null){first=a;return}a=first} // перше торкання ставить куток, друге закінчує
@@ -3912,11 +3937,13 @@ const GRID={
       if(ks.length<2||ks.some(k=>own[k]>=0))return;
       const n=ks.map(k=>q.g[k]).filter(Boolean),say=`прямокутник на ${ks.length}, числа в ньому: ${n.join(' і ')||'немає'}`;
       const el=document.createElement('i');el.className='box';lay(el,o);
-      if(n.length!==1||n[0]!==ks.length){el.classList.add('no');g.append(el);setTimeout(()=>el.remove(),520);answer(say,el);return}
+      if(n.length!==1||n[0]!==ks.length){el.classList.add('no');g.append(el);setTimeout(()=>el.remove(),520);
+        const m=ks.length,few=m<5,what=L.skin==='zbed'?few?'тюльпани':'тюльпанів':few?'дошки':'дощок';
+        answer(say,el).then(()=>{if(L!==me)return;note(!n.length?'Тут немає числа':n.length>1?'Має бути одне число':`Тут ${m} ${what}, а треба ${n[0]}`);if(L.miss>1)C.show()});return}
       const id=boxes++;ks.forEach(k=>own[k]=id);el.dataset.id=id;el.style.setProperty('--c',['#ff5a4a','#2f8fe0','#2fa860','#b05ae0','#f08a1a','#12a0a8'][id%6]);g.append(el);beep([520+boxes*70,0,.09],[660+boxes*70,.07,.1]);
-      if(own.every(v=>v>=0))gridDone(me);
+      if(own.every(v=>v>=0)){C.done();gridDone(me)}else if(stuck()){extra();note('Торкни зайвий, він зникне')}
     };
-    g.onpointerdown=e=>{if(L!==me||L.busy)return;e.preventDefault();const k=at(e);if(own[k]>=0){const id=own[k];own.forEach((v,i)=>{if(v===id)own[i]=-1});g.querySelector(`[data-id="${id}"]`).remove();first=null;a=null;draw();beep([300,0,.07]);return}
+    g.onpointerdown=e=>{if(L!==me||L.busy)return;e.preventDefault();C.hush();const k=at(e);if(own[k]>=0){const id=own[k];own.forEach((v,i)=>{if(v===id)own[i]=-1});g.querySelector(`[data-id="${id}"]`).remove();first=null;a=null;draw();beep([300,0,.07]);return}
       down=true;try{g.setPointerCapture(e.pointerId)}catch{}if(first!==null){a=first;b=k}else a=b=k;draw()};
     g.onpointermove=e=>{if(!down)return;const k=at(e);if(k!==b){b=k;draw();beep([420,0,.03])}};
     g.onpointerup=end;g.onpointercancel=()=>{down=false;first=null;a=null;draw()};
@@ -3924,21 +3951,42 @@ const GRID={
   // Клітинка й картинка: у будь-якому порядку
   sudoku(q){
     const me=L,g=$('grid'),st=$('stage'),pic=QUADS[L.skin][0];let k=null,v=null,left=q.holes.length;
+    // Ряд, стовпчик чи квадрат, де бракує однієї картинки: він світиться, палець бере картинку, якої немає
+    const C=coach(g,async live=>{
+      const now=k=>g.querySelector(`.hole[data-k="${k}"]`)?null:q.g[k],units=[0,1,2,3].flatMap(i=>[SIX.filter(k=>k>>2===i),SIX.filter(k=>k%4===i),SIX.filter(k=>(k>>3)*2+(k%4>>1)===i)]);
+      const open=SIX.filter(k=>now(k)===null),u=units.find(u=>u.filter(k=>now(k)===null).length===1),k=u?u.find(k=>now(k)===null):open.find(k=>new Set(mates[k].map(now).filter(x=>x!==null)).size===3);if(k===undefined)return;
+      const el=g.children[k],b=st.querySelector(`[data-v="${q.g[k]}"]`),h=newHand(g);
+      while(live()){
+        (u||mates[k]).forEach(m=>g.children[m].classList.add('lit'));handTo(h,el,g);h.style.opacity=1;await wait(1500);if(!live())return;
+        handTo(h,b,g);b.classList.add('lit');await wait(1100);if(!live())return;
+        shade(el,pic[q.g[k]]);handTo(h,el,g);await wait(1700);if(!live())return;
+        h.style.opacity=0;el.querySelector('.shade')?.remove();b.classList.remove('lit');await wait(700)}
+    });
     const mark=()=>{for(const e of g.children){const m=+e.dataset.k;e.classList.toggle('sel',m===k);e.classList.toggle('hl',k!==null&&m!==k&&mates[k].includes(m))}st.querySelectorAll('[data-v]').forEach(e=>e.classList.toggle('sel',+e.dataset.v===v))};
     const go=()=>{
       mark();if(k===null||v===null)return;const el=g.children[k];
-      if(q.g[k]!==v){const x=v;v=null;mark();answer(`${QUADS[L.skin][1][x]} у клітинку ${(k>>2)+1}-${k%4+1}`,el);return}
-      const b=document.createElement('b');b.dataset.k=k;b.className='won';b.innerHTML=pic[v];el.replaceWith(b);k=v=null;mark();beep([620,0,.08],[820,.07,.1]);if(!--left)gridDone(me)};
-    st.querySelector('.panes').onclick=e=>{const b=e.target.closest('.hole');if(!b||L!==me||L.busy)return;k=+b.dataset.k===k?null:+b.dataset.k;go()};
-    st.querySelector('.picks').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||L!==me||L.busy)return;e.stopPropagation();v=+b.dataset.v===v?null:+b.dataset.v;go()};
+      if(q.g[k]!==v){const x=v;v=null;mark();answer(`${QUADS[L.skin][1][x]} у клітинку ${(k>>2)+1}-${k%4+1}`,el).then(()=>{if(L===me&&L.miss>1)C.show()});return}
+      const b=document.createElement('b');b.dataset.k=k;b.className='won';b.innerHTML=pic[v];el.replaceWith(b);k=v=null;mark();beep([620,0,.08],[820,.07,.1]);if(!--left){C.done();gridDone(me)}};
+    st.querySelector('.panes').onclick=e=>{const b=e.target.closest('.hole');if(!b||L!==me||L.busy)return;C.hush();k=+b.dataset.k===k?null:+b.dataset.k;go()};
+    st.querySelector('.picks').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||L!==me||L.busy)return;e.stopPropagation();C.hush();v=+b.dataset.v===v?null:+b.dataset.v;go()};
   },
   // Торкаємо клітинки, які треба зафарбувати. Готові рядки гаснуть
   tapestry(q){
     const me=L,g=$('grid'),n=q.n,on=q.p.map((_,k)=>q.given.includes(k));let left=q.need;
+    // Рядок, де місце зірок зрозуміле одразу: світиться його число, палець торкає клітинки одну за одною
+    const C=coach(g,async live=>{
+      const all=[...Array(n).keys()],line=(s,i)=>{const at=all.map(j=>s==='r'?i*n+j:j*n+i),v=LINES[n].filter(l=>String(runsOf(l))===String(q[s==='r'?'R':'C'][i])&&at.every((k,j)=>!on[k]||l[j]));return{s,i,v:v.length,todo:at.filter((k,j)=>!on[k]&&v.every(l=>l[j]))}};
+      const b=['r','c'].flatMap(s=>all.map(i=>line(s,i))).filter(x=>x.todo.length).sort((x,y)=>(x.v>1)-(y.v>1)||y.todo.length-x.todo.length)[0];if(!b)return;
+      const u=g.querySelector(`[data-${b.s}="${b.i}"]`),h=newHand(g);
+      while(live()){
+        u.classList.add('lit');handTo(h,u,g);h.style.opacity=1;await wait(1500);if(!live())return;
+        for(const k of b.todo){const el=g.querySelector(`button[data-k="${k}"]`);handTo(h,el,g);await wait(600);if(!live())return;shade(el,CELL[L.skin][1]);await wait(350);if(!live())return}
+        await wait(1500);if(!live())return;h.style.opacity=0;g.querySelectorAll('.shade').forEach(e=>e.remove());await wait(700)}
+    });
     const dim=()=>{for(let i=0;i<n;i++){g.querySelector(`[data-r="${i}"]`).classList.toggle('ok',q.p.every((v,k)=>Math.floor(k/n)!==i||!v||on[k]));g.querySelector(`[data-c="${i}"]`).classList.toggle('ok',q.p.every((v,k)=>k%n!==i||!v||on[k]))}};dim();
-    g.onclick=e=>{const b=e.target.closest('button');if(!b||L!==me||L.busy)return;const k=+b.dataset.k;b.disabled=true;
-      if(!q.p[k]){b.classList.add('x');answer(`зайва клітинка ${Math.floor(k/n)+1}-${k%n+1}`,b);return}
-      on[k]=true;b.classList.add('on');b.innerHTML=CELL[L.skin][1];dim();beep([560+(q.need-left)*50,0,.08]);if(!--left)gridDone(me)};
+    g.onclick=e=>{const b=e.target.closest('button');if(!b||L!==me||L.busy)return;C.hush();const k=+b.dataset.k;b.disabled=true;
+      if(!q.p[k]){b.classList.add('x');answer(`зайва клітинка ${Math.floor(k/n)+1}-${k%n+1}`,b).then(()=>{if(L===me&&L.miss>1)C.show()});return}
+      on[k]=true;b.classList.add('on');b.innerHTML=CELL[L.skin][1];dim();beep([560+(q.need-left)*50,0,.08]);if(!--left){C.done();gridDone(me)}};
   }
 };
 const card=(t,j)=>{const f=BEAST[L.skin];return f?`<button class="art ${L.skin}" data-m="${j}"><svg viewBox="0 0 120 120" aria-hidden="true">${f(j)}</svg><span>${t}</span></button>`:`<button data-m="${j}"><span>${t}</span></button>`};
