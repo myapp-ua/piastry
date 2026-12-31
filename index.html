@@ -375,6 +375,7 @@ dialog .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-t
 .lava #story{background:linear-gradient(#2a1833,#b5452c 74%)}.lava #story.core{background:linear-gradient(#1c0f14,#7a2415)}.lava #story.emb{background:radial-gradient(circle at 50% 38%,#c2431b,#2a0f12 76%)}
 .lava #say{background:#1e1312;border-radius:8px;box-shadow:inset 0 0 0 2px #ff7a35}.lava #say::before{border-bottom-color:#ff7a35}.lava #who{color:#ffb52e}.lava #dots i{background:#5a3f39}.lava #dots i.on{background:#ffb52e}
 /* відкрите море: корабель пливе за пальцем */
+#under{position:fixed;inset:0;z-index:30;background:linear-gradient(#1d7f9c,#06283f);color:#fff4d8;display:grid;place-content:center;justify-items:center;gap:16px;font-size:26px;font-weight:800;text-align:center}#under p{margin:0}#under iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .5s}#under iframe.on{opacity:1}
 #deep{position:relative;height:100%;overflow:hidden;background:#1597a8}
 #bay{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
 #bayW{position:absolute;left:0;top:0;width:2200px;height:1500px;transform-origin:0 0;will-change:transform;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='170' fill='none' stroke='%2362cfd2' stroke-width='4' stroke-linecap='round' opacity='.55'%3E%3Cpath d='M20 40q10-11 20 0t20 0 20 0M150 95q10-11 20 0t20 0M70 145q10-11 20 0t20 0 20 0M205 25q8-9 16 0t16 0'/%3E%3C/svg%3E"),radial-gradient(ellipse at 50% 50%,#23b3bd,#1290a2 60%,#0b7288)}
@@ -707,6 +708,8 @@ button.rank{min-height:44px;text-align:left}[data-shop] svg{display:none}#deep [
   </header>
   <div id="chart"><div id="seaM"></div></div>
 </main>
+
+<div id="under" hidden></div>
 
 <main id="deep" hidden>
   <div id="bay"><div id="bayW"></div><div id="aim" hidden><svg viewBox="0 0 52 52" aria-hidden="true"><path d="M50 26 20 8l7 18-7 18Z" fill="#ffc531" stroke="#12303f" stroke-width="3" stroke-linejoin="round"/></svg></div></div>
@@ -1237,12 +1240,17 @@ const mixDays=(a,b)=>fitDays(mixStat(a,b));
 const mixHard=(a=[],b=[])=>[...new Set([...a,...b])].sort().slice(-30);
 // Увесь запис теж має межу (у базі 200 000 знаків, це близько року щоденної гри): якщо не вміщується, відкидаємо найдавніші дні
 const SAVE_MAX=190000,fitSave=o=>{const ks=Object.keys(o.days).sort((a,b)=>a.slice(-6)<b.slice(-6)?-1:a.slice(-6)>b.slice(-6)?1:a<b?-1:1);while(ks.length>1&&JSON.stringify(o).length>SAVE_MAX)delete o.days[ks.shift()];return o};
-const cloudPart=s=>fitSave({lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),days:mixDays(s.days),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],mix:cleanMix(s.mix),d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
+// Підводний світ: p — поступ у п'яти глибинах (місць × 5 + завдань), f — чи стоїть головне покращення. Краплини світла мають свою книгу earn/paid, окрему від піастрів
+const cleanSea=o=>{o=o&&typeof o==='object'?o:{};const p=pad(Array.isArray(o.p)?o.p:[],5,0).map(v=>num(v,25)),f=pad(Array.isArray(o.f)?o.f:[],5,0).map((v,i)=>v&&p[i]===25?1:0);let deep=0;while(deep<4&&f[deep])deep++;
+  for(let i=deep+1;i<5;i++)p[i]=f[i]=0;
+  return{dive:o.dive?1:0,d:Math.min(deep,num(o.d,4)),p,f,seen:Object.fromEntries(obj(o.seen).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)&&v).map(([k])=>k).sort().slice(0,150).map(k=>[k,1])),earn:most(purseOf(o.earn,/^[a-z0-9]{1,12}$/),{}),paid:most(purseOf(o.paid,/^[a-z]{1,12}$/),{}),off:[...new Set((Array.isArray(o.off)?o.off:[]).filter(k=>/^[a-z]{1,12}$/.test(k)))].sort().slice(0,40)}};
+const mixSea=(x,y)=>{x=cleanSea(x);y=cleanSea(y);return cleanSea({dive:x.dive||y.dive,d:x.d,p:x.p.map((v,i)=>Math.max(v,y.p[i])),f:x.f.map((v,i)=>v||y.f[i]),seen:{...x.seen,...y.seen},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid),off:[...x.off,...y.off.filter(k=>!(x.paid[k]>0))]})}; // x новіший
+const cloudPart=s=>fitSave({sea:cleanSea(s.sea),lv0:s.lv0,wins:most(s.wins,{}),relic:[...s.relic],stat:mixStat(s.stat),days:mixDays(s.days),hard:mixHard(s.hard),slow:mixHard(s.slow),v:2,era:s.era,at:s.at,stars:[...s.stars],own:[...s.own],on:[...s.on],mix:cleanMix(s.mix),d:[...s.d],seen:[...s.seen],tried:Object.fromEntries(Object.keys(s.tried).filter(k=>s.tried[k]).sort().map(k=>[k,true])),earn:most(s.earn,{}),paid:most(s.paid,{})});
 const mergeSaves=(a,b)=>{
   if(!b)return a;const stat=mixStat(a.stat,b.stat),days=mixDays(a.days,b.days),hard=mixHard(a.hard,b.hard),slow=mixHard(a.slow,b.slow);if(a.era!==b.era)return cloudPart({...(a.era>b.era?a:b),stat,days,hard,slow}); // «почати спочатку» перемагає старий прогрес
   const [x,y]=a.at>b.at||a.at===b.at&&JSON.stringify(a)>=JSON.stringify(b)?[a,b]:[b,a]; // x новіший
   const own=x.own.map((o,i)=>o||y.own[i]);
-  return cloudPart({lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,days,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),mix:{...y.mix,...x.mix},d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
+  return cloudPart({sea:mixSea(x.sea,y.sea),lv0:Math.max(x.lv0,y.lv0),wins:most(x.wins,y.wins),relic:x.relic.map((v,i)=>v||y.relic[i]),stat,days,hard,slow,era:x.era,at:x.at,stars:x.stars.map((v,i)=>Math.max(v,y.stars[i])),own,on:own.map((o,i)=>o&&(x.own[i]?x.on[i]:y.on[i])),mix:{...y.mix,...x.mix},d:x.d,seen:x.seen.map((v,i)=>v||y.seen[i]),tried:{...x.tried,...y.tried},earn:most(x.earn,y.earn),paid:most(x.paid,y.paid)});
 };
 // Дані з інтернету чи старої версії: беремо лише те, що має правильний вигляд
 const num=(v,max)=>Number.isFinite(v)?Math.max(0,Math.min(max,Math.floor(v))):0;
@@ -1251,7 +1259,7 @@ const obj=o=>o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o):[];
 const cleanStat=(o,re=/^d[a-z0-9]{1,8}$/,most=12)=>Object.fromEntries(obj(o).filter(([d])=>re.test(d)).slice(-most).map(([d,t])=>[d,Object.fromEntries(obj(t).filter(([k,v])=>/^[a-z0-9]{1,12}$/.test(k)&&Array.isArray(v)).slice(0,360).map(([k,v])=>[k,pad(v,4,0).map(x=>num(x,1e6))]))]));
 const cleanDays=o=>cleanStat(o,/^d[a-z0-9]{1,8}-\d{6}$/,1200);
 const cleanHard=a=>(Array.isArray(a)?a:[]).filter(x=>/^\d{8}\|[^<>|]{1,80}\|[^<>|]{0,12}$/.test(x)).slice(-30);
-const cleanSave=s=>cloudPart({lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),mix:s.mix,d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,300).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
+const cleanSave=s=>cloudPart({sea:s.sea,lv0:num(s.lv0,20)||oldStart({stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/)}),wins:purseOf(s.wins,/^[a-z0-9]{1,12}$/),relic:pad(s.relic,NR,false).map(Boolean),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),era:num(s.era,1e6),at:num(s.at,1e15),stars:pad(s.stars,NL,0).map(v=>num(v,3)),own:pad(s.own,NI,false).map(Boolean),on:pad(s.on,NI,false).map(Boolean),mix:s.mix,d:pad(s.d,ND,0).map(v=>num(v,6)),seen:pad(s.seen,NS,false).map(Boolean),tried:Object.fromEntries(obj(s.tried).filter(([k,v])=>/^[a-z]{1,12}$/.test(k)&&v).slice(0,300).map(([k])=>[k,true])),earn:purseOf(s.earn,/^[a-z0-9]{1,12}$/),paid:purseOf(s.paid,/^[a-z]{1,12}$/)});
 // ---- логіка на клітинках: три ігри, у кожному завданні рівно один розв'язок ----
 // Поділ на прямокутники: число каже, скільки клітинок у його прямокутнику. Рахуємо розв'язки, доки не знайдемо другий
 const rectWays=(w,h,g)=>{
@@ -1503,7 +1511,7 @@ const ITEMS=[
 
 /* збереження */
 const KEY='ostriv-piastriv-1';
-const fresh=()=>({coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},days:{},hard:[],slow:[],mix:{}});
+const fresh=()=>({sea:cleanSea(),coins:0,stars:Array(NL).fill(0),own:Array(NI).fill(false),on:Array(NI).fill(false),d:Array(ND).fill(0),v:2,lv0:3,wins:{},relic:Array(NR).fill(false),seen:Array(NS).fill(false),mute:false,isle:0,tried:{},last:Array(ND).fill([]),earn:{},paid:{},era:0,at:0,stat:{},days:{},hard:[],slow:[],mix:{}});
 let S=fresh();
 // quiet: зміна прийшла з інтернету, надсилати її назад не треба
 const save=quiet=>{if(!quiet)S.at=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
@@ -2584,7 +2592,7 @@ const lvOf=it=>it.lv&&rookie()?S.lv0+STEP*ITEM_AT[it.id]:it.lv||0; // з яко�
 const dockOpen=()=>!rookie()||seaOpen(); // корабель у крамниці — разом із морем
 const BIG_NEWS={foes:'У морі ворожі кораблі! ',fit:'Тепер став деталі сам! ',dealer:'У море приплив купець! '};
 let shopFrom='map';const openShop=t=>{if(screen!=='shop')shopFrom=screen;if(t)tab=t;if(!dockOpen())tab='C';go('shop')};
-const go=s=>{if(s==='map'&&landed(S.isle))s='ocean';screen=s;document.body.className=['intro','ocean','deep'].includes(s)||s==='shop'&&shopFrom!=='map'||s==='level'&&L?.kind==='duel'?'':THEME[S.isle];for(const id of['intro','ocean','deep','map','level','shop','story'])$(id).hidden=id!==s;if(s!=='intro')clearInterval(moodT);if(s==='ocean')page=pageOf();drawMute();scrollTo(0,0);({map:drawMap,shop:drawShop,intro:drawIntro,ocean:drawWorld,deep:drawDeep})[s]?.();purse()};
+const go=s=>{if(s==='map'&&landed(S.isle))s='ocean';screen=s;document.body.className=['intro','ocean','deep','under'].includes(s)||s==='shop'&&shopFrom!=='map'||s==='level'&&L?.kind==='duel'?'':THEME[S.isle];for(const id of['intro','ocean','deep','map','level','shop','story','under'])$(id).hidden=id!==s;if(s!=='intro')clearInterval(moodT);if(s==='ocean')page=pageOf();drawMute();scrollTo(0,0);({map:drawMap,shop:drawShop,intro:drawIntro,ocean:drawWorld,deep:drawDeep})[s]?.();purse()};
 const purse=()=>document.querySelectorAll('[data-coins]').forEach(e=>{e.innerHTML=coin+`<span>${S.coins}</span>`;e.setAttribute('aria-label',`${S.coins} ${word(S.coins)}`)});
 const drawMute=()=>document.querySelectorAll('[data-mute]').forEach(b=>{
   b.innerHTML=`<svg width="28" height="28" viewBox="0 0 28 28"><path d="M3 10h5l7-6v20l-7-6H3z" fill="#12303f"/><path d="${S.mute?'m19 10 7 8m0-8-7 8':'M19 9q4 5 0 10M23 6q6 8 0 16'}" fill="none" stroke="#12303f" stroke-width="3" stroke-linecap="round"/></svg>`;
@@ -2752,7 +2760,7 @@ ${f.i.map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${f.k})">${MINI[f
   +f.i.map((p,j)=>{const i=from+j,on=isleOpen(i),[a,b]=ISLES[i];return[i,p,HARBOR[i],landed(i)?`Пройдено ${star(true)}${got(a,b)}`:on?`${star(true)}${got(a,b)} з ${(b-a)*3}`:isleOpen(i-1)?`Спершу: ${HARBOR[i-1]}`:'Ще закрито',canLand(i),on&&goal>=0&&isleOf(goal)===i]}).concat([[ISLES.length,f.s,'Відкрите море',open?`Твій рівень: ${rank()}`:'Спершу здолай кракена',open,false]])
     .map(([i,[x,y],t,sub,on,now])=>`<button class="isl ${now?'now':''} ${ISLES[i]&&landed(i)?'fin':''}" data-w="${i}" ${on?'':'disabled'} style="left:${x/f.w*100}%;top:${y/f.h*100}%"><b>${t}<small>${sub}</small>${now&&opens().length?`<em>Рівень ${rank()+STEP}: ${prize(3)}</em>`:''}</b></button>`).join('')
     +(page?`<button class="btn pg" data-pg="${page-1}">← Старі острови</button>`:'')+(page<3&&isleOpen((page+1)*PAGE2+1)?`<button class="btn pg nx" data-pg="${page+1}">Нові острови →</button>`:'')
-    +(sub?`<button class="subm ${todo?'go':''}" data-sub="1" style="${(p=>`left:${p[0]}%;top:${p[1]}%;width:${p[2]}%`)(f.w>f.h?page>2?[58,30,36]:[52,9,19]:page>2?[60,24,56]:[72,6,25])}" aria-label="Підводний човен"><svg viewBox="30 5 650 400">${subArt(subHas)}</svg>${todo?`<b>Збирай!</b>`:''}</button>`:'');
+    +(sub?`<button class="subm ${todo||subDone()&&!S.sea.dive?'go':''}" data-sub="1" style="${(p=>`left:${p[0]}%;top:${p[1]}%;width:${p[2]}%`)(f.w>f.h?page>2?[58,30,36]:[52,9,19]:page>2?[60,24,56]:[72,6,25])}" aria-label="Підводний човен"><svg viewBox="30 5 650 400">${subArt(subHas)}</svg>${todo?`<b>Збирай!</b>`:subDone()?'<b>Пірнай!</b>':''}</button>`:'');
   const at0=Math.max(0,Math.min(f.i.length-1,S.isle-from));placeShip(...dockAt(f,at0),f.i[at0][0]>f.w*.7);
 };
 // Пливемо пунктиром до острова і сходимо на берег
@@ -2789,6 +2797,19 @@ const learn=(ok,val,c=L)=>{
   if(timed&&sec>=15&&(n<4&&!grid||n>3&&sec>=t/n*1.5))S.slow=[...S.slow,`${now}|${said(c.q)}|${sec}${ok?'+':'-'}`].slice(-30);
   const mark=[ok?1:0,ok?0:1,timed?sec:0,timed?1:0];tally(c.q.tp,mark);if(ok&&timed)pace(c.q,sec);if(FIGHT_KINDS.includes(c.kind))tally('fight',mark); // fight: ті самі приклади, але окремо для боїв
   if(!ok)S.hard=[...S.hard,`${now}|${said(c.q)}|${c.q.cards&&c.q.cards[val]?show(c.q.cards[val]):c.q.nums7?c.q.nums7[val]:val}`].slice(-30);
+};
+
+/* Підводний світ — окремі сторінки spusk.html і pidvoda.html у рамці поверх гри. SEA_LINK — місток: сторінка бере звідси поступ,
+   усю статистику й добір прикладів і сюди ж повертає відповіді. Тому збереження, вхід і сторінка тата в них спільні */
+const dive=()=>{
+  const box=$('under'),era=S.era;let here=false,timer;
+  const out=()=>{clearTimeout(timer);window.SEA_LINK=null;box.innerHTML='';save();soon();go('ocean')},fail=()=>{clearTimeout(timer);box.innerHTML='<p>Потрібен інтернет</p><button class="btn go">На корабель</button>';box.lastChild.onclick=out};
+  const open=src=>{here=false;clearTimeout(timer);box.innerHTML='<p>Пірнаємо…</p>';const f=document.createElement('iframe');f.title='Підводний світ';f.allow='autoplay';f.onload=()=>{if(!here)fail()};f.src=src;box.append(f);timer=setTimeout(fail,25000)};
+  window.SEA_LINK={dev:DEV,here(){here=true},ready(){clearTimeout(timer);const f=box.querySelector('iframe');f?.classList.add('on');f?.contentWindow.focus()},exit:out,next(){open('pidvoda.html')},dived(){S.sea.dive=1;save();soon()},
+    get:()=>S.sea,put(o){if(era===S.era){S.sea=mixSea(o,S.sea);save();soon()}},stat:()=>S.stat,days:()=>S.days,day:()=>dayKey(),mute:()=>S.mute,setMute(m){S.mute=!!m;save()},ship:()=>myShip(),
+    ex(def,step){const q=withMix(mixPlan(S.stat,S.days),step,()=>anyE(def));return{t:show(q.e),r:calc(q.e),tp:q.k+(q.e.op==='+'?'p':'m')}},
+    learn(o){learn(o.ok,o.val,{q:{tp:o.tp,text:o.text},t0:performance.now()-o.sec*1000,kind:o.fight?'duel':'dive'});save();soon()},logic(k,miss){tally('x'+k,[1,Math.min(20,miss),0,0]);save()}};
+  beep([392,0,.12],[523,.1,.12],[659,.2,.2]);open(S.sea.dive?'pidvoda.html':'spusk.html');go('under');
 };
 
 /* відкрите море: вільне плавання, вороги й знахідки. Q — стан моря, поки ми в ньому */
@@ -4330,7 +4351,7 @@ $('quit').onclick=home;$('leave').onclick=()=>{if(shopFrom==='deep'&&Q)Q.safe=5;
 document.querySelectorAll('[data-mute]').forEach(b=>b.onclick=()=>{S.mute=!S.mute;save();drawMute();good()});
 $('play').onclick=()=>{fanfare();go('ocean')};$('intro').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))fire(e.clientX,e.clientY)});
 const subOff=()=>{const f=SB?.then;SB=null;$('subD').open&&$('subD').close();$('subS').classList.remove('sail');$('subD').classList.remove('sc','see');$('subL').innerHTML='';f?.()};$('subX').onclick=()=>subOff();$('subD').onclose=()=>{$('subD').open||subOff()};
-$('toWorld').onclick=()=>go('ocean');$('seaM').onclick=e=>{if(e.target.closest('[data-sub]')){if(!voyaging){const p=subTodo();p?subOpen(p,()=>drawWorld()):subShow()}return}const pg=e.target.closest('[data-pg]');if(pg){if(!voyaging){page=+pg.dataset.pg;beep([440,0,.08],[587,.07,.12]);drawWorld()}return}const b=e.target.closest('[data-w]');if(b&&!b.disabled)voyage(+b.dataset.w)};
+$('toWorld').onclick=()=>go('ocean');$('seaM').onclick=e=>{if(e.target.closest('[data-sub]')){if(!voyaging){const p=subTodo();p?subOpen(p,()=>drawWorld()):subDone()?dive():subShow()}return}const pg=e.target.closest('[data-pg]');if(pg){if(!voyaging){page=+pg.dataset.pg;beep([440,0,.08],[587,.07,.12]);drawWorld()}return}const b=e.target.closest('[data-w]');if(b&&!b.disabled)voyage(+b.dataset.w)};
 $('again').onclick=()=>{const i=L.i;$('win').close();start(i)};
 $('onward').onclick=()=>{$('win').close();home()};
 $('win').onclose=()=>{if(L?.won)home()}; // закрили клавішею Escape
@@ -4355,7 +4376,7 @@ addEventListener('online',()=>sync());document.addEventListener('visibilitychang
 const openCode=()=>{$('codeIn').disabled=$('codeOk').hidden=!!U;$('code').textContent=encode(S);$('codeMsg').textContent='';$('codeIn').value='';$('wipe').textContent='Почати гру спочатку';$('codeD').showModal()};
 $('codeX').onclick=()=>$('codeD').close();
 const load=()=>{const r=decode($('codeIn').value);if(!r){$('codeMsg').textContent='Код не підходить. Перевір кожен знак.';oops();return}
-  S=ledger({...fresh(),...r,tried:Object.fromEntries(SUBL.filter(p=>r.stars[p[2]]>0).map(p=>[subKey(p[0]),true])),era:S.era,stat:S.stat,days:S.days,hard:S.hard,slow:S.slow,seen:pad([r.stars[0]>0,...r.stars.slice(0,5).map(x=>x>0),...[5,5,6,7,8,9,10].map(i=>r.stars[i]>0),false,r.stars[11]>0,r.stars[15]>0,r.stars[15]>0,...[3,4,5,6,7,8,9,10,11,12,13,14].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)]),false,...[15,16,17,18,19,20,21,22,23,24].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)])],NS,false),mute:S.mute});save();$('codeD').close();go('map');fanfare()};
+  S=ledger({...fresh(),...r,sea:S.sea,tried:Object.fromEntries(SUBL.filter(p=>r.stars[p[2]]>0).map(p=>[subKey(p[0]),true])),era:S.era,stat:S.stat,days:S.days,hard:S.hard,slow:S.slow,seen:pad([r.stars[0]>0,...r.stars.slice(0,5).map(x=>x>0),...[5,5,6,7,8,9,10].map(i=>r.stars[i]>0),false,r.stars[11]>0,r.stars[15]>0,r.stars[15]>0,...[3,4,5,6,7,8,9,10,11,12,13,14].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)]),false,...[15,16,17,18,19,20,21,22,23,24].flatMap(k=>[r.stars[ISLES[k][0]]>0,isleDone(r,k),isleDone(r,k)])],NS,false),mute:S.mute});save();$('codeD').close();go('map');fanfare()};
 $('codeOk').onclick=load;
 $('codeIn').onkeydown=e=>{if(e.key==='Enter')load()};
 $('wipe').onclick=()=>{if($('wipe').textContent.startsWith('Почати')){$('wipe').textContent=U?'Стерти все на ВСІХ пристроях? Натисни ще раз':'Точно стерти піастри й речі? Натисни ще раз';return}S={...fresh(),mute:S.mute,era:S.era+1,stat:S.stat,days:S.days,hard:S.hard,slow:S.slow};save();soon();$('codeD').close();go('map')};
@@ -4375,7 +4396,7 @@ matchMedia('(orientation:portrait)').addEventListener('change',()=>{if(screen===
 const boot=d=>{
   // Старі збереження (5 рівнів, 5 речей) доповнюємо нулями: зароблене лишається
   try{const s=d?.S||JSON.parse(localStorage.getItem(KEY));if(s?.stars?.length>=5){
-    S={...fresh(),...s,stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),mix:cleanMix(s.mix)};
+    S={...fresh(),...s,sea:cleanSea(s.sea),stars:pad(s.stars,NL,0),own:pad(s.own,NI,false),on:pad(s.on,NI,false),seen:pad(s.seen,NS,false),d:s.v===2?pad(s.d,ND,0):Array(ND).fill(0),v:2,wins:{...s.wins},relic:pad(s.relic,NR,false),tried:{...s.tried},last:pad(s.last,ND,[]),stat:cleanStat(s.stat),days:cleanDays(s.days),hard:cleanHard(s.hard),slow:cleanHard(s.slow),mix:cleanMix(s.mix)};
     S.lv0=num(s.lv0,20)||oldStart(S);if(!s.earn)ledger(S);recount();
     if(!isleOpen(S.isle))S.isle=0;
   }}catch{}
