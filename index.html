@@ -873,20 +873,26 @@ const SHARE=[{w:.2,s:.5,e:.3},{w:.3,s:.5,t:.1,e:.1},{w:.3,s:.4,t:.25,e:.05}]; //
 const gentle=(k,p)=>{let e,i=0;do e=kinds[k](p);while(/^(over|cross)$/.test(k)&&(p?e.a%10+e.b-10:e.b-e.a%10)>3&&i++<60);return e};
 // Приклад для гри: за набором гравця, а якщо для ролі нічого немає, то звичайний def
 const anyE=def=>{
+  const back=MIX?Object.keys(MIX.role).filter(k=>MIX.role[k]==='r'):[]; // r: освоєне, яке тиждень відпочивало
+  if(back.length&&Math.random()<REST.share){const c=pick(back),k=c.slice(0,-1);return{k,e:kinds[k](c.endsWith('p'))}}
   if(MIX){let x=Math.random();const g=SHARE[Math.min(2,MIX.step)],z=Object.keys(g).find(k=>(x-=g[k])<0)||'s',own=Object.keys(MIX.role).filter(k=>MIX.role[k]===z&&LADDER.includes(k.slice(0,-1)));
     if(own.length){const c=pick(own),k=c.slice(0,-1),p=c.endsWith('p');return{k,e:z==='w'&&MIX.step<2?gentle(k,p):kinds[k](p)}}}
-  return{k:def,e:kinds[def](Math.random()<.5)};
+  // Освоєне відпочиває й тут: беремо інший знак або те, що зараз тренуємо
+  const free=[true,false].filter(p=>!MIX?.rest?.includes(def+(p?'p':'m'))),s=MIX?Object.keys(MIX.role).filter(k=>MIX.role[k]==='s'):[];
+  if(!free.length&&s.length){const c=pick(s),k=c.slice(0,-1);return{k,e:kinds[k](c.endsWith('p'))}}
+  return{k:def,e:kinds[def](free.length===1?free[0]:Math.random()<.5)};
 };
 const LADDER=['ten','teen','over','unit','tens','hop','cross','two'];
 const PLAN={min:8,half:20,same:4,ease:3,turn:.15}; // min: від скількох завдань робимо висновок; half: через стільки нових завдань стара відповідь важить удвічі менше; turn: яка зміна вже є динамікою
 const LOGIC=/^(bridge|crab|ford|runes|pop|pair|pay|order|match|square|spy|latin|signs|rect|sudoku|tapestry)$/,NOTASK=/^(lv\d*|sea|fight|q[sl][pm][ab]|x[a-z]+)$/;
 // Уся історія гравця: дні від найновішого до найдавнішого, а все, що було до запису по днях, одним куском у кінці
-const history=(stat,days)=>{
+const past=(stat,days)=>{
   const add=(o,k,v,z=1)=>{const c=o[k]??=[0,0,0,0];v.forEach((x,i)=>c[i]=Math.max(0,c[i]+z*x))},all={},by={};
   for(const t of Object.values(stat))for(const[k,v]of Object.entries(t))if(!NOTASK.test(k))add(all,k.replace(/\d+$/,''),v);
   for(const[d,t]of Object.entries(days))for(const[k,v]of Object.entries(t))if(!NOTASK.test(k)){const n=k.replace(/\d+$/,'');add(by[d.slice(-6)]??={},n,v);add(all,n,v,-1)}
-  return[...Object.keys(by).sort().reverse().map(d=>by[d]),all];
+  return{by,all};
 };
+const history=(stat,days)=>{const{by,all}=past(stat,days);return[...Object.keys(by).sort().reverse().map(d=>by[d]),all]};
 // Висновок про кожен вид: weak важко, same виходить, easy легко, slow правильно, але довго, few замало даних
 const judge=parts=>{
   const names=[...new Set(parts.flatMap(o=>Object.keys(o)))],o={};let sec=0,m=0;for(const x of parts)for(const v of Object.values(x)){sec+=v[2];m+=v[3]}
@@ -898,7 +904,7 @@ const judge=parts=>{
     // Динаміка: старі помилки не тримають у важких, а свіжий спад не ховається за старими успіхами
     if(is==='weak'&&turn>=PLAN.turn&&now>=.8)is='same';
     if(is!=='few'&&turn<=-PLAN.turn)is=now<.7?'weak':is==='easy'||is==='slow'?'same':is;
-    o[k]={n,p,now,turn,is};
+    o[k]={n,p,now,turn,is,sec:T?t/T:0};
   }
   return o;
 };
@@ -915,6 +921,40 @@ const mixPlan=(stat,days)=>{
   }
   for(const k of Object.keys(o))if(!sums.includes(k)&&/^(weak|easy)$/.test(of(k)))role[k]=of(k)==='weak'?'w':'u';
   return role;
+};
+// ---- чи не забув ----
+// Освоєне (90% і до 12 секунд на 20 і більше завданнях) відпочиває. Через тиждень гра сама підкидає кілька таких: чотири з п'яти правильно — справді освоєне, менше — вертається в тренування.
+// Усе рахуємо з днів, окремо нічого не зберігаємо, тож на всіх пристроях однаково
+const REST={days:7,tries:5,pass:.8,share:.2,min:20,sec:12,most:2,play:3}; // play: скільки прикладів за день — уже тренування, а не випадковість
+const dayNo=d=>Date.UTC(2000+ +d.slice(0,2),d.slice(2,4)-1,+d.slice(4,6))/864e5;
+const review=(stat,days,today)=>{
+  const{by,all}=past(stat,days),ds=Object.keys(by).sort(),now=dayNo(today),o={},memo={};
+  const upTo=n=>memo[n]??=judge([...ds.slice(0,n).reverse().map(d=>by[d]),all]),firm=(n,k)=>{const j=upTo(n)[k];return!!j&&j.n>=REST.min&&/^(easy|slow)$/.test(j.is)&&j.sec>0&&j.sec<=REST.sec};
+  for(const k of LADDER.flatMap(x=>[x+'p',x+'m'])){
+    let last=all[k]&&all[k][0]+all[k][1]>0&&ds.length?dayNo(ds[0])-1:null,test=null;
+    const open=()=>test&&test.n<REST.tries;
+    ds.forEach((d,i)=>{const v=by[d][k],n=v?v[0]+v[1]:0;if(!n)return;const t=dayNo(d);
+      if(last!==null&&t-last>=REST.days&&!open())test=firm(i,k)?{ok:0,n:0}:null;
+      if(test){test.ok+=v[0];test.n+=n}
+      if(n>=REST.play||last===null||test&&!open())last=t});
+    if(last===null)continue;
+    const good=test&&!open()&&test.ok/test.n>=REST.pass;
+    if(open())o[k]='back';else if(test&&!good)o[k]='lost';
+    else if(firm(ds.length,k))o[k]=now-last>=REST.days?'back':good?'solid':'rest';
+    if(o[k]==='back')o[k+'#']=now-last;
+  }
+  return o;
+};
+// Набір на сьогодні: освоєне прибираємо, забуте вертаємо. Щось легке для перепочинку після помилок і щось для тренування лишається завжди
+const today=(role,rv)=>{
+  const o={...role},sums=Object.keys(rv).filter(k=>!k.endsWith('#')),is=x=>sums.filter(k=>rv[k]===x),low=(a,b)=>LADDER.indexOf(a.slice(0,-1))-LADDER.indexOf(b.slice(0,-1)),has=z=>Object.keys(o).some(k=>o[k]===z&&LADDER.includes(k.slice(0,-1)));
+  for(const k of is('lost'))o[k]='s';
+  const back=is('back').sort((a,b)=>rv[b+'#']-rv[a+'#']||low(a,b)),rest=[...is('rest'),...is('solid'),...back.slice(REST.most)];
+  for(const k of back.slice(0,REST.most))o[k]='r';
+  const had=rest.filter(k=>o[k]).sort(low),kept=Object.fromEntries(had.map(k=>[k,o[k]]));for(const k of had)delete o[k];
+  if(!has('s'))for(const k of had)if(kept[k]==='s')o[k]='s';
+  if(!has('e')){const k=is('solid').sort(low).pop()||had.find(k=>kept[k]==='e');if(k&&!o[k])o[k]='e'}
+  return{role:o,rest:rest.filter(k=>!o[k])};
 };
 const cleanMix=o=>Object.fromEntries(Object.entries(o&&typeof o==='object'&&!Array.isArray(o)?o:{}).filter(([k,v])=>/^[1-9]$/.test(k)&&v&&typeof v==='object').map(([k,v])=>[k,Object.fromEntries(Object.entries(v).filter(([a,b])=>/^[a-z]{2,8}$/.test(a)&&/^[wsteu]$/.test(b)).slice(0,40).sort(([a],[b])=>a<b?-1:1))]));
 const sum=(kind,d)=>{const {k,e}=anyE(ladder[kind][d]);return {tp:k+(e.op==='+'?'p':'m'),key:show(e),e,r:calc(e),opts:options(calc(e))}};
@@ -1425,7 +1465,7 @@ const topOf=l=>(l.top??TOP[l.gen||l.kind])-(l.lo||0),roleOf=l=>S.mix[Math.floor(
 const planMix=i=>{const g=Math.floor(isleOf(i)/5);if(g<1||S.mix[g]||S.stars.some((v,j)=>v&&LEVELS[j]&&Math.floor(isleOf(j)/5)===g))return;const m=mixPlan(S.stat,S.days);if(Object.keys(m).length)S.mix={...S.mix,[g]:m}};
 // Море, купець і монтаж беруть найновіший набір. Тож щойно починається нова п'ятірка островів, математика змінюється в усій грі
 const nowMix=()=>S.mix[Object.keys(S.mix).sort().pop()],seaStep=()=>Math.min(2,Math.floor(S.d[SEA_I]/2));
-const withMix=(role,step,f)=>{setMix(role?{role,step}:null);try{return f()}finally{setMix(null)}};
+const withMix=(role,step,f)=>{setMix(role?{...today(role,review(S.stat,S.days,dayKey())),step}:null);try{return f()}finally{setMix(null)}};
 const seaTask=()=>withMix(nowMix(),seaStep(),()=>seaQ(S.d[SEA_I],S.stat));
 const COLD=5,CITY=11; // з цих рівнів починаються вулкан і місто під водою
 const isleOf=i=>ISLES.findIndex(([a,b])=>i>=a&&i<b);
